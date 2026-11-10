@@ -105,6 +105,9 @@ hiệu lực); kết quả không phản ánh năng lực ở nhóm multi-hop.
 | 10 | `targetGroups`: 186 file rỗng; 16 văn bản nhãn "Khác"; 7 văn bản có cách diễn đạt đối tượng khác thường | `APPLIES_TO` phủ 268/454 văn bản | Rà tay 23 văn bản nêu trên (danh sách ở GRAPHREPORT §5) |
 | 11 | `targetArticle` của `AMENDS` chỉ là thuộc tính chuỗi | Không truy vấn được "Điều nào bị sửa" ở mức node | Giới hạn phạm vi có chủ đích |
 | 12 | Router chatbot: 4/20 câu hỏi định tuyến nhận slot rỗng (nhóm cơ quan, lĩnh vực, `content_type`, cụm từ) | Không chọn đúng template cho các câu này (đúng 16/20) | Đã sửa: nguyên nhân là slot là key tuỳ chọn nên Gemini bỏ hẳn key; nay bắt buộc mọi key. Chờ quota để đo lại trọn bộ 20 câu |
+| 13 | OCR lượt 1 render trang ở 150 DPI (mức thường khuyến nghị cho OCR là 300 DPI) | Dấu tiếng Việt và chữ nhỏ dễ sai, dồn việc sửa lỗi sang bước hiệu đính | Ưu tiên 1: render lại ở 300 DPI và OCR lại các file có CER cao trên bộ chuẩn `data/eval/ocr_gold` hoặc còn lỗi ≥ 1% (mục 9) |
+| 14 | Không có bước phân tích bố cục (layout); OCR không lưu toạ độ | Khối đầu văn bản hai cột đọc xen dòng, chữ con dấu lẫn vào văn bản (ví dụ `0415` mất câu căn cứ dưới dấu "ĐẾN"); mốc trang chỉ khớp 285/450 văn bản nên phải suy ngược trang cho Điều | Ưu tiên 2: thêm layout detection (Docling, Surya hoặc PaddleOCR layout) để tách header, con dấu, chữ ký trước khi OCR; lưu trang và toạ độ vùng chữ ngay từ lúc OCR |
+| 15 | Bộ chuẩn OCR chỉ 20 trang, do Claude gõ, một người gán | Đủ thấy kiểu lỗi, chưa đủ ước lượng chắc tỷ lệ lỗi toàn kho | Ưu tiên 3: mở rộng số trang; người thật soát lại bản chuẩn, có người gán thứ hai để tính độ đồng thuận |
 
 ## 4. Nhật ký
 
