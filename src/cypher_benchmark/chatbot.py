@@ -21,7 +21,7 @@ from pathlib import Path
 from .query import Query
 
 ROOT = Path(__file__).resolve().parents[2]
-CACHE = Path(__file__).resolve().parent / "reports" / "chatbot_responses.jsonl"
+REPORTS = Path(__file__).resolve().parent / "reports"
 
 _CHILD = r"""
 import json, sys
@@ -37,26 +37,32 @@ for line in sys.stdin:
 """
 
 
-def ask_all(queries: list[Query], rerun: bool = False) -> dict[str, dict]:
+def cache_path(corpus: str) -> Path:
+    """Câu trả lời chỉ đúng với kho đã hỏi, nên mỗi kho một file cache."""
+    return (REPORTS if corpus == "v2" else REPORTS / corpus) / "chatbot_responses.jsonl"
+
+
+def ask_all(queries: list[Query], corpus: str, rerun: bool = False) -> dict[str, dict]:
+    cache = cache_path(corpus)
     cached: dict[str, dict] = {}
-    if CACHE.exists() and not rerun:
-        for line in CACHE.read_text(encoding="utf-8").splitlines():
+    if cache.exists() and not rerun:
+        for line in cache.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 r = json.loads(line)
                 cached[r["name"]] = r
     todo = [q for q in queries if q.question and (q.name not in cached or cached[q.name].get("kind") == "error")]
     if todo:
         payload = "".join(json.dumps({"name": q.name, "question": q.question}, ensure_ascii=False) + "\n" for q in todo)
-        proc = subprocess.run([sys.executable, "-c", _CHILD], input=payload, cwd=ROOT, capture_output=True,
+        proc = subprocess.run([sys.executable, "-X", "utf8", "-c", _CHILD], input=payload, cwd=ROOT, capture_output=True,
                               text=True, encoding="utf-8", timeout=3600)
         for line in proc.stdout.splitlines():
             if line.startswith("{"):
                 r = json.loads(line)
                 cached[r["name"]] = r
         if proc.returncode != 0 and not proc.stdout.strip():
-            raise RuntimeError(f"Chatbot không chạy được:\n{proc.stderr[-2000:]}")
-        CACHE.parent.mkdir(parents=True, exist_ok=True)
-        CACHE.write_text("".join(json.dumps(cached[q.name], ensure_ascii=False) + "\n"
+            raise RuntimeError(f"Chatbot không chạy được:\n{(proc.stderr or "")[-2000:]}")
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text("".join(json.dumps(cached[q.name], ensure_ascii=False) + "\n"
                                  for q in queries if q.name in cached), encoding="utf-8")
     return cached
 
@@ -125,14 +131,9 @@ _ID_COLUMNS = {
 }
 
 
-# Câu đếm: đáp án là các con số đã kiểm trong `note` của case.
-COUNT_ANSWERS = {
-    "S12_chain_depth_distribution": ["250", "44", "7", "2"],
-    "S18_status_distribution": ["381", "21", "1"],
-}
+def count_answer_correct(numbers: list[int], response: dict) -> bool:
+    """Câu đếm đúng khi câu trả lời (hoặc dòng kết quả) chứa đủ các con số `numbers`."""
 
-
-def count_answer_correct(name: str, response: dict) -> bool:
     text = response.get("answer") or ""
     rows_text = json.dumps(response.get("rows") or [], ensure_ascii=False)
-    return all(re.search(rf"(?<![\d.,]){n}(?![\d.,])", text + " " + rows_text) for n in COUNT_ANSWERS.get(name, ["@"]))
+    return bool(numbers) and all(re.search(rf"(?<![\d.,]){n}(?![\d.,])", text + " " + rows_text) for n in numbers)

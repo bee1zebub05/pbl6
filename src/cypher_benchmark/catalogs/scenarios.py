@@ -760,14 +760,13 @@ QUERIES: list[Query] = [
 # Gold gán trên kho v2 (403 văn bản) không dùng được cho graph dựng từ v4 (103
 # văn bản): phần lớn đáp án không còn trong kho, articleId đổi dạng. Bản cho v4
 # nằm ở `gold_v4.json` (cách làm ghi trong từng case); case không trả lời được
-# trên v4 bị bỏ hẳn thay vì chấm 0.
-_GOLD_V4 = Path(__file__).with_name("gold_v4.json")
+# trên v4 bị bỏ hẳn thay vì chấm 0. Kho v4 đủ 454 file dùng `gold_v4_454.json`.
 
 
 def for_corpus(corpus: str) -> list[Query]:
     if corpus == "v2":
         return QUERIES
-    gold = json.loads(_GOLD_V4.read_text(encoding="utf-8"))
+    gold = json.loads(Path(__file__).with_name(f"gold_{corpus}.json").read_text(encoding="utf-8"))
     out = []
     for q in QUERIES:
         if q.name[:3] in gold["excluded"]:
