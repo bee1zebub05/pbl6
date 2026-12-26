@@ -17,6 +17,51 @@
       "_note": "như trên"
     },
     {
+      "alias": "Trường",
+      "canonical": "Trường Đại học Bách khoa",
+      "_note": "kho và chatbot phục vụ ĐHBK, người dùng nói trống “Trường” là chỉ Trường này"
+    },
+    {
+      "alias": "Nhà trường",
+      "canonical": "Trường Đại học Bách khoa",
+      "_note": "kho và chatbot phục vụ ĐHBK, người dùng nói trống “Nhà trường” là chỉ Trường này"
+    },
+    {
+      "alias": "Trường mình",
+      "canonical": "Trường Đại học Bách khoa",
+      "_note": "kho và chatbot phục vụ ĐHBK, người dùng nói trống “Trường mình” là chỉ Trường này"
+    },
+    {
+      "alias": "Trường ta",
+      "canonical": "Trường Đại học Bách khoa",
+      "_note": "kho và chatbot phục vụ ĐHBK, người dùng nói trống “Trường ta” là chỉ Trường này"
+    },
+    {
+      "alias": "ĐHBK Đà Nẵng",
+      "canonical": "Trường Đại học Bách khoa",
+      "_note": "thiếu alias thì fuzzy match trả nhầm sang Đại học Đà Nẵng hoặc không khớp"
+    },
+    {
+      "alias": "ĐHBK - ĐHĐN",
+      "canonical": "Trường Đại học Bách khoa",
+      "_note": "thiếu alias thì fuzzy match trả nhầm sang Đại học Đà Nẵng hoặc không khớp"
+    },
+    {
+      "alias": "Bách khoa Đà Nẵng",
+      "canonical": "Trường Đại học Bách khoa",
+      "_note": "thiếu alias thì fuzzy match trả nhầm sang Đại học Đà Nẵng hoặc không khớp"
+    },
+    {
+      "alias": "Đại học Bách khoa Đà Nẵng",
+      "canonical": "Trường Đại học Bách khoa",
+      "_note": "thiếu alias thì fuzzy match trả nhầm sang Đại học Đà Nẵng hoặc không khớp"
+    },
+    {
+      "alias": "Trường Đại học Bách khoa Đà Nẵng",
+      "canonical": "Trường Đại học Bách khoa",
+      "_note": "thiếu alias thì fuzzy match trả nhầm sang Đại học Đà Nẵng hoặc không khớp"
+    },
+    {
       "alias": "ĐHĐN",
       "canonical": "Đại học Đà Nẵng"
     },
