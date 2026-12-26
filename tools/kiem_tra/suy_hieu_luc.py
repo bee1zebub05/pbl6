@@ -31,6 +31,7 @@ GOC = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(GOC / "src"))
 
 from legal_knowledge_graph.core import normalize as nz  # noqa: E402
+from legal_knowledge_graph.core.citation_target import CitationTargets  # noqa: E402
 
 # Chỉ hai quan hệ này mới làm văn bản đích hết hiệu lực. AMENDS thì KHÔNG:
 # sửa đổi, bổ sung là văn bản gốc vẫn sống, chỉ đổi vài điều.
@@ -56,13 +57,16 @@ def main() -> int:
         d = json.loads(io.open(p, encoding="utf-8").read())
         kho[nz.doc_key(d["document"])] = {"p": p, "d": d}
 
+    # Trùng số hiệu nhưng khác năm là văn bản khác, xem core/citation_target.py.
+    dich_theo_nam = CitationTargets.from_documents(v["d"]["document"] for v in kho.values())
+
     # khoá văn bản bị thay thế -> danh sách (số hiệu kẻ thay thế, quan hệ)
     bi_thay: dict[str, list[tuple[str, str]]] = {}
     for k, v in kho.items():
         for c in v["d"].get("citations") or []:
             if c["relationType"] not in LAM_HET:
                 continue
-            dich = nz.normalize_document_number(c.get("targetDocumentNumber") or "")
+            dich, _ = dich_theo_nam.resolve(c.get("targetDocumentNumber") or "", c.get("context"))
             if dich and dich != k:
                 bi_thay.setdefault(dich, []).append(
                     (v["d"]["document"]["documentNumber"], c["relationType"]))

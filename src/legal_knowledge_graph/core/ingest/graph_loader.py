@@ -115,11 +115,12 @@ def _push_documents(session, model: GraphModel) -> dict[str, dict[str, int]]:
     for c in model.citations:
         if c["target"] not in model.documents and c["target"] not in seen:
             seen.add(c["target"])
-            stub_targets.append({"normalizedNumber": c["target"], "documentNumber": c["target_raw"]})
+            stub_targets.append({"normalizedNumber": c["target"], "documentNumber": c["target_raw"],
+                                 "issueDate": c["targetIssueDate"]})
     report["Document (stub)"] = run_batched(
         session,
         "UNWIND $rows AS row MERGE (d:Document {normalizedNumber: row.normalizedNumber}) "
-        "ON CREATE SET d.documentNumber = row.documentNumber, d.isStub = true",
+        "ON CREATE SET d.documentNumber = row.documentNumber, d.issueDate = row.issueDate, d.isStub = true",
         stub_targets,
     )
 

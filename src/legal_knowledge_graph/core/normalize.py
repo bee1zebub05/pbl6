@@ -59,6 +59,12 @@ _DOC_NUMBER_IN_TEXT = re.compile(
 )
 
 
+def iter_document_numbers(text: str) -> list[tuple[str, int]]:
+    """(số hiệu, vị trí kết thúc trong `text`) theo thứ tự xuất hiện, không bỏ trùng."""
+
+    return [(m.group(0), m.end()) for m in _DOC_NUMBER_IN_TEXT.finditer(text)]
+
+
 def find_document_numbers(text: str) -> list[str]:
     """Các số hiệu văn bản xuất hiện trong câu, bỏ trùng theo khoá chuẩn hoá, giữ thứ tự."""
 

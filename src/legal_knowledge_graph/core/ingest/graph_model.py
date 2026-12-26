@@ -11,6 +11,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from .. import config, normalize
+from ..citation_target import CitationTargets
 from ..reference import load_seed_entries
 from .validate import validate_dir
 
@@ -28,8 +29,10 @@ def load_page_provenance(path: str | Path | None = None) -> dict[str, dict]:
 
 
 class GraphModel:
-    def __init__(self, page_provenance: dict[str, dict] | None = None) -> None:
+    def __init__(self, page_provenance: dict[str, dict] | None = None,
+                 citation_targets: CitationTargets | None = None) -> None:
         self.page_provenance = page_provenance or {}
+        self.citation_targets = citation_targets or CitationTargets()
         self.topics: dict[str, dict] = {}
         self.target_groups: dict[str, dict] = {}
         self.orgs: dict[str, dict] = {}
@@ -198,10 +201,13 @@ class GraphModel:
 
     def _register_citations(self, doc_key: str, data: dict) -> None:
         for citation in data.get("citations") or []:
+            target, target_date = self.citation_targets.resolve(
+                citation["targetDocumentNumber"], citation.get("context"))
             self.citations.append({
                 "source": doc_key,
                 "target_raw": citation["targetDocumentNumber"],
-                "target": normalize.normalize_document_number(citation["targetDocumentNumber"]),
+                "target": target,
+                "targetIssueDate": target_date,
                 "type": citation["relationType"],
                 "targetArticle": citation.get("targetArticle"),
                 "context": citation.get("context"),
@@ -254,7 +260,8 @@ def collect(data_dir: Path) -> GraphModel:
             "(build không bao giờ nạp dữ liệu chưa qua validate.py)."
         )
 
-    model = GraphModel(load_page_provenance())
+    targets = CitationTargets.from_documents(r.data["document"] for r in results)
+    model = GraphModel(load_page_provenance(), targets)
     model.load_seeds()
     for r in results:
         model.add_document_file(r.data)
