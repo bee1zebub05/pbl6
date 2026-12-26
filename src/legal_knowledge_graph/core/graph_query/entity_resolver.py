@@ -121,7 +121,14 @@ def _load_org_cache(session) -> dict[str, str]:
 def resolve_organization(mention: str, session) -> Resolution:
     # orgId = slug(name) (core/normalize.py::org_id), nên slug khớp trong
     # _fuzzy_pick CHÍNH LÀ orgId cần điền vào $param, không cần map thêm.
-    return _fuzzy_pick(mention, _load_org_cache(session), entity_aliases.load_org_aliases())
+    options, aliases = _load_org_cache(session), entity_aliases.load_org_aliases()
+    slug = normalize.slug(mention)
+    # "Trường ĐHBK", "Trường ĐHKT": chữ "Trường" đứng trước tên viết tắt không
+    # có trong bảng alias -> bỏ đi rồi tra lại. Tên đã khớp sẵn thì giữ nguyên.
+    short = slug.removeprefix("truong_")
+    if short != slug and slug not in options and slug not in aliases and aliases.get(short) in options:
+        return Resolved(aliases[short])
+    return _fuzzy_pick(mention, options, aliases)
 
 
 # ============================================================

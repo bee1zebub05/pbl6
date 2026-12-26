@@ -1,0 +1,5494 @@
+[
+ {
+  "name": "S01_docs_by_org_active",
+  "case": "S01",
+  "question": "Trường Đại học Bách khoa còn văn bản nào đang có hiệu lực?",
+  "kind": "lookup",
+  "gold_size": 84,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 1.0,
+    "R@10": 0.11904761904761904,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 1.0,
+    "recall": 0.5952380952380952,
+    "f1": 0.7462686567164178,
+    "P@10": 1.0,
+    "R@10": 0.11904761904761904,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 0.5952380952380952,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.7619047619047619,
+    "recall": 0.7619047619047619,
+    "f1": 0.7619047619047619,
+    "P@10": 0.8,
+    "R@10": 0.09523809523809523,
+    "nDCG@10": 0.6947651160602988,
+    "MRR": 0.5,
+    "R-Prec": 0.7619047619047619,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.7738095238095238,
+    "recall": 0.7738095238095238,
+    "f1": 0.7738095238095238,
+    "P@10": 0.8,
+    "R@10": 0.09523809523809523,
+    "nDCG@10": 0.7015099647232445,
+    "MRR": 0.5,
+    "R-Prec": 0.7738095238095238,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 0.8571428571428571,
+    "recall": 0.8571428571428571,
+    "f1": 0.8571428571428571,
+    "P@10": 0.8,
+    "R@10": 0.09523809523809523,
+    "nDCG@10": 0.8669479898642709,
+    "MRR": 1.0,
+    "R-Prec": 0.8571428571428571,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 0.8690476190476191,
+    "recall": 0.8690476190476191,
+    "f1": 0.8690476190476191,
+    "P@10": 0.7,
+    "R@10": 0.08333333333333333,
+    "nDCG@10": 0.7631925784528222,
+    "MRR": 1.0,
+    "R-Prec": 0.8690476190476191,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 0.6428571428571429,
+    "recall": 0.6428571428571429,
+    "f1": 0.6428571428571429,
+    "P@10": 0.4,
+    "R@10": 0.047619047619047616,
+    "nDCG@10": 0.5541432109622958,
+    "MRR": 1.0,
+    "R-Prec": 0.6428571428571429,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.8690476190476191,
+    "recall": 0.8690476190476191,
+    "f1": 0.8690476190476191,
+    "P@10": 0.6,
+    "R@10": 0.07142857142857142,
+    "nDCG@10": 0.7084409501232899,
+    "MRR": 1.0,
+    "R-Prec": 0.8690476190476191,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "1077/QĐ-ĐHBK",
+    "783/QC-ĐHBK",
+    "5543/QĐ-ĐHBK",
+    "5274/QĐ-ĐHBK",
+    "4532/QĐ-ĐHBK",
+    "4303/QĐ-ĐHBK",
+    "3868/QĐ-ĐHBK",
+    "3707/QĐ-ĐHBK",
+    "2155/QĐ-ĐHBK",
+    "2061/QĐ-ĐHBK"
+   ],
+   "chatbot": [
+    "1077/QĐ-ĐHBK",
+    "783/QC-ĐHBK",
+    "5543/QĐ-ĐHBK",
+    "5274/QĐ-ĐHBK",
+    "4532/QĐ-ĐHBK",
+    "4303/QĐ-ĐHBK",
+    "3868/QĐ-ĐHBK",
+    "3707/QĐ-ĐHBK",
+    "2155/QĐ-ĐHBK",
+    "2061/QĐ-ĐHBK"
+   ],
+   "bm25": [
+    "447/QĐ-ĐHBK",
+    "542/QĐ-ĐHBK",
+    "2465/QĐ-ĐHBK",
+    "2888/QĐ-ĐHBK",
+    "2858/QĐ-ĐHĐN",
+    "1616/QĐ-ĐHBK",
+    "1214/QĐ-ĐHBK",
+    "448/QĐ-ĐHBK",
+    "806/QĐ-ĐHBK",
+    "1216/QĐ-ĐHBK"
+   ],
+   "bm25_full": [
+    "447/QĐ-ĐHBK",
+    "2465/QĐ-ĐHBK",
+    "542/QĐ-ĐHBK",
+    "448/QĐ-ĐHBK",
+    "1616/QĐ-ĐHBK",
+    "23/NQ-HĐT",
+    "3646/QĐ-ĐHBK",
+    "334/QĐ-ĐHBK",
+    "338/QĐ-ĐHBK",
+    "806/QĐ-ĐHBK"
+   ],
+   "vector": [
+    "2465/QĐ-ĐHBK",
+    "542/QĐ-ĐHBK",
+    "487/QĐ-ĐHBK",
+    "338/QĐ-ĐHBK",
+    "1001/QĐ-ĐHBK",
+    "771/QĐ-ĐHBK",
+    "3536/QĐ-ĐHBK",
+    "760/QĐ-ĐHBK",
+    "2155/QĐ-ĐHBK",
+    "2652/QĐ-ĐHBK"
+   ],
+   "hybrid": [
+    "2465/QĐ-ĐHBK",
+    "542/QĐ-ĐHBK",
+    "338/QĐ-ĐHBK",
+    "23/NQ-HĐT",
+    "1616/QĐ-ĐHBK",
+    "447/QĐ-ĐHBK",
+    "3646/QĐ-ĐHBK",
+    "806/QĐ-ĐHBK",
+    "448/QĐ-ĐHBK",
+    "760/QĐ-ĐHBK"
+   ],
+   "hybrid_kg": [
+    "2465/QĐ-ĐHBK",
+    "542/QĐ-ĐHBK",
+    "338/QĐ-ĐHBK",
+    "23/NQ-HĐT",
+    "1616/QĐ-ĐHBK",
+    "32/CP",
+    "08/NQ-HĐĐH",
+    "13/NQ-HĐĐH",
+    "05/NQ-HĐT",
+    "10/2020/TT-BGDĐT"
+   ],
+   "hybrid_rerank": [
+    "2465/QĐ-ĐHBK",
+    "338/QĐ-ĐHBK",
+    "3868/QĐ-ĐHBK",
+    "2569/QĐ-ĐHBK",
+    "2652/QĐ-ĐHBK",
+    "1092/QĐ-ĐHBK",
+    "23/NQ-HĐT",
+    "760/QĐ-ĐHBK",
+    "542/QĐ-ĐHBK",
+    "447/QĐ-ĐHBK"
+   ]
+  }
+ },
+ {
+  "name": "S02_docs_by_target_group",
+  "case": "S02",
+  "question": "Văn bản nào áp dụng cho người học (sinh viên)?",
+  "kind": "lookup",
+  "gold_size": 139,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 1.0,
+    "R@10": 0.07194244604316546,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 1.0,
+    "recall": 0.3597122302158273,
+    "f1": 0.5291005291005291,
+    "P@10": 1.0,
+    "R@10": 0.07194244604316546,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 0.3597122302158273,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.4676258992805755,
+    "recall": 0.4676258992805755,
+    "f1": 0.4676258992805755,
+    "P@10": 0.6,
+    "R@10": 0.04316546762589928,
+    "nDCG@10": 0.5305455297539707,
+    "MRR": 0.5,
+    "R-Prec": 0.4676258992805755,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.539568345323741,
+    "recall": 0.539568345323741,
+    "f1": 0.539568345323741,
+    "P@10": 0.5,
+    "R@10": 0.03597122302158273,
+    "nDCG@10": 0.5677211578528083,
+    "MRR": 1.0,
+    "R-Prec": 0.539568345323741,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 0.6906474820143885,
+    "recall": 0.6906474820143885,
+    "f1": 0.6906474820143885,
+    "P@10": 1.0,
+    "R@10": 0.07194244604316546,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 0.6906474820143885,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 0.6258992805755396,
+    "recall": 0.6258992805755396,
+    "f1": 0.6258992805755396,
+    "P@10": 0.9,
+    "R@10": 0.06474820143884892,
+    "nDCG@10": 0.933745776545611,
+    "MRR": 1.0,
+    "R-Prec": 0.6258992805755396,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 0.5827338129496403,
+    "recall": 0.5827338129496403,
+    "f1": 0.5827338129496403,
+    "P@10": 0.6,
+    "R@10": 0.04316546762589928,
+    "nDCG@10": 0.7183627972686238,
+    "MRR": 1.0,
+    "R-Prec": 0.5827338129496403,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.6258992805755396,
+    "recall": 0.6258992805755396,
+    "f1": 0.6258992805755396,
+    "P@10": 1.0,
+    "R@10": 0.07194244604316546,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 0.6258992805755396,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "3604/QĐ-ĐHBK",
+    "07/2026/TT-BGDĐT",
+    "61/2026/TT-BGDĐT",
+    "1061/QĐ-BGDĐT",
+    "10/2026/TT-BGDĐT",
+    "1841/QĐ-ĐHĐN",
+    "1829/QĐ-BGDĐT",
+    "4757/QĐ-ĐHĐN",
+    "3107/QĐ-ĐHĐN",
+    "49/2026/TT-BGDĐT"
+   ],
+   "chatbot": [
+    "3107/QĐ-ĐHĐN",
+    "61/2026/TT-BGDĐT",
+    "56/2026/TT-BGDĐT",
+    "49/2026/TT-BGDĐT",
+    "53/2026/TT-BGDĐT",
+    "1829/QĐ-BGDĐT",
+    "2414/QĐ-ĐHĐN",
+    "1841/QĐ-ĐHĐN",
+    "1050/QĐ-BGDĐT",
+    "1061/QĐ-BGDĐT"
+   ],
+   "bm25": [
+    "10/2026/NQ-CP",
+    "02/2025/TT-BGDĐT",
+    "1414/QĐ-ĐHBK",
+    "2888/QĐ-ĐHBK",
+    "01/2011/TT-BNV",
+    "1340/QĐ-ĐHBK",
+    "2058/QĐ-ĐHĐN",
+    "2465/QĐ-ĐHBK",
+    "4420/QĐ-ĐHBK",
+    "06/2022/TT-BGDĐT"
+   ],
+   "bm25_full": [
+    "2058/QĐ-ĐHĐN",
+    "80/2015/QH13",
+    "4420/QĐ-ĐHBK",
+    "3226/QĐ-ĐHĐN",
+    "2888/QĐ-ĐHBK",
+    "2465/QĐ-ĐHBK",
+    "1414/QĐ-ĐHBK",
+    "06/2022/TT-BGDĐT",
+    "01/2011/TT-BNV",
+    "10/2026/NQ-CP"
+   ],
+   "vector": [
+    "10/2016/TT-BGDĐT",
+    "08/2012/QH13",
+    "4420/QĐ-ĐHBK",
+    "81/2021/NĐ-CP",
+    "27/2009/TT-BGDĐT",
+    "16/2015/TT-BGDĐT",
+    "4511/QĐ-ĐHBK",
+    "05/NQ-HĐT",
+    "1001/QĐ-ĐHBK",
+    "1345/QĐ-ĐHBK"
+   ],
+   "hybrid": [
+    "4420/QĐ-ĐHBK",
+    "2058/QĐ-ĐHĐN",
+    "3226/QĐ-ĐHĐN",
+    "1980/QĐ-ĐHBK",
+    "4511/QĐ-ĐHBK",
+    "10/2016/TT-BGDĐT",
+    "2721/QĐ-ĐHĐN",
+    "27/2009/TT-BGDĐT",
+    "2888/QĐ-ĐHBK",
+    "1216/QĐ-ĐHBK"
+   ],
+   "hybrid_kg": [
+    "4420/QĐ-ĐHBK",
+    "2058/QĐ-ĐHĐN",
+    "3226/QĐ-ĐHĐN",
+    "1980/QĐ-ĐHBK",
+    "4511/QĐ-ĐHBK",
+    "32/CP",
+    "10/2020/TT-BGDĐT",
+    "08/2021/TT-BGDĐT",
+    "08/NQ-HĐĐH",
+    "13/NQ-HĐĐH"
+   ],
+   "hybrid_rerank": [
+    "4420/QĐ-ĐHBK",
+    "2058/QĐ-ĐHĐN",
+    "81/2021/NĐ-CP",
+    "29/QĐ-ĐHBK",
+    "3758/QĐ-ĐHĐN",
+    "1214/QĐ-ĐHBK",
+    "1980/QĐ-ĐHBK",
+    "3337/QĐ-ĐHBK",
+    "3226/QĐ-ĐHĐN",
+    "2244/QĐ-ĐHBK"
+   ]
+  }
+ },
+ {
+  "name": "S03_docs_by_topic",
+  "case": "S03",
+  "question": "Trường có văn bản nào về tuyển sinh không?",
+  "kind": "distribution",
+  "gold_size": 20,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 1.0,
+    "R@10": 0.5,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 1.0,
+    "recall": 0.1,
+    "f1": 0.18181818181818182,
+    "P@10": 0.2,
+    "R@10": 0.1,
+    "nDCG@10": 0.3589542101716347,
+    "MRR": 1.0,
+    "R-Prec": 0.1,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.4,
+    "recall": 0.4,
+    "f1": 0.4000000000000001,
+    "P@10": 0.4,
+    "R@10": 0.2,
+    "nDCG@10": 0.33480714634441017,
+    "MRR": 0.3333333333333333,
+    "R-Prec": 0.4,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.55,
+    "recall": 0.55,
+    "f1": 0.55,
+    "P@10": 0.6,
+    "R@10": 0.3,
+    "nDCG@10": 0.7155506487682609,
+    "MRR": 1.0,
+    "R-Prec": 0.55,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 0.7,
+    "recall": 0.7,
+    "f1": 0.7,
+    "P@10": 0.8,
+    "R@10": 0.4,
+    "nDCG@10": 0.8357804136936718,
+    "MRR": 1.0,
+    "R-Prec": 0.7,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 0.7,
+    "recall": 0.7,
+    "f1": 0.7,
+    "P@10": 1.0,
+    "R@10": 0.5,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 0.7,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 0.3,
+    "recall": 0.3,
+    "f1": 0.3,
+    "P@10": 0.5,
+    "R@10": 0.25,
+    "nDCG@10": 0.6489315753318465,
+    "MRR": 1.0,
+    "R-Prec": 0.3,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.7,
+    "recall": 0.7,
+    "f1": 0.7,
+    "P@10": 0.7,
+    "R@10": 0.35,
+    "nDCG@10": 0.7846170207230129,
+    "MRR": 1.0,
+    "R-Prec": 0.7,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "1478/QĐ-ĐHĐN",
+    "06/2026/TT-BGDĐT",
+    "53/2026/TT-BGDĐT",
+    "4757/QĐ-ĐHĐN",
+    "2414/QĐ-ĐHĐN",
+    "1841/QĐ-ĐHĐN",
+    "618/QĐ-BGDĐT",
+    "4473/QĐ-ĐHĐN",
+    "1609/QĐ-ĐHBK",
+    "03/2022/TT-BGDĐT"
+   ],
+   "chatbot": [
+    "1340/QĐ-ĐHBK",
+    "1609/QĐ-ĐHBK"
+   ],
+   "bm25": [
+    "447/QĐ-ĐHBK",
+    "2888/QĐ-ĐHBK",
+    "3297/QĐ-ĐHĐN",
+    "542/QĐ-ĐHBK",
+    "1609/QĐ-ĐHBK",
+    "448/QĐ-ĐHBK",
+    "09/2020/TT-BGDĐT",
+    "2858/QĐ-ĐHĐN",
+    "4481/QĐ-ĐHĐN",
+    "2465/QĐ-ĐHBK"
+   ],
+   "bm25_full": [
+    "3297/QĐ-ĐHĐN",
+    "09/2020/TT-BGDĐT",
+    "1609/QĐ-ĐHBK",
+    "06/2026/TT-BGDĐT",
+    "2465/QĐ-ĐHBK",
+    "4481/QĐ-ĐHĐN",
+    "4473/QĐ-ĐHĐN",
+    "80/2015/QH13",
+    "448/QĐ-ĐHBK",
+    "447/QĐ-ĐHBK"
+   ],
+   "vector": [
+    "1609/QĐ-ĐHBK",
+    "2414/QĐ-ĐHĐN",
+    "06/2026/TT-BGDĐT",
+    "2971/QĐ-ĐHBK",
+    "07/2020/TT-BGDĐT",
+    "4481/QĐ-ĐHĐN",
+    "1340/QĐ-ĐHBK",
+    "23/2016/TT-BGDĐT",
+    "09/2020/TT-BGDĐT",
+    "1478/QĐ-ĐHĐN"
+   ],
+   "hybrid": [
+    "1609/QĐ-ĐHBK",
+    "06/2026/TT-BGDĐT",
+    "09/2020/TT-BGDĐT",
+    "4481/QĐ-ĐHĐN",
+    "3297/QĐ-ĐHĐN",
+    "2414/QĐ-ĐHĐN",
+    "4473/QĐ-ĐHĐN",
+    "53/2026/TT-BGDĐT",
+    "1248/QĐ-ĐHĐN",
+    "1478/QĐ-ĐHĐN"
+   ],
+   "hybrid_kg": [
+    "1609/QĐ-ĐHBK",
+    "06/2026/TT-BGDĐT",
+    "09/2020/TT-BGDĐT",
+    "4481/QĐ-ĐHĐN",
+    "3297/QĐ-ĐHĐN",
+    "08/NQ-HĐĐH",
+    "10/2020/TT-BGDĐT",
+    "13/NQ-HĐĐH",
+    "32/CP",
+    "99/2019/NĐ-CP"
+   ],
+   "hybrid_rerank": [
+    "1609/QĐ-ĐHBK",
+    "09/2020/TT-BGDĐT",
+    "06/2026/TT-BGDĐT",
+    "1841/QĐ-ĐHĐN",
+    "53/2026/TT-BGDĐT",
+    "2347/QĐ-ĐHBK",
+    "05/NQ-HĐT",
+    "4481/QĐ-ĐHĐN",
+    "2414/QĐ-ĐHĐN",
+    "1414/QĐ-ĐHBK"
+   ]
+  }
+ },
+ {
+  "name": "S04_normative_content_active",
+  "case": "S04",
+  "question": "Những Quy chế nào đang còn hiệu lực?",
+  "kind": "distribution",
+  "gold_size": 50,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 1.0,
+    "R@10": 0.2,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 1.0,
+    "R@10": 0.2,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.62,
+    "recall": 0.62,
+    "f1": 0.62,
+    "P@10": 0.3,
+    "R@10": 0.06,
+    "nDCG@10": 0.20641593223508903,
+    "MRR": 0.14285714285714285,
+    "R-Prec": 0.62,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.46,
+    "recall": 0.46,
+    "f1": 0.46,
+    "P@10": 0.7,
+    "R@10": 0.14,
+    "nDCG@10": 0.67269340399873,
+    "MRR": 1.0,
+    "R-Prec": 0.46,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 0.66,
+    "recall": 0.66,
+    "f1": 0.66,
+    "P@10": 0.7,
+    "R@10": 0.14,
+    "nDCG@10": 0.7885497208855956,
+    "MRR": 1.0,
+    "R-Prec": 0.66,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 0.58,
+    "recall": 0.58,
+    "f1": 0.58,
+    "P@10": 0.9,
+    "R@10": 0.18,
+    "nDCG@10": 0.9216017310213246,
+    "MRR": 1.0,
+    "R-Prec": 0.58,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 0.58,
+    "recall": 0.58,
+    "f1": 0.58,
+    "P@10": 0.9,
+    "R@10": 0.18,
+    "nDCG@10": 0.9216017310213246,
+    "MRR": 1.0,
+    "R-Prec": 0.58,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.58,
+    "recall": 0.58,
+    "f1": 0.58,
+    "P@10": 0.8,
+    "R@10": 0.16,
+    "nDCG@10": 0.8414929602590189,
+    "MRR": 1.0,
+    "R-Prec": 0.58,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "10/2016/TT-BGDDT#nd1",
+    "30/2018/TT-BGDDT#nd1",
+    "16/2015/TT-BGDDT#nd1",
+    "2721/QD-DHDN#nd1",
+    "5/NQ-HDT#nd1",
+    "1001/QD-DHBK#nd1",
+    "1199/QD-DHBK#nd1",
+    "1250/QD-DHBK#nd1",
+    "1474/QD-DHBK#nd1",
+    "1475/QD-DHBK#nd1"
+   ],
+   "chatbot": [
+    "3107/QD-DHDN#nd1",
+    "56/2026/TT-BGDDT#nd1",
+    "53/2026/TT-BGDDT#nd1",
+    "2414/QD-DHDN#nd1",
+    "1609/QD-BGDDT#nd1",
+    "2152/QD-DHDN#nd1",
+    "1099/QD-BGDDT#nd1",
+    "1478/QD-DHDN#nd1",
+    "10/2026/TT-BGDDT#nd1",
+    "6/2026/TT-BGDDT#nd1"
+   ],
+   "bm25": [
+    "4511/QD-DHBK#nd1",
+    "2640/QD-BKHDT#nd1",
+    "1749/QD-BGDDT#nd1",
+    "998/QD-DHDN#nd1",
+    "1676/QD-DHDN#nd2",
+    "4036/QD-DHDN#nd1",
+    "2040/QD-BGDDT#nd1",
+    "5/NQ-HDDH#nd1",
+    "8/2021/TT-BGDDT#nd1",
+    "56/2026/TT-BGDDT#nd1"
+   ],
+   "bm25_full": [
+    "5/NQ-HDDH#nd1",
+    "4511/QD-DHBK#nd1",
+    "1676/QD-DHDN#nd1",
+    "5/NQ-HDT#nd1",
+    "1250/QD-DHBK#nd1",
+    "1177/QD-DHBK#nd1",
+    "3536/QD-DHBK#nd1",
+    "423/QD-DHBK#nd1",
+    "2352/QD-DHBK#nd1",
+    "36/QD-DHDN#nd1"
+   ],
+   "vector": [
+    "1474/QD-DHBK#nd1",
+    "1199/QD-DHBK#nd1",
+    "1250/QD-DHBK#nd1",
+    "595/QD-DHBK#nd1",
+    "5/NQ-HDT#nd1",
+    "1/2011/TT-BNV#nd1",
+    "5/NQ-HDDH#nd1",
+    "905/QD-DHBK#nd1",
+    "2352/QD-DHBK#nd1",
+    "10/2026/NQ-CP#nd1"
+   ],
+   "hybrid": [
+    "5/NQ-HDDH#nd1",
+    "1250/QD-DHBK#nd1",
+    "5/NQ-HDT#nd1",
+    "1474/QD-DHBK#nd1",
+    "1199/QD-DHBK#nd1",
+    "1177/QD-DHBK#nd1",
+    "2352/QD-DHBK#nd1",
+    "423/QD-DHBK#nd1",
+    "595/QD-DHBK#nd1",
+    "8/NQ-HDDH#nd1"
+   ],
+   "hybrid_kg": [
+    "5/NQ-HDDH#nd1",
+    "1250/QD-DHBK#nd1",
+    "5/NQ-HDT#nd1",
+    "1474/QD-DHBK#nd1",
+    "1199/QD-DHBK#nd1",
+    "1177/QD-DHBK#nd1",
+    "2352/QD-DHBK#nd1",
+    "423/QD-DHBK#nd1",
+    "595/QD-DHBK#nd1",
+    "8/NQ-HDDH#nd1"
+   ],
+   "hybrid_rerank": [
+    "5/NQ-HDDH#nd1",
+    "2352/QD-DHBK#nd1",
+    "1474/QD-DHBK#nd1",
+    "1250/QD-DHBK#nd1",
+    "1177/QD-DHBK#nd1",
+    "5/NQ-HDT#nd1",
+    "905/QD-DHBK#nd1",
+    "595/QD-DHBK#nd1",
+    "1199/QD-DHBK#nd1",
+    "4343/QD-DHDN#nd1"
+   ]
+  }
+ },
+ {
+  "name": "S05_document_detail",
+  "case": "S05",
+  "question": "Văn bản 4511/QĐ-ĐHBK nói gì, ai ký, thuộc lĩnh vực nào?",
+  "kind": "lookup",
+  "gold_size": 1,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.1,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.1,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "4511/QĐ-ĐHBK"
+   ],
+   "chatbot": [
+    "4511/QĐ-ĐHBK"
+   ],
+   "bm25": [
+    "42/2020/TT-BGDĐT",
+    "08/2025/TT-BGDĐT",
+    "618/QĐ-BGDĐT",
+    "2465/QĐ-ĐHBK",
+    "754/QĐ-BGDĐT",
+    "448/QĐ-ĐHBK",
+    "3571/QĐ-BGDĐT",
+    "03/2025/TT-BGDĐT",
+    "447/QĐ-ĐHBK",
+    "28/2024/TT-BGDĐT"
+   ],
+   "bm25_full": [
+    "2465/QĐ-ĐHBK",
+    "42/2020/TT-BGDĐT",
+    "01/2011/TT-BNV",
+    "30/2020/NĐ-CP",
+    "08/2025/TT-BGDĐT",
+    "448/QĐ-ĐHBK",
+    "01/2017/QĐ-TTg",
+    "1616/QĐ-ĐHBK",
+    "4801/QĐ-ĐHĐN",
+    "2155/QĐ-ĐHBK"
+   ],
+   "vector": [
+    "1605/QĐ-ĐHBK",
+    "3536/QĐ-ĐHBK",
+    "23/NQ-HĐT",
+    "1216/QĐ-ĐHBK",
+    "595/QĐ-ĐHBK",
+    "1199/QĐ-ĐHBK",
+    "2888/QĐ-ĐHBK",
+    "4303/QĐ-ĐHBK",
+    "4768/QĐ-ĐHĐN",
+    "1616/QĐ-ĐHBK"
+   ],
+   "hybrid": [
+    "2465/QĐ-ĐHBK",
+    "1616/QĐ-ĐHBK",
+    "2155/QĐ-ĐHBK",
+    "3646/QĐ-ĐHBK",
+    "800/QĐ-ĐHBK",
+    "2888/QĐ-ĐHBK",
+    "447/QĐ-ĐHBK",
+    "595/QĐ-ĐHBK",
+    "1199/QĐ-ĐHBK",
+    "1060/QĐ-BGDĐT"
+   ],
+   "hybrid_kg": [
+    "2465/QĐ-ĐHBK",
+    "1616/QĐ-ĐHBK",
+    "2155/QĐ-ĐHBK",
+    "3646/QĐ-ĐHBK",
+    "800/QĐ-ĐHBK",
+    "08/NQ-HĐĐH",
+    "10/2020/TT-BGDĐT",
+    "32/CP",
+    "13/NQ-HĐĐH",
+    "05/NQ-HĐT"
+   ],
+   "hybrid_rerank": [
+    "1616/QĐ-ĐHBK",
+    "1605/QĐ-ĐHBK",
+    "595/QĐ-ĐHBK",
+    "2155/QĐ-ĐHBK",
+    "2465/QĐ-ĐHBK",
+    "1199/QĐ-ĐHBK",
+    "338/QĐ-ĐHBK",
+    "760/QĐ-ĐHBK",
+    "1478/QĐ-ĐHBK",
+    "2652/QĐ-ĐHBK"
+   ]
+  }
+ },
+ {
+  "name": "S06_document_articles",
+  "case": "S06",
+  "question": "Văn bản 1559/QĐ-BGDĐT có bao nhiêu Điều, nội dung ra sao?",
+  "kind": "lookup",
+  "gold_size": 7,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.7,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.7,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "1559/QD-BGDDT#Điều 5",
+    "1559/QD-BGDDT#Điều 3",
+    "1559/QD-BGDDT#Điều 7",
+    "1559/QD-BGDDT#Điều 6",
+    "1559/QD-BGDDT#Điều 2",
+    "1559/QD-BGDDT#Điều 4",
+    "1559/QD-BGDDT#Điều 1"
+   ],
+   "chatbot": [
+    "1559/QD-BGDDT#Điều 1",
+    "1559/QD-BGDDT#Điều 2",
+    "1559/QD-BGDDT#Điều 3",
+    "1559/QD-BGDDT#Điều 4",
+    "1559/QD-BGDDT#Điều 5",
+    "1559/QD-BGDDT#Điều 6",
+    "1559/QD-BGDDT#Điều 7"
+   ],
+   "bm25": [
+    "1616/QD-DHBK#nd1#14",
+    "4801/QD-DHDN#nd1#Điều 14",
+    "1616/QD-DHBK#nd1#Điều 14",
+    "2858/QD-DHDN#nd1#3",
+    "806/QD-DHBK#nd1#Điều 18",
+    "806/QD-DHBK#nd1#Điều 19",
+    "30/2020/ND-CP#Điều 25",
+    "806/QD-DHBK#nd1#Điều 15",
+    "10/2026/TT-BGDDT#nd1#Điều 18",
+    "1/2011/TT-BNV#Điều 11"
+   ],
+   "bm25_full": [
+    "1616/QD-DHBK#nd1#14",
+    "4801/QD-DHDN#nd1#Điều 14",
+    "1616/QD-DHBK#nd1#Điều 14",
+    "2858/QD-DHDN#nd1#3",
+    "806/QD-DHBK#nd1#Điều 18",
+    "806/QD-DHBK#nd1#Điều 19",
+    "30/2020/ND-CP#Điều 25",
+    "806/QD-DHBK#nd1#Điều 15",
+    "10/2026/TT-BGDDT#nd1#Điều 18",
+    "1/2011/TT-BNV#Điều 11"
+   ],
+   "vector": [
+    "4/2016/TT-BGDDT#Điều 1",
+    "2851/BGDDT-TDKT#Điều 1",
+    "821/QD-BGDDT#Điều 2",
+    "16/2015/TT-BGDDT#Điều 2",
+    "23/2016/TT-BGDDT#Điều 13",
+    "18/2017/QD-TTG#Điều 10",
+    "80/2015/QH13#Điều 59",
+    "4765/QD-DHDN#nd1#Điều 15",
+    "1061/QD-BGDDT#Điều 1",
+    "16/2015/TT-BGDDT#Điều 1"
+   ],
+   "hybrid": [
+    "30/2020/TT-BGDDT#Điều 1",
+    "30/2020/TT-BGDDT#Điều 2",
+    "46/2021/TT-BGDDT#Điều 1",
+    "80/2015/QH13#Điều 11",
+    "1749/QD-BGDDT#Điều 2",
+    "1616/QD-DHBK#nd1#14",
+    "4/2016/TT-BGDDT#Điều 1",
+    "4801/QD-DHDN#nd1#Điều 14",
+    "2851/BGDDT-TDKT#Điều 1",
+    "1616/QD-DHBK#nd1#Điều 14"
+   ],
+   "hybrid_kg": [
+    "30/2020/TT-BGDDT#Điều 1",
+    "30/2020/TT-BGDDT#Điều 2",
+    "46/2021/TT-BGDDT#Điều 1",
+    "80/2015/QH13#Điều 11",
+    "1749/QD-BGDDT#Điều 2",
+    "1616/QD-DHBK#nd1#14",
+    "4/2016/TT-BGDDT#Điều 1",
+    "4801/QD-DHDN#nd1#Điều 14",
+    "2851/BGDDT-TDKT#Điều 1",
+    "1616/QD-DHBK#nd1#Điều 14"
+   ],
+   "hybrid_rerank": [
+    "1749/QD-BGDDT#Điều 2",
+    "46/2021/TT-BGDDT#Điều 1",
+    "30/2020/TT-BGDDT#Điều 1",
+    "30/2020/TT-BGDDT#Điều 2",
+    "821/QD-BGDDT#Điều 2",
+    "2851/BGDDT-TDKT#Điều 1",
+    "23/2016/TT-BGDDT#Điều 13",
+    "16/2015/TT-BGDDT#Điều 2",
+    "4/2016/TT-BGDDT#Điều 1",
+    "2858/QD-DHDN#nd1#3"
+   ]
+  }
+ },
+ {
+  "name": "S07_document_mentions",
+  "case": "S07",
+  "question": "Văn bản 4757/QĐ-ĐHĐN nhắc tới những đơn vị nào?",
+  "kind": "lookup",
+  "gold_size": 5,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.5,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.5,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": false
+   },
+   "bm25_full": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": false
+   },
+   "vector": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": false
+   },
+   "hybrid": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": false
+   },
+   "hybrid_kg": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": false
+   },
+   "hybrid_rerank": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": false
+   }
+  },
+  "top": {
+   "cypher": [
+    "bo_giao_duc_va_dao_tao",
+    "dai_hoc_da_nang",
+    "chinh_phu",
+    "hoi_dong_dai_hoc_da_nang",
+    "thu_tuong_chinh_phu"
+   ],
+   "chatbot": [
+    "bo_giao_duc_va_dao_tao",
+    "chinh_phu",
+    "hoi_dong_dai_hoc_da_nang",
+    "thu_tuong_chinh_phu",
+    "dai_hoc_da_nang"
+   ]
+  }
+ },
+ {
+  "name": "S08_document_based_on",
+  "case": "S08",
+  "question": "Văn bản 4511/QĐ-ĐHBK dựa trên những căn cứ pháp lý nào?",
+  "kind": "lookup",
+  "gold_size": 10,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 1.0,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 1.0,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.010309278350515464,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.014705882352941176,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.02564102564102564,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.012345679012345678,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 0.3,
+    "recall": 0.3,
+    "f1": 0.3,
+    "P@10": 0.3,
+    "R@10": 0.3,
+    "nDCG@10": 0.199306233590118,
+    "MRR": 0.125,
+    "R-Prec": 0.3,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.012195121951219513,
+    "R-Prec": 0.0,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "08/NQ-HĐĐH",
+    "32/CP",
+    "17/2021/TT-BGDĐT",
+    "08/2021/TT-BGDĐT",
+    "05/NQ-HĐT",
+    "99/2019/NĐ-CP",
+    "22/NQ-HĐT",
+    "13/NQ-HĐĐH",
+    "788/ĐHĐN-ĐT",
+    "1691/QĐ-ĐHBK"
+   ],
+   "chatbot": [
+    "22/NQ-HĐT",
+    "08/NQ-HĐĐH",
+    "17/2021/TT-BGDĐT",
+    "08/2021/TT-BGDĐT",
+    "05/NQ-HĐT",
+    "99/2019/NĐ-CP",
+    "32/CP",
+    "13/NQ-HĐĐH",
+    "788/ĐHĐN-ĐT",
+    "1691/QĐ-ĐHBK"
+   ],
+   "bm25": [
+    "80/2015/QH13",
+    "2888/QĐ-ĐHBK",
+    "2465/QĐ-ĐHBK",
+    "448/QĐ-ĐHBK",
+    "46/2021/TT-BGDĐT",
+    "1099/QĐ-BGDĐT",
+    "30/2020/TT-BGDĐT",
+    "42/2020/TT-BGDĐT",
+    "806/QĐ-ĐHBK",
+    "447/QĐ-ĐHBK"
+   ],
+   "bm25_full": [
+    "80/2015/QH13",
+    "448/QĐ-ĐHBK",
+    "2465/QĐ-ĐHBK",
+    "01/2011/TT-BNV",
+    "2888/QĐ-ĐHBK",
+    "30/2020/NĐ-CP",
+    "4801/QĐ-ĐHĐN",
+    "1616/QĐ-ĐHBK",
+    "48/2024/QH15",
+    "46/2021/TT-BGDĐT"
+   ],
+   "vector": [
+    "1605/QĐ-ĐHBK",
+    "36/QĐ-ĐHĐN",
+    "1676/QĐ-ĐHĐN",
+    "3536/QĐ-ĐHBK",
+    "2888/QĐ-ĐHBK",
+    "1216/QĐ-ĐHBK",
+    "1214/QĐ-ĐHBK",
+    "98/2023/NĐ-CP",
+    "4768/QĐ-ĐHĐN",
+    "4343/QĐ-ĐHĐN"
+   ],
+   "hybrid": [
+    "2888/QĐ-ĐHBK",
+    "80/2015/QH13",
+    "1616/QĐ-ĐHBK",
+    "2465/QĐ-ĐHBK",
+    "4801/QĐ-ĐHĐN",
+    "5166/QĐ-ĐHĐN",
+    "1216/QĐ-ĐHBK",
+    "3646/QĐ-ĐHBK",
+    "46/2021/TT-BGDĐT",
+    "1099/QĐ-BGDĐT"
+   ],
+   "hybrid_kg": [
+    "2888/QĐ-ĐHBK",
+    "80/2015/QH13",
+    "1616/QĐ-ĐHBK",
+    "2465/QĐ-ĐHBK",
+    "4801/QĐ-ĐHĐN",
+    "10/2020/TT-BGDĐT",
+    "30/2020/NĐ-CP",
+    "32/CP",
+    "08/NQ-HĐĐH",
+    "13/NQ-HĐĐH"
+   ],
+   "hybrid_rerank": [
+    "1605/QĐ-ĐHBK",
+    "1216/QĐ-ĐHBK",
+    "1616/QĐ-ĐHBK",
+    "783/QC-ĐHBK",
+    "2465/QĐ-ĐHBK",
+    "2155/QĐ-ĐHBK",
+    "01/2014/TT-TTCP",
+    "2888/QĐ-ĐHBK",
+    "58/2010/QH12",
+    "3646/QĐ-ĐHBK"
+   ]
+  }
+ },
+ {
+  "name": "S09_amend_replace_chain",
+  "case": "S09",
+  "question": "Văn bản 3868/QĐ-ĐHBK đã trải qua bao nhiêu lần sửa đổi, thay thế?",
+  "kind": "multihop",
+  "gold_size": 3,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.3,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.3,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.09090909090909091,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.1,
+    "R@10": 0.3333333333333333,
+    "nDCG@10": 0.1480409554829326,
+    "MRR": 0.125,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.022727272727272728,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.05263157894736842,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.022727272727272728,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.08333333333333333,
+    "R-Prec": 0.0,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "760/QĐ-ĐHBK",
+    "2652/QĐ-ĐHBK",
+    "2929/QĐ-ĐHBK"
+   ],
+   "chatbot": [
+    "2929/QĐ-ĐHBK",
+    "2652/QĐ-ĐHBK",
+    "760/QĐ-ĐHBK"
+   ],
+   "bm25": [
+    "10/2026/NQ-CP",
+    "800/QĐ-ĐHBK",
+    "3237/QĐ-ĐHĐN",
+    "2465/QĐ-ĐHBK",
+    "4495/QĐ-ĐHĐN",
+    "07/2024/TT-BGDĐT",
+    "3571/QĐ-BGDĐT",
+    "1077/QĐ-ĐHBK",
+    "1060/QĐ-BGDĐT",
+    "4757/QĐ-ĐHĐN"
+   ],
+   "bm25_full": [
+    "800/QĐ-ĐHBK",
+    "2465/QĐ-ĐHBK",
+    "80/2015/QH13",
+    "4495/QĐ-ĐHĐN",
+    "3237/QĐ-ĐHĐN",
+    "542/QĐ-ĐHBK",
+    "5166/QĐ-ĐHĐN",
+    "760/QĐ-ĐHBK",
+    "3571/QĐ-BGDĐT",
+    "10/2026/NQ-CP"
+   ],
+   "vector": [
+    "423/QĐ-ĐHBK",
+    "542/QĐ-ĐHBK",
+    "338/QĐ-ĐHBK",
+    "3646/QĐ-ĐHBK",
+    "1478/QĐ-ĐHBK",
+    "2244/QĐ-ĐHBK",
+    "2525/QĐ-ĐHBK",
+    "08/NQ-HĐĐH",
+    "1690/QĐ-ĐHBK",
+    "5166/QĐ-ĐHĐN"
+   ],
+   "hybrid": [
+    "542/QĐ-ĐHBK",
+    "2465/QĐ-ĐHBK",
+    "800/QĐ-ĐHBK",
+    "5166/QĐ-ĐHĐN",
+    "338/QĐ-ĐHBK",
+    "04/QĐ-ĐHBK",
+    "22/NQ-HĐT",
+    "1060/QĐ-BGDĐT",
+    "423/QĐ-ĐHBK",
+    "2525/QĐ-ĐHBK"
+   ],
+   "hybrid_kg": [
+    "542/QĐ-ĐHBK",
+    "2465/QĐ-ĐHBK",
+    "800/QĐ-ĐHBK",
+    "5166/QĐ-ĐHĐN",
+    "338/QĐ-ĐHBK",
+    "32/CP",
+    "08/NQ-HĐĐH",
+    "10/2020/TT-BGDĐT",
+    "13/NQ-HĐĐH",
+    "30/2020/NĐ-CP"
+   ],
+   "hybrid_rerank": [
+    "338/QĐ-ĐHBK",
+    "542/QĐ-ĐHBK",
+    "1214/QĐ-ĐHBK",
+    "800/QĐ-ĐHBK",
+    "423/QĐ-ĐHBK",
+    "806/QĐ-ĐHBK",
+    "04/QĐ-ĐHBK",
+    "80/2015/QH13",
+    "5166/QĐ-ĐHĐN",
+    "1478/QĐ-ĐHBK"
+   ]
+  }
+ },
+ {
+  "name": "S10_replaced_by",
+  "case": "S10",
+  "question": "Quy chế công tác sinh viên cũ (42/2007/QĐ-BGDĐT) đã bị thay bằng văn bản nào?",
+  "kind": "lookup",
+  "gold_size": 1,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.1,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.1,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.1,
+    "R@10": 1.0,
+    "nDCG@10": 0.3010299956639812,
+    "MRR": 0.1111111111111111,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.1,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.1,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.1,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.1,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.1,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "10/2016/TT-BGDĐT"
+   ],
+   "chatbot": [
+    "10/2016/TT-BGDĐT"
+   ],
+   "bm25": [
+    "05/2022/QĐ-TTg",
+    "10/2026/NQ-CP",
+    "800/QĐ-ĐHBK",
+    "07/2024/TT-BGDĐT",
+    "1325/QĐ-BGDĐT",
+    "30/2020/NĐ-CP",
+    "10/2026/TT-BGDĐT",
+    "2858/QĐ-ĐHĐN",
+    "10/2016/TT-BGDĐT",
+    "3107/QĐ-ĐHĐN"
+   ],
+   "bm25_full": [
+    "10/2016/TT-BGDĐT",
+    "42/2020/TT-BGDĐT",
+    "05/2022/QĐ-TTg",
+    "2721/QĐ-ĐHĐN",
+    "10/2026/TT-BGDĐT",
+    "4801/QĐ-ĐHĐN",
+    "1001/QĐ-ĐHBK",
+    "3107/QĐ-ĐHĐN",
+    "5166/QĐ-ĐHĐN",
+    "1616/QĐ-ĐHBK"
+   ],
+   "vector": [
+    "10/2016/TT-BGDĐT",
+    "973/QĐ-ĐHĐN",
+    "27/2009/TT-BGDĐT",
+    "1325/QĐ-BGDĐT",
+    "1001/QĐ-ĐHBK",
+    "4420/QĐ-ĐHBK",
+    "16/2015/TT-BGDĐT",
+    "2721/QĐ-ĐHĐN",
+    "1414/QĐ-ĐHBK",
+    "2231/QĐ-ĐHBK"
+   ],
+   "hybrid": [
+    "10/2016/TT-BGDĐT",
+    "2721/QĐ-ĐHĐN",
+    "1001/QĐ-ĐHBK",
+    "27/2009/TT-BGDĐT",
+    "1325/QĐ-BGDĐT",
+    "800/QĐ-ĐHBK",
+    "05/2022/QĐ-TTg",
+    "4495/QĐ-ĐHĐN",
+    "973/QĐ-ĐHĐN",
+    "1616/QĐ-ĐHBK"
+   ],
+   "hybrid_kg": [
+    "10/2016/TT-BGDĐT",
+    "2721/QĐ-ĐHĐN",
+    "1001/QĐ-ĐHBK",
+    "27/2009/TT-BGDĐT",
+    "1325/QĐ-BGDĐT",
+    "973/QĐ-ĐHĐN",
+    "32/2008/NĐ-CP",
+    "32/CP",
+    "75/2006/NĐ-CP",
+    "05/NQ-HĐT"
+   ],
+   "hybrid_rerank": [
+    "10/2016/TT-BGDĐT",
+    "1325/QĐ-BGDĐT",
+    "27/2009/TT-BGDĐT",
+    "1001/QĐ-ĐHBK",
+    "16/2015/TT-BGDĐT",
+    "46/2021/TT-BGDĐT",
+    "4303/QĐ-ĐHBK",
+    "42/2020/TT-BGDĐT",
+    "08/2021/TT-BGDĐT",
+    "973/QĐ-ĐHĐN"
+   ]
+  }
+ },
+ {
+  "name": "S11_amends_target_still_active",
+  "case": "S11",
+  "question": "Những văn bản nào bị sửa đổi một phần nhưng tổng thể vẫn còn hiệu lực?",
+  "kind": "lookup",
+  "gold_size": 23,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 1.0,
+    "R@10": 0.43478260869565216,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 0.47619047619047616,
+    "recall": 0.8695652173913043,
+    "f1": 0.6153846153846153,
+    "P@10": 0.5,
+    "R@10": 0.21739130434782608,
+    "nDCG@10": 0.5548989126424902,
+    "MRR": 1.0,
+    "R-Prec": 0.4782608695652174,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.012987012987012988,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.015873015873015872,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 0.08695652173913043,
+    "recall": 0.08695652173913043,
+    "f1": 0.08695652173913043,
+    "P@10": 0.1,
+    "R@10": 0.043478260869565216,
+    "nDCG@10": 0.06625422345438903,
+    "MRR": 0.1111111111111111,
+    "R-Prec": 0.08695652173913043,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 0.08695652173913043,
+    "recall": 0.08695652173913043,
+    "f1": 0.08695652173913043,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.07142857142857142,
+    "R-Prec": 0.08695652173913043,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.034482758620689655,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.08695652173913043,
+    "recall": 0.08695652173913043,
+    "f1": 0.08695652173913043,
+    "P@10": 0.2,
+    "R@10": 0.08695652173913043,
+    "nDCG@10": 0.22400556151517553,
+    "MRR": 0.5,
+    "R-Prec": 0.08695652173913043,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "02/2011/QH13",
+    "05/NQ-HĐT",
+    "08/2012/QH13",
+    "10/2016/TT-BGDĐT",
+    "106/2020/NĐ-CP",
+    "1199/QĐ-ĐHBK",
+    "1404/QĐ-ĐHBK",
+    "1899/QĐ-ĐHĐN",
+    "2231/QĐ-ĐHBK",
+    "2721/QĐ-ĐHĐN"
+   ],
+   "chatbot": [
+    "02/2011/QH13",
+    "42/2013/QH13",
+    "05/NQ-HĐT",
+    "22/NQ-HĐT",
+    "08/2012/QH13",
+    "34/2018/QH14",
+    "10/2016/TT-BGDĐT",
+    "1325/QĐ-BGDĐT",
+    "106/2020/NĐ-CP",
+    "232/2026/NĐ-CP"
+   ],
+   "bm25": [
+    "01/2011/TT-BNV",
+    "10/2026/NQ-CP",
+    "754/QĐ-BGDĐT",
+    "447/QĐ-ĐHBK",
+    "79/2020/NĐ-CP",
+    "42/2020/TT-BGDĐT",
+    "2858/QĐ-ĐHĐN",
+    "1351/QĐ-ĐHĐN",
+    "47/2005/QH11",
+    "24/2021/TT-BGDĐT"
+   ],
+   "bm25_full": [
+    "01/2011/TT-BNV",
+    "80/2015/QH13",
+    "30/2020/NĐ-CP",
+    "36/2009/QH12",
+    "1274/QĐ-ĐHBK",
+    "47/2005/QH11",
+    "39/2013/QH13",
+    "447/QĐ-ĐHBK",
+    "01/VBHN-VPQH",
+    "542/QĐ-ĐHBK"
+   ],
+   "vector": [
+    "10/2026/NQ-CP",
+    "80/2015/QH13",
+    "5166/QĐ-ĐHĐN",
+    "542/QĐ-ĐHBK",
+    "1351/QĐ-ĐHĐN",
+    "338/QĐ-ĐHBK",
+    "595/QĐ-ĐHBK",
+    "84/2025/QH15",
+    "1199/QĐ-ĐHBK",
+    "487/QĐ-ĐHBK"
+   ],
+   "hybrid": [
+    "80/2015/QH13",
+    "542/QĐ-ĐHBK",
+    "5166/QĐ-ĐHĐN",
+    "01/2011/TT-BNV",
+    "10/2026/NQ-CP",
+    "1351/QĐ-ĐHĐN",
+    "01/VBHN-VPQH",
+    "30/2020/NĐ-CP",
+    "754/QĐ-BGDĐT",
+    "1616/QĐ-ĐHBK"
+   ],
+   "hybrid_kg": [
+    "80/2015/QH13",
+    "542/QĐ-ĐHBK",
+    "5166/QĐ-ĐHĐN",
+    "01/2011/TT-BNV",
+    "10/2026/NQ-CP",
+    "32/CP",
+    "5668/QĐ-ĐHĐN",
+    "08/2014/TT-BGDĐT",
+    "08/NQ-HĐĐH",
+    "09/2010/NĐ-CP"
+   ],
+   "hybrid_rerank": [
+    "80/2015/QH13",
+    "05/NQ-HĐT",
+    "595/QĐ-ĐHBK",
+    "5166/QĐ-ĐHĐN",
+    "1199/QĐ-ĐHBK",
+    "4374/QĐ-ĐHBK",
+    "542/QĐ-ĐHBK",
+    "1616/QĐ-ĐHBK",
+    "01/2011/TT-BNV",
+    "10/2026/NQ-CP"
+   ]
+  }
+ },
+ {
+  "name": "S12_chain_depth_distribution",
+  "case": "S12",
+  "question": "Chuỗi văn bản thay thế nhau trong kho sâu tới mức nào?",
+  "kind": "distribution",
+  "gold_size": null,
+  "count_question": true,
+  "systems": {
+   "cypher": {
+    "correct": true
+   },
+   "chatbot": {
+    "correct": true
+   },
+   "bm25": {
+    "correct": false,
+    "applicable": false
+   },
+   "bm25_full": {
+    "correct": false,
+    "applicable": false
+   },
+   "vector": {
+    "correct": false,
+    "applicable": false
+   },
+   "hybrid": {
+    "correct": false,
+    "applicable": false
+   },
+   "hybrid_kg": {
+    "correct": false,
+    "applicable": false
+   },
+   "hybrid_rerank": {
+    "correct": false,
+    "applicable": false
+   }
+  },
+  "top": {}
+ },
+ {
+  "name": "S13_fulltext_doc_content",
+  "case": "S13",
+  "question": "Học phí năm nay quy định ở văn bản nào?",
+  "kind": "fulltext",
+  "gold_size": 5,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 0.8333333333333334,
+    "recall": 1.0,
+    "f1": 0.9090909090909091,
+    "P@10": 0.5,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 0.8333333333333334,
+    "recall": 1.0,
+    "f1": 0.9090909090909091,
+    "P@10": 0.5,
+    "R@10": 1.0,
+    "nDCG@10": 0.781651097425878,
+    "MRR": 0.5,
+    "R-Prec": 0.8,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.1,
+    "R@10": 0.2,
+    "nDCG@10": 0.1208113026994942,
+    "MRR": 0.16666666666666666,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.2,
+    "recall": 0.2,
+    "f1": 0.20000000000000004,
+    "P@10": 0.1,
+    "R@10": 0.2,
+    "nDCG@10": 0.16958010263680806,
+    "MRR": 0.3333333333333333,
+    "R-Prec": 0.2,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 0.8,
+    "recall": 0.8,
+    "f1": 0.8000000000000002,
+    "P@10": 0.4,
+    "R@10": 0.8,
+    "nDCG@10": 0.8687949224876582,
+    "MRR": 1.0,
+    "R-Prec": 0.8,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 0.8,
+    "recall": 0.8,
+    "f1": 0.8000000000000002,
+    "P@10": 0.4,
+    "R@10": 0.8,
+    "nDCG@10": 0.8687949224876582,
+    "MRR": 1.0,
+    "R-Prec": 0.8,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 0.8,
+    "recall": 0.8,
+    "f1": 0.8000000000000002,
+    "P@10": 0.4,
+    "R@10": 0.8,
+    "nDCG@10": 0.8687949224876582,
+    "MRR": 1.0,
+    "R-Prec": 0.8,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.6,
+    "recall": 0.6,
+    "f1": 0.6,
+    "P@10": 0.4,
+    "R@10": 0.8,
+    "nDCG@10": 0.6355827475831716,
+    "MRR": 0.5,
+    "R-Prec": 0.6,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "3443/ĐHĐN-KHTC",
+    "81/2021/NĐ-CP",
+    "09/2016/TTLT-BGDĐT-BTC-BLĐTBXH",
+    "4532/QĐ-ĐHBK",
+    "97/2023/NĐ-CP",
+    "4809/QĐ-ĐHĐN"
+   ],
+   "chatbot": [
+    "4809/QĐ-ĐHĐN",
+    "4532/QĐ-ĐHBK",
+    "3443/ĐHĐN-KHTC",
+    "97/2023/NĐ-CP",
+    "81/2021/NĐ-CP",
+    "09/2016/TTLT-BGDĐT-BTC-BLĐTBXH"
+   ],
+   "bm25": [
+    "447/QĐ-ĐHBK",
+    "448/QĐ-ĐHBK",
+    "80/2015/QH13",
+    "542/QĐ-ĐHBK",
+    "2888/QĐ-ĐHBK",
+    "3443/ĐHĐN-KHTC",
+    "5166/QĐ-ĐHĐN",
+    "2465/QĐ-ĐHBK",
+    "2858/QĐ-ĐHĐN",
+    "4480/ĐHĐN-TTPC"
+   ],
+   "bm25_full": [
+    "80/2015/QH13",
+    "5166/QĐ-ĐHĐN",
+    "81/2021/NĐ-CP",
+    "01/2011/TT-BNV",
+    "542/QĐ-ĐHBK",
+    "30/2020/NĐ-CP",
+    "1616/QĐ-ĐHBK",
+    "4801/QĐ-ĐHĐN",
+    "2858/QĐ-ĐHĐN",
+    "447/QĐ-ĐHBK"
+   ],
+   "vector": [
+    "97/2023/NĐ-CP",
+    "3443/ĐHĐN-KHTC",
+    "81/2021/NĐ-CP",
+    "09/2016/TTLT-BGDĐT-BTC-BLĐTBXH",
+    "43/2019/QH14",
+    "08/2012/QH13",
+    "1340/QĐ-ĐHBK",
+    "3492/QĐ-ĐHBK",
+    "5780/QĐ-ĐHBK",
+    "3237/QĐ-ĐHĐN"
+   ],
+   "hybrid": [
+    "81/2021/NĐ-CP",
+    "09/2016/TTLT-BGDĐT-BTC-BLĐTBXH",
+    "97/2023/NĐ-CP",
+    "3443/ĐHĐN-KHTC",
+    "42/2020/TT-BGDĐT",
+    "43/2019/QH14",
+    "3492/QĐ-ĐHBK",
+    "1616/QĐ-ĐHBK",
+    "1340/QĐ-ĐHBK",
+    "08/2012/QH13"
+   ],
+   "hybrid_kg": [
+    "81/2021/NĐ-CP",
+    "09/2016/TTLT-BGDĐT-BTC-BLĐTBXH",
+    "97/2023/NĐ-CP",
+    "3443/ĐHĐN-KHTC",
+    "42/2020/TT-BGDĐT",
+    "86/2015/NĐ-CP",
+    "05/NQ-HĐĐH",
+    "06/2007/TTLT-BGDĐT-BNV-BTC",
+    "10/2020/TT-BGDĐT",
+    "106/2012/NĐ-CP"
+   ],
+   "hybrid_rerank": [
+    "43/2019/QH14",
+    "81/2021/NĐ-CP",
+    "97/2023/NĐ-CP",
+    "08/2012/QH13",
+    "09/2016/TTLT-BGDĐT-BTC-BLĐTBXH",
+    "3443/ĐHĐN-KHTC",
+    "42/2020/TT-BGDĐT",
+    "3492/QĐ-ĐHBK",
+    "1616/QĐ-ĐHBK",
+    "1340/QĐ-ĐHBK"
+   ]
+  }
+ },
+ {
+  "name": "S14_fulltext_article",
+  "case": "S14",
+  "question": "Điều nào quy định trách nhiệm thi hành?",
+  "kind": "fulltext",
+  "gold_size": 508,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 0.9776357827476039,
+    "recall": 0.6023622047244095,
+    "f1": 0.7454323995127894,
+    "P@10": 1.0,
+    "R@10": 0.01968503937007874,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 0.6023622047244095,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 1.0,
+    "recall": 0.03937007874015748,
+    "f1": 0.07575757575757576,
+    "P@10": 1.0,
+    "R@10": 0.01968503937007874,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 0.03937007874015748,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.36811023622047245,
+    "recall": 0.36811023622047245,
+    "f1": 0.36811023622047245,
+    "P@10": 1.0,
+    "R@10": 0.01968503937007874,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 0.36811023622047245,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.372,
+    "recall": 0.3661417322834646,
+    "f1": 0.36904761904761907,
+    "P@10": 1.0,
+    "R@10": 0.01968503937007874,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 0.3661417322834646,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 0.64,
+    "recall": 0.6299212598425197,
+    "f1": 0.634920634920635,
+    "P@10": 1.0,
+    "R@10": 0.01968503937007874,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 0.6299212598425197,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 0.5826771653543307,
+    "recall": 0.5826771653543307,
+    "f1": 0.5826771653543307,
+    "P@10": 1.0,
+    "R@10": 0.01968503937007874,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 0.5826771653543307,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 0.5826771653543307,
+    "recall": 0.5826771653543307,
+    "f1": 0.5826771653543307,
+    "P@10": 1.0,
+    "R@10": 0.01968503937007874,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 0.5826771653543307,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.5826771653543307,
+    "recall": 0.5826771653543307,
+    "f1": 0.5826771653543307,
+    "P@10": 1.0,
+    "R@10": 0.01968503937007874,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 0.5826771653543307,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "19/2024/TT-BGDDT#Điều 6",
+    "3226/QD-DHDN#nd1#Điều 25",
+    "1489/QD-DHDN#nd1#Điều 36",
+    "232/2026/ND-CP#Điều 19",
+    "69/2017/ND-CP#Điều 5",
+    "43/2023/ND-CP#Điều 70",
+    "182/2026/ND-CP#Điều 11",
+    "78/2020/ND-CP#Điều 27",
+    "79/2020/ND-CP#Điều 12",
+    "84/2020/ND-CP#Điều 12"
+   ],
+   "chatbot": [
+    "19/2024/TT-BGDDT#Điều 6",
+    "1489/QD-DHDN#nd1#Điều 36",
+    "3226/QD-DHDN#nd1#Điều 25",
+    "232/2026/ND-CP#Điều 19",
+    "69/2017/ND-CP#Điều 5",
+    "182/2026/ND-CP#Điều 11",
+    "43/2023/ND-CP#Điều 70",
+    "78/2020/ND-CP#Điều 27",
+    "79/2020/ND-CP#Điều 12",
+    "84/2020/ND-CP#Điều 12"
+   ],
+   "bm25": [
+    "1489/QD-DHDN#nd1#Điều 36",
+    "3226/QD-DHDN#nd1#Điều 25",
+    "77/2021/ND-CP#Điều 8",
+    "30/2020/ND-CP#Điều 38",
+    "5/2021/TT-TTCP#Điều 31",
+    "42/2013/ND-CP#Điều 29",
+    "89/2013/ND-CP#Điều 35",
+    "28/2013/ND-CP#Điều 13",
+    "232/2026/ND-CP#Điều 19",
+    "69/2017/ND-CP#Điều 5"
+   ],
+   "bm25_full": [
+    "3226/QD-DHDN#nd1#Điều 25",
+    "1489/QD-DHDN#nd1#Điều 36",
+    "77/2021/ND-CP#Điều 8",
+    "30/2020/ND-CP#Điều 38",
+    "5/2021/TT-TTCP#Điều 31",
+    "42/2013/ND-CP#Điều 29",
+    "89/2013/ND-CP#Điều 35",
+    "28/2013/ND-CP#Điều 13",
+    "69/2017/ND-CP#Điều 5",
+    "232/2026/ND-CP#Điều 19"
+   ],
+   "vector": [
+    "98/2023/ND-CP#Điều 117",
+    "84/2020/ND-CP#Điều 12",
+    "48/2023/ND-CP#Điều 3",
+    "28/2013/ND-CP#Điều 13",
+    "53/2022/ND-CP#Điều 30",
+    "50/2022/ND-CP#Điều 8",
+    "59/2019/ND-CP#Điều 89",
+    "27/2012/ND-CP#Điều 41",
+    "79/2020/ND-CP#Điều 12",
+    "232/2026/ND-CP#Điều 19"
+   ],
+   "hybrid": [
+    "28/2013/ND-CP#Điều 13",
+    "84/2020/ND-CP#Điều 12",
+    "98/2023/ND-CP#Điều 117",
+    "1489/QD-DHDN#nd1#Điều 36",
+    "232/2026/ND-CP#Điều 19",
+    "69/2017/ND-CP#Điều 5",
+    "50/2022/ND-CP#Điều 8",
+    "79/2020/ND-CP#Điều 12",
+    "30/2020/ND-CP#Điều 38",
+    "43/2023/ND-CP#Điều 70"
+   ],
+   "hybrid_kg": [
+    "28/2013/ND-CP#Điều 13",
+    "84/2020/ND-CP#Điều 12",
+    "98/2023/ND-CP#Điều 117",
+    "1489/QD-DHDN#nd1#Điều 36",
+    "232/2026/ND-CP#Điều 19",
+    "69/2017/ND-CP#Điều 5",
+    "50/2022/ND-CP#Điều 8",
+    "79/2020/ND-CP#Điều 12",
+    "30/2020/ND-CP#Điều 38",
+    "43/2023/ND-CP#Điều 70"
+   ],
+   "hybrid_rerank": [
+    "30/2020/ND-CP#Điều 38",
+    "43/2023/ND-CP#Điều 70",
+    "28/2013/ND-CP#Điều 13",
+    "232/2026/ND-CP#Điều 19",
+    "48/2023/ND-CP#Điều 3",
+    "98/2023/ND-CP#Điều 117",
+    "79/2020/ND-CP#Điều 12",
+    "1489/QD-DHDN#nd1#Điều 36",
+    "50/2022/ND-CP#Điều 8",
+    "42/2013/ND-CP#Điều 29"
+   ]
+  }
+ },
+ {
+  "name": "S15_fulltext_content",
+  "case": "S15",
+  "question": "Có Nội quy nào liên quan không?",
+  "kind": "fulltext",
+  "gold_size": 2,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.2,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.2,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.1,
+    "R@10": 0.5,
+    "nDCG@10": 0.19342640361727081,
+    "MRR": 0.125,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.1,
+    "R@10": 0.5,
+    "nDCG@10": 0.17723928678404774,
+    "MRR": 0.1,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.1,
+    "R@10": 0.5,
+    "nDCG@10": 0.2640681225725909,
+    "MRR": 0.25,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "P@10": 0.1,
+    "R@10": 0.5,
+    "nDCG@10": 0.38685280723454163,
+    "MRR": 0.5,
+    "R-Prec": 0.5,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "P@10": 0.1,
+    "R@10": 0.5,
+    "nDCG@10": 0.38685280723454163,
+    "MRR": 0.5,
+    "R-Prec": 0.5,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.1,
+    "R@10": 0.5,
+    "nDCG@10": 0.21840743681816419,
+    "MRR": 0.16666666666666666,
+    "R-Prec": 0.0,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "176/QD-DHBK#nd1",
+    "479/QD-DHBK#nd1"
+   ],
+   "chatbot": [
+    "479/QD-DHBK#nd1",
+    "176/QD-DHBK#nd1"
+   ],
+   "bm25": [
+    "1779/QD-DHBK#nd1",
+    "1829/QD-BGDDT#nd1",
+    "1841/QD-DHDN#nd1",
+    "36/QD-DHDN#nd1",
+    "1676/QD-DHDN#nd1",
+    "3536/QD-DHBK#nd1",
+    "5166/QD-DHDN#nd1",
+    "176/QD-DHBK#nd1",
+    "423/QD-DHBK#nd1",
+    "821/QD-BGDDT#nd1"
+   ],
+   "bm25_full": [
+    "1829/QD-BGDDT#nd1",
+    "423/QD-DHBK#nd1",
+    "5166/QD-DHDN#nd1",
+    "1676/QD-DHDN#nd1",
+    "36/QD-DHDN#nd1",
+    "821/QD-BGDDT#nd1",
+    "1001/QD-DHBK#nd2",
+    "3536/QD-DHBK#nd1",
+    "973/QD-DHDN#nd1",
+    "479/QD-DHBK#nd1"
+   ],
+   "vector": [
+    "1/2011/TT-BNV#nd1",
+    "16/2015/TT-BGDDT#nd1",
+    "973/QD-DHDN#nd1",
+    "479/QD-DHBK#nd1",
+    "2352/QD-DHBK#nd1",
+    "3758/QD-DHDN#nd1",
+    "1562/QD-DHBK#nd1",
+    "1474/QD-DHBK#nd1",
+    "905/QD-DHBK#nd1",
+    "2673/QD-DHBK#nd1"
+   ],
+   "hybrid": [
+    "973/QD-DHDN#nd1",
+    "479/QD-DHBK#nd1",
+    "16/2015/TT-BGDDT#nd1",
+    "423/QD-DHBK#nd1",
+    "1676/QD-DHDN#nd1",
+    "36/QD-DHDN#nd1",
+    "2352/QD-DHBK#nd1",
+    "1001/QD-DHBK#nd2",
+    "4420/QD-DHBK#nd1",
+    "3536/QD-DHBK#nd1"
+   ],
+   "hybrid_kg": [
+    "973/QD-DHDN#nd1",
+    "479/QD-DHBK#nd1",
+    "16/2015/TT-BGDDT#nd1",
+    "423/QD-DHBK#nd1",
+    "1676/QD-DHDN#nd1",
+    "36/QD-DHDN#nd1",
+    "2352/QD-DHBK#nd1",
+    "1001/QD-DHBK#nd2",
+    "4420/QD-DHBK#nd1",
+    "3536/QD-DHBK#nd1"
+   ],
+   "hybrid_rerank": [
+    "551/QD-DHDN#nd1",
+    "16/2015/TT-BGDDT#nd1",
+    "423/QD-DHBK#nd1",
+    "1/2011/TT-BNV#nd1",
+    "973/QD-DHDN#nd1",
+    "479/QD-DHBK#nd1",
+    "1676/QD-DHDN#nd1",
+    "36/QD-DHDN#nd1",
+    "2352/QD-DHBK#nd1",
+    "1001/QD-DHBK#nd2"
+   ]
+  }
+ },
+ {
+  "name": "S16_hybrid_expand",
+  "case": "S16",
+  "question": "Những văn bản gốc thẩm quyền cao nào liên quan tới Đại học Đà Nẵng?",
+  "kind": "multihop",
+  "gold_size": 6,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 0.4,
+    "recall": 0.6666666666666666,
+    "f1": 0.5,
+    "P@10": 0.4,
+    "R@10": 0.6666666666666666,
+    "nDCG@10": 0.7409096387260824,
+    "MRR": 1.0,
+    "R-Prec": 0.6666666666666666,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 0.046875,
+    "recall": 0.5,
+    "f1": 0.08571428571428572,
+    "P@10": 0.2,
+    "R@10": 0.3333333333333333,
+    "nDCG@10": 0.3936948167222716,
+    "MRR": 1.0,
+    "R-Prec": 0.16666666666666666,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.013333333333333334,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 0.16666666666666666,
+    "recall": 0.16666666666666666,
+    "f1": 0.16666666666666666,
+    "P@10": 0.2,
+    "R@10": 0.3333333333333333,
+    "nDCG@10": 0.2086566256907821,
+    "MRR": 0.16666666666666666,
+    "R-Prec": 0.16666666666666666,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "32/CP",
+    "10/2020/TT-BGDĐT",
+    "08/2021/TT-BGDĐT",
+    "08/2014/TT-BGDĐT",
+    "99/2019/NĐ-CP",
+    "115/2020/NĐ-CP",
+    "18/2021/TT-BGDĐT",
+    "08/2022/TT-BGDĐT",
+    "12/2017/TT-BGDĐT",
+    "18/2017/QĐ-TTg"
+   ],
+   "chatbot": [
+    "99/2019/NĐ-CP",
+    "30/2020/NĐ-CP",
+    "86/2018/NĐ-CP",
+    "85/2023/NĐ-CP",
+    "05/NQ-HĐĐH",
+    "86/2021/NĐ-CP",
+    "60/2021/NĐ-CP",
+    "08/NQ-HĐĐH",
+    "08/2012/QH13",
+    "01/2013/NĐ-CP"
+   ],
+   "bm25": [
+    "806/QĐ-ĐHBK",
+    "2888/QĐ-ĐHBK",
+    "3107/QĐ-ĐHĐN",
+    "542/QĐ-ĐHBK",
+    "5166/QĐ-ĐHĐN",
+    "80/2015/QH13",
+    "2858/QĐ-ĐHĐN",
+    "1779/QĐ-ĐHBK",
+    "2465/QĐ-ĐHBK",
+    "18/2017/QĐ-TTg"
+   ],
+   "bm25_full": [
+    "806/QĐ-ĐHBK",
+    "1356/QĐ-ĐHĐN",
+    "2858/QĐ-ĐHĐN",
+    "2465/QĐ-ĐHBK",
+    "447/QĐ-ĐHBK",
+    "542/QĐ-ĐHBK",
+    "5166/QĐ-ĐHĐN",
+    "3107/QĐ-ĐHĐN",
+    "448/QĐ-ĐHBK",
+    "23/NQ-HĐT"
+   ],
+   "vector": [
+    "5166/QĐ-ĐHĐN",
+    "2858/QĐ-ĐHĐN",
+    "1356/QĐ-ĐHĐN",
+    "3107/QĐ-ĐHĐN",
+    "3109/QĐ-ĐHĐN",
+    "1280/QĐ-ĐHĐN",
+    "551/QĐ-ĐHĐN",
+    "23/NQ-HĐĐH",
+    "08/NQ-HĐĐH",
+    "4653/QĐ-ĐHĐN"
+   ],
+   "hybrid": [
+    "1356/QĐ-ĐHĐN",
+    "2858/QĐ-ĐHĐN",
+    "5166/QĐ-ĐHĐN",
+    "806/QĐ-ĐHBK",
+    "3107/QĐ-ĐHĐN",
+    "23/NQ-HĐĐH",
+    "542/QĐ-ĐHBK",
+    "4801/QĐ-ĐHĐN",
+    "08/NQ-HĐĐH",
+    "4912/QĐ-ĐHĐN"
+   ],
+   "hybrid_kg": [
+    "1356/QĐ-ĐHĐN",
+    "2858/QĐ-ĐHĐN",
+    "5166/QĐ-ĐHĐN",
+    "806/QĐ-ĐHBK",
+    "3107/QĐ-ĐHĐN",
+    "32/CP",
+    "10/2020/TT-BGDĐT",
+    "21/2019/TT-BGDĐT",
+    "08/NQ-HĐĐH",
+    "27/2019/TT-BGDĐT"
+   ],
+   "hybrid_rerank": [
+    "1356/QĐ-ĐHĐN",
+    "5166/QĐ-ĐHĐN",
+    "542/QĐ-ĐHBK",
+    "2858/QĐ-ĐHĐN",
+    "32/NQ-HĐĐH",
+    "23/NQ-HĐĐH",
+    "3107/QĐ-ĐHĐN",
+    "2721/QĐ-ĐHĐN",
+    "23/NQ-HĐT",
+    "448/QĐ-ĐHBK"
+   ]
+  }
+ },
+ {
+  "name": "S17_top_organizations",
+  "case": "S17",
+  "question": "Cơ quan nào ban hành nhiều văn bản nhất?",
+  "kind": "ranking",
+  "gold_size": 10,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 1.0,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 1.0,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": false
+   },
+   "bm25_full": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": false
+   },
+   "vector": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": false
+   },
+   "hybrid": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": false
+   },
+   "hybrid_kg": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": false
+   },
+   "hybrid_rerank": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": false
+   }
+  },
+  "top": {
+   "cypher": [
+    "Bộ Giáo dục và Đào tạo",
+    "Trường Đại học Bách khoa",
+    "Đại học Đà Nẵng",
+    "Quốc hội",
+    "Chính phủ",
+    "Thủ tướng Chính phủ",
+    "Thanh tra Chính phủ",
+    "Hội đồng Đại học Đà Nẵng",
+    "Bộ Nội vụ",
+    "Hội đồng Trường Đại học Bách khoa"
+   ],
+   "chatbot": [
+    "Bộ Giáo dục và Đào tạo",
+    "Trường Đại học Bách khoa",
+    "Đại học Đà Nẵng",
+    "Quốc hội",
+    "Chính phủ",
+    "Thủ tướng Chính phủ",
+    "Thanh tra Chính phủ",
+    "Hội đồng Đại học Đà Nẵng",
+    "Bộ Nội vụ",
+    "Hội đồng Trường Đại học Bách khoa"
+   ]
+  }
+ },
+ {
+  "name": "S18_status_distribution",
+  "case": "S18",
+  "question": "Bao nhiêu văn bản còn hiệu lực, bao nhiêu hết hiệu lực?",
+  "kind": "distribution",
+  "gold_size": null,
+  "count_question": true,
+  "systems": {
+   "cypher": {
+    "correct": true
+   },
+   "chatbot": {
+    "correct": true
+   },
+   "bm25": {
+    "correct": false,
+    "applicable": false
+   },
+   "bm25_full": {
+    "correct": false,
+    "applicable": false
+   },
+   "vector": {
+    "correct": false,
+    "applicable": false
+   },
+   "hybrid": {
+    "correct": false,
+    "applicable": false
+   },
+   "hybrid_kg": {
+    "correct": false,
+    "applicable": false
+   },
+   "hybrid_rerank": {
+    "correct": false,
+    "applicable": false
+   }
+  },
+  "top": {}
+ },
+ {
+  "name": "S19_multi_facet_and",
+  "case": "S19",
+  "question": "Văn bản nào về Công tác sinh viên, áp dụng cho Người học, do chính Trường ĐHBK ban hành?",
+  "kind": "lookup",
+  "gold_size": 12,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 1.0,
+    "R@10": 0.8333333333333334,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 1.0,
+    "R@10": 0.8333333333333334,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.16666666666666666,
+    "recall": 0.16666666666666666,
+    "f1": 0.16666666666666666,
+    "P@10": 0.2,
+    "R@10": 0.16666666666666666,
+    "nDCG@10": 0.31488013066763093,
+    "MRR": 1.0,
+    "R-Prec": 0.16666666666666666,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.25,
+    "recall": 0.25,
+    "f1": 0.25,
+    "P@10": 0.3,
+    "R@10": 0.25,
+    "nDCG@10": 0.22082856303278728,
+    "MRR": 0.2,
+    "R-Prec": 0.25,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "P@10": 0.5,
+    "R@10": 0.4166666666666667,
+    "nDCG@10": 0.5919268187287083,
+    "MRR": 1.0,
+    "R-Prec": 0.5,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "P@10": 0.5,
+    "R@10": 0.4166666666666667,
+    "nDCG@10": 0.48068140169045714,
+    "MRR": 0.5,
+    "R-Prec": 0.5,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 0.25,
+    "recall": 0.25,
+    "f1": 0.25,
+    "P@10": 0.3,
+    "R@10": 0.25,
+    "nDCG@10": 0.3436966913921454,
+    "MRR": 0.5,
+    "R-Prec": 0.25,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.4166666666666667,
+    "recall": 0.4166666666666667,
+    "f1": 0.4166666666666667,
+    "P@10": 0.4,
+    "R@10": 0.3333333333333333,
+    "nDCG@10": 0.5541432109622958,
+    "MRR": 1.0,
+    "R-Prec": 0.4166666666666667,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "1088/QĐ-ĐHBK",
+    "806/QĐ-ĐHBK",
+    "1274/QĐ-ĐHBK",
+    "1414/QĐ-ĐHBK",
+    "3337/QĐ-ĐHBK",
+    "1216/QĐ-ĐHBK",
+    "1001/QĐ-ĐHBK",
+    "4420/QĐ-ĐHBK",
+    "3707/QĐ-ĐHBK",
+    "29/QĐ-ĐHBK"
+   ],
+   "chatbot": [
+    "5543/QĐ-ĐHBK",
+    "3707/QĐ-ĐHBK",
+    "4420/QĐ-ĐHBK",
+    "1216/QĐ-ĐHBK",
+    "1088/QĐ-ĐHBK",
+    "3337/QĐ-ĐHBK",
+    "2231/QĐ-ĐHBK",
+    "1414/QĐ-ĐHBK",
+    "1001/QĐ-ĐHBK",
+    "806/QĐ-ĐHBK"
+   ],
+   "bm25": [
+    "1414/QĐ-ĐHBK",
+    "2465/QĐ-ĐHBK",
+    "2721/QĐ-ĐHĐN",
+    "1001/QĐ-ĐHBK",
+    "10/2026/NQ-CP",
+    "10/2016/TT-BGDĐT",
+    "1616/QĐ-ĐHBK",
+    "30/2020/NĐ-CP",
+    "01/2011/TT-BNV",
+    "447/QĐ-ĐHBK"
+   ],
+   "bm25_full": [
+    "2465/QĐ-ĐHBK",
+    "1616/QĐ-ĐHBK",
+    "2721/QĐ-ĐHĐN",
+    "10/2016/TT-BGDĐT",
+    "1001/QĐ-ĐHBK",
+    "3646/QĐ-ĐHBK",
+    "30/2020/NĐ-CP",
+    "1216/QĐ-ĐHBK",
+    "4420/QĐ-ĐHBK",
+    "2888/QĐ-ĐHBK"
+   ],
+   "vector": [
+    "1001/QĐ-ĐHBK",
+    "1216/QĐ-ĐHBK",
+    "1616/QĐ-ĐHBK",
+    "1214/QĐ-ĐHBK",
+    "2231/QĐ-ĐHBK",
+    "4420/QĐ-ĐHBK",
+    "23/NQ-HĐT",
+    "3337/QĐ-ĐHBK",
+    "4303/QĐ-ĐHBK",
+    "423/QĐ-ĐHBK"
+   ],
+   "hybrid": [
+    "1616/QĐ-ĐHBK",
+    "1001/QĐ-ĐHBK",
+    "1216/QĐ-ĐHBK",
+    "4420/QĐ-ĐHBK",
+    "3646/QĐ-ĐHBK",
+    "10/2016/TT-BGDĐT",
+    "2231/QĐ-ĐHBK",
+    "2721/QĐ-ĐHĐN",
+    "2465/QĐ-ĐHBK",
+    "1414/QĐ-ĐHBK"
+   ],
+   "hybrid_kg": [
+    "1616/QĐ-ĐHBK",
+    "1001/QĐ-ĐHBK",
+    "1216/QĐ-ĐHBK",
+    "4420/QĐ-ĐHBK",
+    "3646/QĐ-ĐHBK",
+    "32/CP",
+    "05/NQ-HĐT",
+    "08/NQ-HĐĐH",
+    "10/2020/TT-BGDĐT",
+    "13/NQ-HĐĐH"
+   ],
+   "hybrid_rerank": [
+    "4420/QĐ-ĐHBK",
+    "1001/QĐ-ĐHBK",
+    "3337/QĐ-ĐHBK",
+    "2347/QĐ-ĐHBK",
+    "1216/QĐ-ĐHBK",
+    "3646/QĐ-ĐHBK",
+    "1616/QĐ-ĐHBK",
+    "2888/QĐ-ĐHBK",
+    "2155/QĐ-ĐHBK",
+    "2465/QĐ-ĐHBK"
+   ]
+  }
+ },
+ {
+  "name": "S20_active_org_docs_that_amend",
+  "case": "S20",
+  "question": "Trong số văn bản còn hiệu lực do Trường ĐHBK ban hành, văn bản nào từng sửa đổi văn bản khác?",
+  "kind": "lookup",
+  "gold_size": 6,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.6,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 0.8571428571428571,
+    "recall": 1.0,
+    "f1": 0.923076923076923,
+    "P@10": 0.6,
+    "R@10": 1.0,
+    "nDCG@10": 0.9838048780283076,
+    "MRR": 1.0,
+    "R-Prec": 0.8333333333333334,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.045454545454545456,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.02857142857142857,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.1,
+    "R@10": 0.16666666666666666,
+    "nDCG@10": 0.09109240322345807,
+    "MRR": 0.1111111111111111,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.1,
+    "R@10": 0.16666666666666666,
+    "nDCG@10": 0.09546043308946735,
+    "MRR": 0.125,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.04,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.07142857142857142,
+    "R-Prec": 0.0,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "1121/QĐ-ĐHBK",
+    "1088/QĐ-ĐHBK",
+    "1077/QĐ-ĐHBK",
+    "2525/QĐ-ĐHBK",
+    "3707/QĐ-ĐHBK",
+    "1690/QĐ-ĐHBK"
+   ],
+   "chatbot": [
+    "1077/QĐ-ĐHBK",
+    "3707/QĐ-ĐHBK",
+    "1690/QĐ-ĐHBK",
+    "1088/QĐ-ĐHBK",
+    "22/NQ-HĐT",
+    "2525/QĐ-ĐHBK",
+    "1121/QĐ-ĐHBK"
+   ],
+   "bm25": [
+    "447/QĐ-ĐHBK",
+    "80/2015/QH13",
+    "2465/QĐ-ĐHBK",
+    "42/2020/TT-BGDĐT",
+    "01/2011/TT-BNV",
+    "448/QĐ-ĐHBK",
+    "46/2021/TT-BGDĐT",
+    "2888/QĐ-ĐHBK",
+    "2858/QĐ-ĐHĐN",
+    "542/QĐ-ĐHBK"
+   ],
+   "bm25_full": [
+    "80/2015/QH13",
+    "447/QĐ-ĐHBK",
+    "01/2011/TT-BNV",
+    "2465/QĐ-ĐHBK",
+    "1616/QĐ-ĐHBK",
+    "30/2020/NĐ-CP",
+    "5166/QĐ-ĐHĐN",
+    "4801/QĐ-ĐHĐN",
+    "2888/QĐ-ĐHBK",
+    "448/QĐ-ĐHBK"
+   ],
+   "vector": [
+    "2465/QĐ-ĐHBK",
+    "338/QĐ-ĐHBK",
+    "1616/QĐ-ĐHBK",
+    "1478/QĐ-ĐHBK",
+    "542/QĐ-ĐHBK",
+    "2652/QĐ-ĐHBK",
+    "04/QĐ-ĐHBK",
+    "1214/QĐ-ĐHBK",
+    "1690/QĐ-ĐHBK",
+    "771/QĐ-ĐHBK"
+   ],
+   "hybrid": [
+    "2465/QĐ-ĐHBK",
+    "1616/QĐ-ĐHBK",
+    "542/QĐ-ĐHBK",
+    "447/QĐ-ĐHBK",
+    "2888/QĐ-ĐHBK",
+    "338/QĐ-ĐHBK",
+    "806/QĐ-ĐHBK",
+    "1690/QĐ-ĐHBK",
+    "5166/QĐ-ĐHĐN",
+    "3646/QĐ-ĐHBK"
+   ],
+   "hybrid_kg": [
+    "2465/QĐ-ĐHBK",
+    "1616/QĐ-ĐHBK",
+    "542/QĐ-ĐHBK",
+    "447/QĐ-ĐHBK",
+    "2888/QĐ-ĐHBK",
+    "32/CP",
+    "08/NQ-HĐĐH",
+    "10/2020/TT-BGDĐT",
+    "13/NQ-HĐĐH",
+    "30/2020/NĐ-CP"
+   ],
+   "hybrid_rerank": [
+    "1616/QĐ-ĐHBK",
+    "2465/QĐ-ĐHBK",
+    "338/QĐ-ĐHBK",
+    "542/QĐ-ĐHBK",
+    "2652/QĐ-ĐHBK",
+    "1478/QĐ-ĐHBK",
+    "80/2015/QH13",
+    "4801/QĐ-ĐHĐN",
+    "30/2020/NĐ-CP",
+    "01/2011/TT-BNV"
+   ]
+  }
+ },
+ {
+  "name": "S21_gpa_rule",
+  "case": "S21",
+  "question": "Quy định tính điểm trung bình tích lũy và điểm trung bình học kỳ như thế nào?",
+  "kind": "fulltext",
+  "gold_size": 2,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 0.2,
+    "recall": 0.5,
+    "f1": 0.28571428571428575,
+    "P@10": 0.1,
+    "R@10": 0.5,
+    "nDCG@10": 0.2640681225725909,
+    "MRR": 0.25,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 0.1,
+    "recall": 1.0,
+    "f1": 0.18181818181818182,
+    "P@10": 0.2,
+    "R@10": 1.0,
+    "nDCG@10": 0.8772153153380493,
+    "MRR": 1.0,
+    "R-Prec": 0.5,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "P@10": 0.2,
+    "R@10": 1.0,
+    "nDCG@10": 0.6240505200038379,
+    "MRR": 0.5,
+    "R-Prec": 0.5,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "P@10": 0.2,
+    "R@10": 1.0,
+    "nDCG@10": 0.6240505200038379,
+    "MRR": 0.5,
+    "R-Prec": 0.5,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.2,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.2,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.2,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "P@10": 0.2,
+    "R@10": 1.0,
+    "nDCG@10": 0.6934264036172708,
+    "MRR": 0.5,
+    "R-Prec": 0.5,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "2231/QD-DHBK#nd1#Điều 4",
+    "56/2026/TT-BGDDT#nd1#Điều 14",
+    "2244/QD-DHBK#nd1#Điều 12",
+    "2244/QD-DHBK#nd1#Điều 11",
+    "2244/QD-DHBK#nd1#Điều 10"
+   ],
+   "chatbot": [
+    "56/2026/TT-BGDDT#nd1#Điều 13",
+    "8/2021/TT-BGDDT#nd1#Điều 10",
+    "2244/QD-DHBK#nd1#Điều 9",
+    "2244/QD-DHBK#nd1#Điều 11",
+    "1779/QD-DHBK#nd1#Điều 6",
+    "2367/QD-DHDN#nd1#Điều 4",
+    "2244/QD-DHBK#nd1#Điều 10",
+    "2231/QD-DHBK#nd1#Điều 4",
+    "8/2021/TT-BGDDT#nd1#Điều 18",
+    "2244/QD-DHBK#nd1#Điều 13"
+   ],
+   "bm25": [
+    "2244/QD-DHBK#nd1#Điều 9",
+    "56/2026/TT-BGDDT#nd1#Điều 13",
+    "8/2021/TT-BGDDT#nd1#Điều 10",
+    "2244/QD-DHBK#nd1#Điều 10",
+    "2244/QD-DHBK#nd1#Điều 11",
+    "56/2026/TT-BGDDT#nd1#Điều 12",
+    "8/2021/TT-BGDDT#nd1#Điều 9",
+    "1779/QD-DHBK#nd1#Điều 6",
+    "3240/QD-DHBK#nd1#Điều 5",
+    "3337/QD-DHBK#nd1#Điều 9"
+   ],
+   "bm25_full": [
+    "2244/QD-DHBK#nd1#Điều 9",
+    "56/2026/TT-BGDDT#nd1#Điều 13",
+    "8/2021/TT-BGDDT#nd1#Điều 10",
+    "2244/QD-DHBK#nd1#Điều 10",
+    "2244/QD-DHBK#nd1#Điều 11",
+    "56/2026/TT-BGDDT#nd1#Điều 12",
+    "8/2021/TT-BGDDT#nd1#Điều 9",
+    "1779/QD-DHBK#nd1#Điều 6",
+    "3240/QD-DHBK#nd1#Điều 5",
+    "3337/QD-DHBK#nd1#Điều 9"
+   ],
+   "vector": [
+    "2244/QD-DHBK#nd1#Điều 11",
+    "56/2026/TT-BGDDT#nd1#Điều 13",
+    "8/2021/TT-BGDDT#nd1#Điều 10",
+    "2367/QD-DHDN#nd1#Điều 4",
+    "245/HD-DHDN#nd1#1",
+    "1779/QD-DHBK#nd1#Điều 6",
+    "3875/QD-DHBK#nd1#Điều 24",
+    "16/2015/TT-BGDDT#nd1#Điều 13",
+    "56/2026/TT-BGDDT#nd1#Điều 12",
+    "2244/QD-DHBK#nd1#Điều 9"
+   ],
+   "hybrid": [
+    "56/2026/TT-BGDDT#nd1#Điều 13",
+    "2244/QD-DHBK#nd1#Điều 11",
+    "8/2021/TT-BGDDT#nd1#Điều 10",
+    "2244/QD-DHBK#nd1#Điều 9",
+    "1779/QD-DHBK#nd1#Điều 6",
+    "2367/QD-DHDN#nd1#Điều 4",
+    "56/2026/TT-BGDDT#nd1#Điều 12",
+    "8/2021/TT-BGDDT#nd1#Điều 9",
+    "3875/QD-DHBK#nd1#Điều 24",
+    "2244/QD-DHBK#nd1#Điều 13"
+   ],
+   "hybrid_kg": [
+    "56/2026/TT-BGDDT#nd1#Điều 13",
+    "2244/QD-DHBK#nd1#Điều 11",
+    "8/2021/TT-BGDDT#nd1#Điều 10",
+    "2244/QD-DHBK#nd1#Điều 9",
+    "1779/QD-DHBK#nd1#Điều 6",
+    "2367/QD-DHDN#nd1#Điều 4",
+    "56/2026/TT-BGDDT#nd1#Điều 12",
+    "8/2021/TT-BGDDT#nd1#Điều 9",
+    "3875/QD-DHBK#nd1#Điều 24",
+    "2244/QD-DHBK#nd1#Điều 13"
+   ],
+   "hybrid_rerank": [
+    "8/2021/TT-BGDDT#nd1#Điều 10",
+    "2244/QD-DHBK#nd1#Điều 11",
+    "56/2026/TT-BGDDT#nd1#Điều 13",
+    "1779/QD-DHBK#nd1#Điều 6",
+    "3875/QD-DHBK#nd1#Điều 24",
+    "2244/QD-DHBK#nd1#Điều 12",
+    "56/2026/TT-BGDDT#nd1#Điều 14",
+    "2900/QD-DHDN#nd1#Điều 9",
+    "2244/QD-DHBK#nd1#Điều 13",
+    "2367/QD-DHDN#nd1#Điều 4"
+   ]
+  }
+ },
+ {
+  "name": "S22_academic_warning",
+  "case": "S22",
+  "question": "Bao nhiêu điểm thì bị cảnh báo học tập hoặc buộc thôi học?",
+  "kind": "fulltext",
+  "gold_size": 4,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 0.4,
+    "recall": 1.0,
+    "f1": 0.5714285714285715,
+    "P@10": 0.4,
+    "R@10": 1.0,
+    "nDCG@10": 0.9493885684853096,
+    "MRR": 1.0,
+    "R-Prec": 0.75,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 0.1875,
+    "recall": 0.75,
+    "f1": 0.3,
+    "P@10": 0.3,
+    "R@10": 0.75,
+    "nDCG@10": 0.6096199500078984,
+    "MRR": 0.5,
+    "R-Prec": 0.75,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.25,
+    "recall": 0.25,
+    "f1": 0.25,
+    "P@10": 0.3,
+    "R@10": 0.75,
+    "nDCG@10": 0.4582033340096983,
+    "MRR": 0.25,
+    "R-Prec": 0.25,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.25,
+    "recall": 0.25,
+    "f1": 0.25,
+    "P@10": 0.3,
+    "R@10": 0.75,
+    "nDCG@10": 0.4582033340096983,
+    "MRR": 0.25,
+    "R-Prec": 0.25,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1": 0.75,
+    "P@10": 0.4,
+    "R@10": 1.0,
+    "nDCG@10": 0.9047172294870751,
+    "MRR": 1.0,
+    "R-Prec": 0.75,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "P@10": 0.4,
+    "R@10": 1.0,
+    "nDCG@10": 0.715663226334951,
+    "MRR": 0.5,
+    "R-Prec": 0.5,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "P@10": 0.4,
+    "R@10": 1.0,
+    "nDCG@10": 0.715663226334951,
+    "MRR": 0.5,
+    "R-Prec": 0.5,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "P@10": 0.4,
+    "R@10": 1.0,
+    "nDCG@10": 0.8756458727267334,
+    "MRR": 1.0,
+    "R-Prec": 0.5,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "2244/QD-DHBK#nd1#Điều 12",
+    "56/2026/TT-BGDDT#nd1#Điều 14",
+    "56/2026/TT-BGDDT#nd1#Điều 15",
+    "2347/QD-DHBK#nd1#Điều 17",
+    "1001/QD-DHBK#nd2#25",
+    "973/QD-DHDN#nd1#26",
+    "2244/QD-DHBK#nd1#Điều 9",
+    "29/QD-DHBK#nd1#Điều 4",
+    "2244/QD-DHBK#nd1#Điều 13",
+    "1001/QD-DHBK#nd1#Điều 17"
+   ],
+   "chatbot": [
+    "8/2021/TT-BGDDT#nd1#Điều 11",
+    "56/2026/TT-BGDDT#nd1#Điều 14",
+    "2244/QD-DHBK#nd1#Điều 12",
+    "56/2026/TT-BGDDT#nd1#Điều 15",
+    "29/QD-DHBK#nd1#Điều 4",
+    "10/2016/TT-BGDDT#nd1#Điều 9",
+    "1001/QD-DHBK#nd1#Điều 19",
+    "2347/QD-DHBK#nd1#Điều 17",
+    "2721/QD-DHDN#nd1#Điều 13",
+    "1274/QD-DHBK#Điều 1"
+   ],
+   "bm25": [
+    "1779/QD-DHBK#nd1#Điều 7",
+    "3875/QD-DHBK#nd1#Điều 29",
+    "8/2021/TT-BGDDT#nd1#Điều 11",
+    "56/2026/TT-BGDDT#nd1#Điều 14",
+    "2244/QD-DHBK#nd1#Điều 12",
+    "56/2026/TT-BGDDT#nd1#Điều 15",
+    "8/2021/TT-BGDDT#nd1#Điều 12",
+    "23/2021/TT-BGDDT#nd1#Điều 13",
+    "1214/QD-DHBK#nd1#Điều 40",
+    "2244/QD-DHBK#nd1#Điều 18"
+   ],
+   "bm25_full": [
+    "1779/QD-DHBK#nd1#Điều 7",
+    "3875/QD-DHBK#nd1#Điều 29",
+    "8/2021/TT-BGDDT#nd1#Điều 11",
+    "56/2026/TT-BGDDT#nd1#Điều 14",
+    "2244/QD-DHBK#nd1#Điều 12",
+    "56/2026/TT-BGDDT#nd1#Điều 15",
+    "8/2021/TT-BGDDT#nd1#Điều 12",
+    "23/2021/TT-BGDDT#nd1#Điều 13",
+    "1214/QD-DHBK#nd1#Điều 40",
+    "2244/QD-DHBK#nd1#Điều 18"
+   ],
+   "vector": [
+    "2244/QD-DHBK#nd1#Điều 12",
+    "8/2021/TT-BGDDT#nd1#Điều 11",
+    "56/2026/TT-BGDDT#nd1#Điều 14",
+    "2244/QD-DHBK#nd1#Điều 13",
+    "56/2026/TT-BGDDT#nd1#Điều 15",
+    "8/2021/TT-BGDDT#nd1#Điều 12",
+    "3604/QD-DHBK#nd1#Điều 14",
+    "1779/QD-DHBK#nd1#Điều 7",
+    "3707/QD-DHBK#Điều 1",
+    "1274/QD-DHBK#Điều 1"
+   ],
+   "hybrid": [
+    "8/2021/TT-BGDDT#nd1#Điều 11",
+    "2244/QD-DHBK#nd1#Điều 12",
+    "56/2026/TT-BGDDT#nd1#Điều 14",
+    "1779/QD-DHBK#nd1#Điều 7",
+    "56/2026/TT-BGDDT#nd1#Điều 15",
+    "8/2021/TT-BGDDT#nd1#Điều 12",
+    "3875/QD-DHBK#nd1#Điều 29",
+    "2244/QD-DHBK#nd1#Điều 13",
+    "3604/QD-DHBK#nd1#Điều 14",
+    "1214/QD-DHBK#nd1#Điều 25"
+   ],
+   "hybrid_kg": [
+    "8/2021/TT-BGDDT#nd1#Điều 11",
+    "2244/QD-DHBK#nd1#Điều 12",
+    "56/2026/TT-BGDDT#nd1#Điều 14",
+    "1779/QD-DHBK#nd1#Điều 7",
+    "56/2026/TT-BGDDT#nd1#Điều 15",
+    "8/2021/TT-BGDDT#nd1#Điều 12",
+    "3875/QD-DHBK#nd1#Điều 29",
+    "2244/QD-DHBK#nd1#Điều 13",
+    "3604/QD-DHBK#nd1#Điều 14",
+    "1214/QD-DHBK#nd1#Điều 25"
+   ],
+   "hybrid_rerank": [
+    "56/2026/TT-BGDDT#nd1#Điều 14",
+    "8/2021/TT-BGDDT#nd1#Điều 11",
+    "2244/QD-DHBK#nd1#Điều 12",
+    "8/2021/TT-BGDDT#nd1#Điều 12",
+    "56/2026/TT-BGDDT#nd1#Điều 15",
+    "2244/QD-DHBK#nd1#Điều 13",
+    "1779/QD-DHBK#nd1#Điều 7",
+    "3875/QD-DHBK#nd1#Điều 29",
+    "10/2016/TT-BGDDT#nd1#Điều 9",
+    "1214/QD-DHBK#nd1#Điều 25"
+   ]
+  }
+ },
+ {
+  "name": "S23_valid_absence_procedure",
+  "case": "S23",
+  "question": "Nghỉ có lý do chính đáng thì làm thủ tục ở đâu?",
+  "kind": "fulltext",
+  "gold_size": 3,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.045454545454545456,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.045454545454545456,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 0.6666666666666666,
+    "recall": 0.6666666666666666,
+    "f1": 0.6666666666666666,
+    "P@10": 0.2,
+    "R@10": 0.6666666666666666,
+    "nDCG@10": 0.7653606369886217,
+    "MRR": 1.0,
+    "R-Prec": 0.6666666666666666,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 0.3333333333333333,
+    "recall": 0.3333333333333333,
+    "f1": 0.3333333333333333,
+    "P@10": 0.2,
+    "R@10": 0.6666666666666666,
+    "nDCG@10": 0.41618115554873086,
+    "MRR": 0.3333333333333333,
+    "R-Prec": 0.3333333333333333,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 0.3333333333333333,
+    "recall": 0.3333333333333333,
+    "f1": 0.3333333333333333,
+    "P@10": 0.2,
+    "R@10": 0.6666666666666666,
+    "nDCG@10": 0.41618115554873086,
+    "MRR": 0.3333333333333333,
+    "R-Prec": 0.3333333333333333,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.2,
+    "R@10": 0.6666666666666666,
+    "nDCG@10": 0.35853358850813305,
+    "MRR": 0.25,
+    "R-Prec": 0.0,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "551/QD-DHDN#nd1#Điều 49",
+    "551/QD-DHDN#nd1#49",
+    "3604/QD-DHBK#nd1#Điều 13",
+    "10/2016/TT-BGDDT#nd1#Điều 10",
+    "1001/QD-DHBK#nd1#Điều 20",
+    "2721/QD-DHDN#nd1#Điều 14",
+    "4473/QD-DHDN#nd1#Điều 14",
+    "45/2019/QH14#Điều 188",
+    "551/QD-DHDN#nd1#28",
+    "551/QD-DHDN#nd1#Điều 28"
+   ],
+   "chatbot": [
+    "551/QD-DHDN#nd1#Điều 49",
+    "551/QD-DHDN#nd1#49",
+    "58/2010/QH12#Điều 13",
+    "3604/QD-DHBK#nd1#Điều 13",
+    "551/QD-DHDN#nd1#Điều 28",
+    "551/QD-DHDN#nd1#28",
+    "4374/QD-DHBK#nd1#Điều 4",
+    "27/2012/ND-CP#Điều 10",
+    "1/2021/TT-TTCP#Điều 4",
+    "27/2012/ND-CP#Điều 11"
+   ],
+   "bm25": [
+    "259/2026/ND-CP#Điều 54",
+    "551/QD-DHDN#nd1#Điều 49",
+    "551/QD-DHDN#nd1#49",
+    "50/2022/ND-CP#Điều 4",
+    "58/2010/QH12#Điều 13",
+    "1974/QD-DHDN#nd1#Điều 6",
+    "100/2015/QH13#Điều 126",
+    "1/VBHN-VPQH#Điều 126",
+    "45/2019/QH14#Điều 109",
+    "1974/QD-DHDN#nd1#Điều 8"
+   ],
+   "bm25_full": [
+    "259/2026/ND-CP#Điều 54",
+    "551/QD-DHDN#nd1#Điều 49",
+    "551/QD-DHDN#nd1#49",
+    "50/2022/ND-CP#Điều 4",
+    "58/2010/QH12#Điều 13",
+    "1974/QD-DHDN#nd1#Điều 6",
+    "1/VBHN-VPQH#Điều 126",
+    "100/2015/QH13#Điều 126",
+    "45/2019/QH14#Điều 109",
+    "1974/QD-DHDN#nd1#Điều 8"
+   ],
+   "vector": [
+    "1214/QD-DHBK#nd1#Điều 40",
+    "2244/QD-DHBK#nd1#Điều 18",
+    "23/2021/TT-BGDDT#nd1#Điều 13",
+    "1199/QD-DHBK#nd1#Điều 21",
+    "8/2021/TT-BGDDT#nd1#Điều 15",
+    "3875/QD-DHBK#nd1#Điều 28",
+    "1199/QD-DHBK#nd1#Điều 20",
+    "3604/QD-DHBK#nd1#Điều 13",
+    "595/QD-DHBK#nd1#Điều 22",
+    "1/2011/TT-BNV#nd1#27"
+   ],
+   "hybrid": [
+    "551/QD-DHDN#nd1#49",
+    "3604/QD-DHBK#nd1#Điều 13",
+    "2244/QD-DHBK#nd1#Điều 18",
+    "551/QD-DHDN#nd1#Điều 49",
+    "1214/QD-DHBK#nd1#Điều 40",
+    "1974/QD-DHDN#nd1#Điều 8",
+    "8/2021/TT-BGDDT#nd1#Điều 15",
+    "23/2021/TT-BGDDT#nd1#Điều 13",
+    "58/2010/QH12#Điều 13",
+    "259/2026/ND-CP#Điều 54"
+   ],
+   "hybrid_kg": [
+    "551/QD-DHDN#nd1#49",
+    "3604/QD-DHBK#nd1#Điều 13",
+    "2244/QD-DHBK#nd1#Điều 18",
+    "551/QD-DHDN#nd1#Điều 49",
+    "1214/QD-DHBK#nd1#Điều 40",
+    "1974/QD-DHDN#nd1#Điều 8",
+    "8/2021/TT-BGDDT#nd1#Điều 15",
+    "23/2021/TT-BGDDT#nd1#Điều 13",
+    "58/2010/QH12#Điều 13",
+    "259/2026/ND-CP#Điều 54"
+   ],
+   "hybrid_rerank": [
+    "3604/QD-DHBK#nd1#Điều 13",
+    "551/QD-DHDN#nd1#49",
+    "551/QD-DHDN#nd1#Điều 49",
+    "1214/QD-DHBK#nd1#Điều 40",
+    "8/2021/TT-BGDDT#nd1#Điều 15",
+    "23/2021/TT-BGDDT#nd1#Điều 13",
+    "2244/QD-DHBK#nd1#Điều 18",
+    "1974/QD-DHDN#nd1#Điều 8",
+    "551/QD-DHDN#nd1#Điều 52",
+    "129/2025/QH15#Điều 32"
+   ]
+  }
+ },
+ {
+  "name": "S24_graduation_conditions",
+  "case": "S24",
+  "question": "Điều kiện để được xét công nhận tốt nghiệp là gì?",
+  "kind": "fulltext",
+  "gold_size": 3,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 0.2,
+    "recall": 0.6666666666666666,
+    "f1": 0.30769230769230765,
+    "P@10": 0.2,
+    "R@10": 0.6666666666666666,
+    "nDCG@10": 0.7653606369886217,
+    "MRR": 1.0,
+    "R-Prec": 0.6666666666666666,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 0.15,
+    "recall": 1.0,
+    "f1": 0.2608695652173913,
+    "P@10": 0.2,
+    "R@10": 0.6666666666666666,
+    "nDCG@10": 0.41618115554873086,
+    "MRR": 0.3333333333333333,
+    "R-Prec": 0.3333333333333333,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.3333333333333333,
+    "recall": 0.3333333333333333,
+    "f1": 0.3333333333333333,
+    "P@10": 0.2,
+    "R@10": 0.6666666666666666,
+    "nDCG@10": 0.6713860725233041,
+    "MRR": 1.0,
+    "R-Prec": 0.3333333333333333,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.3333333333333333,
+    "recall": 0.3333333333333333,
+    "f1": 0.3333333333333333,
+    "P@10": 0.2,
+    "R@10": 0.6666666666666666,
+    "nDCG@10": 0.6713860725233041,
+    "MRR": 1.0,
+    "R-Prec": 0.3333333333333333,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 0.6666666666666666,
+    "recall": 0.6666666666666666,
+    "f1": 0.6666666666666666,
+    "P@10": 0.2,
+    "R@10": 0.6666666666666666,
+    "nDCG@10": 0.7653606369886217,
+    "MRR": 1.0,
+    "R-Prec": 0.6666666666666666,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 0.6666666666666666,
+    "recall": 0.6666666666666666,
+    "f1": 0.6666666666666666,
+    "P@10": 0.2,
+    "R@10": 0.6666666666666666,
+    "nDCG@10": 0.7653606369886217,
+    "MRR": 1.0,
+    "R-Prec": 0.6666666666666666,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 0.6666666666666666,
+    "recall": 0.6666666666666666,
+    "f1": 0.6666666666666666,
+    "P@10": 0.2,
+    "R@10": 0.6666666666666666,
+    "nDCG@10": 0.7653606369886217,
+    "MRR": 1.0,
+    "R-Prec": 0.6666666666666666,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.6666666666666666,
+    "recall": 0.6666666666666666,
+    "f1": 0.6666666666666666,
+    "P@10": 0.3,
+    "R@10": 1.0,
+    "nDCG@10": 0.9217868789962071,
+    "MRR": 1.0,
+    "R-Prec": 0.6666666666666666,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "2244/QD-DHBK#nd1#Điều 17",
+    "56/2026/TT-BGDDT#nd1#Điều 17",
+    "3875/QD-DHBK#nd1#Điều 23",
+    "53/2026/TT-BGDDT#nd1#Điều 13",
+    "1779/QD-DHBK#nd1#Điều 8",
+    "28/2024/TT-BGDDT#Điều 9",
+    "4473/QD-DHDN#nd1#Điều 5",
+    "2414/QD-DHDN#nd1#Điều 4",
+    "6/2026/TT-BGDDT#nd1#Điều 5",
+    "1609/QD-DHBK#nd1#Điều 3"
+   ],
+   "chatbot": [
+    "1841/QD-DHDN#nd1#Điều 4",
+    "1214/QD-DHBK#nd1#Điều 29",
+    "2244/QD-DHBK#nd1#Điều 17",
+    "8/2021/TT-BGDDT#nd1#Điều 14",
+    "56/2026/TT-BGDDT#nd1#Điều 17",
+    "13/2026/TT-BGDDT#nd3#1",
+    "23/2021/TT-BGDDT#nd1#Điều 12",
+    "3875/QD-DHBK#nd1#Điều 23",
+    "23/2016/TT-BGDDT#Điều 13",
+    "53/2026/TT-BGDDT#nd1#Điều 13"
+   ],
+   "bm25": [
+    "2244/QD-DHBK#nd1#Điều 17",
+    "23/2016/TT-BGDDT#Điều 13",
+    "8/2021/TT-BGDDT#nd1#Điều 14",
+    "56/2026/TT-BGDDT#nd1#Điều 17",
+    "1779/QD-DHBK#nd1#Điều 8",
+    "23/2021/TT-BGDDT#nd1#Điều 12",
+    "13/2026/TT-BGDDT#nd3#1",
+    "1214/QD-DHBK#nd1#Điều 29",
+    "1841/QD-DHDN#nd1#Điều 4",
+    "3875/QD-DHBK#nd1#Điều 23"
+   ],
+   "bm25_full": [
+    "2244/QD-DHBK#nd1#Điều 17",
+    "23/2016/TT-BGDDT#Điều 13",
+    "8/2021/TT-BGDDT#nd1#Điều 14",
+    "56/2026/TT-BGDDT#nd1#Điều 17",
+    "1779/QD-DHBK#nd1#Điều 8",
+    "23/2021/TT-BGDDT#nd1#Điều 12",
+    "13/2026/TT-BGDDT#nd3#1",
+    "1214/QD-DHBK#nd1#Điều 29",
+    "1841/QD-DHDN#nd1#Điều 4",
+    "3875/QD-DHBK#nd1#Điều 23"
+   ],
+   "vector": [
+    "2244/QD-DHBK#nd1#Điều 17",
+    "56/2026/TT-BGDDT#nd1#Điều 17",
+    "8/2021/TT-BGDDT#nd1#Điều 14",
+    "1214/QD-DHBK#nd1#Điều 29",
+    "23/2016/TT-BGDDT#Điều 13",
+    "23/2021/TT-BGDDT#nd1#Điều 12",
+    "1841/QD-DHDN#nd1#Điều 4",
+    "3875/QD-DHBK#nd1#Điều 23",
+    "53/2026/TT-BGDDT#nd1#Điều 13",
+    "13/2026/TT-BGDDT#Điều 13"
+   ],
+   "hybrid": [
+    "2244/QD-DHBK#nd1#Điều 17",
+    "56/2026/TT-BGDDT#nd1#Điều 17",
+    "8/2021/TT-BGDDT#nd1#Điều 14",
+    "23/2016/TT-BGDDT#Điều 13",
+    "1214/QD-DHBK#nd1#Điều 29",
+    "23/2021/TT-BGDDT#nd1#Điều 12",
+    "1779/QD-DHBK#nd1#Điều 8",
+    "1841/QD-DHDN#nd1#Điều 4",
+    "3875/QD-DHBK#nd1#Điều 23",
+    "53/2026/TT-BGDDT#nd1#Điều 13"
+   ],
+   "hybrid_kg": [
+    "2244/QD-DHBK#nd1#Điều 17",
+    "56/2026/TT-BGDDT#nd1#Điều 17",
+    "8/2021/TT-BGDDT#nd1#Điều 14",
+    "23/2016/TT-BGDDT#Điều 13",
+    "1214/QD-DHBK#nd1#Điều 29",
+    "23/2021/TT-BGDDT#nd1#Điều 12",
+    "1779/QD-DHBK#nd1#Điều 8",
+    "1841/QD-DHDN#nd1#Điều 4",
+    "3875/QD-DHBK#nd1#Điều 23",
+    "53/2026/TT-BGDDT#nd1#Điều 13"
+   ],
+   "hybrid_rerank": [
+    "56/2026/TT-BGDDT#nd1#Điều 17",
+    "2244/QD-DHBK#nd1#Điều 17",
+    "8/2021/TT-BGDDT#nd1#Điều 14",
+    "3875/QD-DHBK#nd1#Điều 23",
+    "23/2021/TT-BGDDT#nd1#Điều 12",
+    "53/2026/TT-BGDDT#nd1#Điều 13",
+    "4511/QD-DHBK#nd1#Điều 6",
+    "23/2016/TT-BGDDT#Điều 13",
+    "2367/QD-DHDN#nd1#Điều 7",
+    "1214/QD-DHBK#nd1#Điều 29"
+   ]
+  }
+ },
+ {
+  "name": "S25_graduation_ranking",
+  "case": "S25",
+  "question": "Xếp hạng tốt nghiệp loại giỏi, xuất sắc cần bao nhiêu điểm?",
+  "kind": "fulltext",
+  "gold_size": 4,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "P@10": 0.2,
+    "R@10": 0.5,
+    "nDCG@10": 0.36331756126716835,
+    "MRR": 0.3333333333333333,
+    "R-Prec": 0.5,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 0.05,
+    "recall": 0.25,
+    "f1": 0.08333333333333334,
+    "P@10": 0.1,
+    "R@10": 0.25,
+    "nDCG@10": 0.24630238874073,
+    "MRR": 0.5,
+    "R-Prec": 0.25,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.25,
+    "recall": 0.25,
+    "f1": 0.25,
+    "P@10": 0.1,
+    "R@10": 0.25,
+    "nDCG@10": 0.24630238874073,
+    "MRR": 0.5,
+    "R-Prec": 0.25,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.25,
+    "recall": 0.25,
+    "f1": 0.25,
+    "P@10": 0.1,
+    "R@10": 0.25,
+    "nDCG@10": 0.24630238874073,
+    "MRR": 0.5,
+    "R-Prec": 0.25,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.1,
+    "R@10": 0.25,
+    "nDCG@10": 0.11751610475642714,
+    "MRR": 0.1111111111111111,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 0.25,
+    "recall": 0.25,
+    "f1": 0.25,
+    "P@10": 0.2,
+    "R@10": 0.5,
+    "nDCG@10": 0.3973220069685352,
+    "MRR": 0.5,
+    "R-Prec": 0.25,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 0.25,
+    "recall": 0.25,
+    "f1": 0.25,
+    "P@10": 0.2,
+    "R@10": 0.5,
+    "nDCG@10": 0.3973220069685352,
+    "MRR": 0.5,
+    "R-Prec": 0.25,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.25,
+    "recall": 0.25,
+    "f1": 0.25,
+    "P@10": 0.1,
+    "R@10": 0.25,
+    "nDCG@10": 0.19519002499605084,
+    "MRR": 0.3333333333333333,
+    "R-Prec": 0.25,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "3875/QD-DHBK#nd1#Điều 24",
+    "2858/QD-DHDN#nd1#3",
+    "56/2026/TT-BGDDT#nd1#Điều 17",
+    "2244/QD-DHBK#nd1#Điều 17"
+   ],
+   "chatbot": [
+    "3875/QD-DHBK#nd1#Điều 24",
+    "56/2026/TT-BGDDT#nd1#Điều 17",
+    "5/2024/TT-BGDDT#Điều 3",
+    "5/2024/TT-BGDDT#Điều 5",
+    "5/2024/TT-BGDDT#Điều 4",
+    "5/2024/TT-BGDDT#Điều 6",
+    "551/QD-DHDN#nd1#Điều 45",
+    "551/QD-DHDN#nd1#45",
+    "10/2026/TT-BGDDT#nd1#Điều 13",
+    "245/HD-DHDN#nd1#41"
+   ],
+   "bm25": [
+    "3875/QD-DHBK#nd1#Điều 24",
+    "56/2026/TT-BGDDT#nd1#Điều 17",
+    "1478/QD-DHBK#nd1#IV",
+    "1818/QD-BGDDT#nd1#Điều 19",
+    "1818/QD-BGDDT#nd1#Điều 14",
+    "3086/QD-BGDDT#nd1#Điều 13",
+    "3086/QD-BGDDT#nd1#Điều 18",
+    "3086/QD-BGDDT#nd1#Điều 12",
+    "1818/QD-BGDDT#nd1#Điều 18",
+    "1818/QD-BGDDT#nd1#Điều 13"
+   ],
+   "bm25_full": [
+    "3875/QD-DHBK#nd1#Điều 24",
+    "56/2026/TT-BGDDT#nd1#Điều 17",
+    "1478/QD-DHBK#nd1#IV",
+    "1818/QD-BGDDT#nd1#Điều 19",
+    "3086/QD-BGDDT#nd1#Điều 13",
+    "1818/QD-BGDDT#nd1#Điều 14",
+    "3086/QD-BGDDT#nd1#Điều 18",
+    "1818/QD-BGDDT#nd1#Điều 13",
+    "1818/QD-BGDDT#nd1#Điều 18",
+    "3086/QD-BGDDT#nd1#Điều 17"
+   ],
+   "vector": [
+    "3875/QD-DHBK#nd1#Điều 24",
+    "16/2015/TT-BGDDT#nd1#Điều 9",
+    "3758/QD-DHDN#nd1#Điều 9",
+    "245/HD-DHDN#nd1#41",
+    "8/2021/TT-BGDDT#nd1#Điều 10",
+    "2231/QD-DHBK#nd1#Điều 7",
+    "2367/QD-DHDN#nd1#Điều 4",
+    "1818/QD-BGDDT#nd1#Điều 7",
+    "2244/QD-DHBK#nd1#Điều 11",
+    "3086/QD-BGDDT#nd1#Điều 6"
+   ],
+   "hybrid": [
+    "3875/QD-DHBK#nd1#Điều 24",
+    "56/2026/TT-BGDDT#nd1#Điều 17",
+    "245/HD-DHDN#nd1#41",
+    "3758/QD-DHDN#nd1#Điều 9",
+    "2244/QD-DHBK#nd1#Điều 17",
+    "8/2021/TT-BGDDT#nd1#Điều 14",
+    "1818/QD-BGDDT#nd1#Điều 7",
+    "3086/QD-BGDDT#nd1#Điều 6",
+    "16/2015/TT-BGDDT#nd1#Điều 9",
+    "2367/QD-DHDN#nd1#Điều 7"
+   ],
+   "hybrid_kg": [
+    "3875/QD-DHBK#nd1#Điều 24",
+    "56/2026/TT-BGDDT#nd1#Điều 17",
+    "245/HD-DHDN#nd1#41",
+    "3758/QD-DHDN#nd1#Điều 9",
+    "2244/QD-DHBK#nd1#Điều 17",
+    "8/2021/TT-BGDDT#nd1#Điều 14",
+    "1818/QD-BGDDT#nd1#Điều 7",
+    "3086/QD-BGDDT#nd1#Điều 6",
+    "16/2015/TT-BGDDT#nd1#Điều 9",
+    "2367/QD-DHDN#nd1#Điều 7"
+   ],
+   "hybrid_rerank": [
+    "3875/QD-DHBK#nd1#Điều 24",
+    "8/2021/TT-BGDDT#nd1#Điều 14",
+    "56/2026/TT-BGDDT#nd1#Điều 17",
+    "3758/QD-DHDN#nd1#Điều 9",
+    "2367/QD-DHDN#nd1#Điều 7",
+    "16/2015/TT-BGDDT#nd1#Điều 9",
+    "1818/QD-BGDDT#nd1#Điều 7",
+    "3086/QD-BGDDT#nd1#Điều 6",
+    "1779/QD-DHBK#nd1#Điều 6",
+    "245/HD-DHDN#nd1#41"
+   ]
+  }
+ },
+ {
+  "name": "S26_foreign_language_exit",
+  "case": "S26",
+  "question": "Chuẩn đầu ra ngoại ngữ của sinh viên là gì?",
+  "kind": "fulltext",
+  "gold_size": 1,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 0.1,
+    "recall": 1.0,
+    "f1": 0.18181818181818182,
+    "P@10": 0.1,
+    "R@10": 1.0,
+    "nDCG@10": 0.6309297535714575,
+    "MRR": 0.5,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 0.05,
+    "recall": 1.0,
+    "f1": 0.09523809523809523,
+    "P@10": 0.1,
+    "R@10": 1.0,
+    "nDCG@10": 0.6309297535714575,
+    "MRR": 0.5,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.1,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.1,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.1,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.1,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.1,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.1,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "4511/QD-DHBK#nd1#Điều 3",
+    "4511/QD-DHBK#nd1#Điều 6",
+    "56/2026/TT-BGDDT#nd1#Điều 27",
+    "4511/QD-DHBK#nd1#Điều 8",
+    "1356/QD-DHDN#nd1#Điều 2",
+    "4511/QD-DHBK#nd1#Điều 7",
+    "56/2026/TT-BGDDT#nd1#Điều 16",
+    "53/2026/TT-BGDDT#nd1#Điều 4",
+    "3875/QD-DHBK#nd1#Điều 3",
+    "1050/QD-BGDDT#nd1#2"
+   ],
+   "chatbot": [
+    "56/2026/TT-BGDDT#nd1#Điều 27",
+    "4511/QD-DHBK#nd1#Điều 6",
+    "1214/QD-DHBK#nd1#Điều 11",
+    "4511/QD-DHBK#nd1#Điều 3",
+    "53/2026/TT-BGDDT#nd1#Điều 4",
+    "56/2026/TT-BGDDT#nd1#Điều 16",
+    "405/QD-DHBK#nd1#Điều 6",
+    "4511/QD-DHBK#nd1#Điều 1",
+    "23/2021/TT-BGDDT#nd1#Điều 2",
+    "4511/QD-DHBK#nd1#Điều 8"
+   ],
+   "bm25": [
+    "4511/QD-DHBK#nd1#Điều 6",
+    "4511/QD-DHBK#nd1#Điều 3",
+    "1345/QD-DHBK#nd1#Điều 7",
+    "4511/QD-DHBK#nd1#Điều 4",
+    "27/2009/TT-BGDDT#nd1#Điều 5",
+    "4511/QD-DHBK#nd1#Điều 9",
+    "4511/QD-DHBK#nd1#Điều 10",
+    "4511/QD-DHBK#nd1#Điều 1",
+    "27/2009/TT-BGDDT#nd1#Điều 4",
+    "405/QD-DHBK#nd1#Điều 6"
+   ],
+   "bm25_full": [
+    "4511/QD-DHBK#nd1#Điều 6",
+    "4511/QD-DHBK#nd1#Điều 3",
+    "1345/QD-DHBK#nd1#Điều 7",
+    "4511/QD-DHBK#nd1#Điều 4",
+    "27/2009/TT-BGDDT#nd1#Điều 5",
+    "4511/QD-DHBK#nd1#Điều 9",
+    "4511/QD-DHBK#nd1#Điều 10",
+    "4511/QD-DHBK#nd1#Điều 1",
+    "27/2009/TT-BGDDT#nd1#Điều 4",
+    "405/QD-DHBK#nd1#Điều 6"
+   ],
+   "vector": [
+    "4511/QD-DHBK#nd1#Điều 6",
+    "4511/QD-DHBK#nd1#Điều 4",
+    "1345/QD-DHBK#nd1#Điều 3",
+    "4511/QD-DHBK#nd1#Điều 11",
+    "1345/QD-DHBK#nd1#Điều 7",
+    "4511/QD-DHBK#nd1#Điều 5",
+    "4511/QD-DHBK#nd1#Điều 3",
+    "4511/QD-DHBK#nd1#Điều 10",
+    "4511/QD-DHBK#nd1#Điều 8",
+    "4511/QD-DHBK#nd1#Điều 1"
+   ],
+   "hybrid": [
+    "4511/QD-DHBK#nd1#Điều 6",
+    "4511/QD-DHBK#nd1#Điều 4",
+    "1345/QD-DHBK#nd1#Điều 7",
+    "4511/QD-DHBK#nd1#Điều 3",
+    "4511/QD-DHBK#nd1#Điều 10",
+    "4511/QD-DHBK#nd1#Điều 1",
+    "1345/QD-DHBK#nd1#Điều 3",
+    "4511/QD-DHBK#nd1#Điều 5",
+    "4511/QD-DHBK#nd1#Điều 9",
+    "4511/QD-DHBK#nd1#Điều 8"
+   ],
+   "hybrid_kg": [
+    "4511/QD-DHBK#nd1#Điều 6",
+    "4511/QD-DHBK#nd1#Điều 4",
+    "1345/QD-DHBK#nd1#Điều 7",
+    "4511/QD-DHBK#nd1#Điều 3",
+    "4511/QD-DHBK#nd1#Điều 10",
+    "4511/QD-DHBK#nd1#Điều 1",
+    "1345/QD-DHBK#nd1#Điều 3",
+    "4511/QD-DHBK#nd1#Điều 5",
+    "4511/QD-DHBK#nd1#Điều 9",
+    "4511/QD-DHBK#nd1#Điều 8"
+   ],
+   "hybrid_rerank": [
+    "4511/QD-DHBK#nd1#Điều 6",
+    "4511/QD-DHBK#nd1#Điều 3",
+    "4511/QD-DHBK#nd1#Điều 5",
+    "4511/QD-DHBK#nd1#Điều 1",
+    "4511/QD-DHBK#nd1#Điều 4",
+    "1345/QD-DHBK#nd1#Điều 3",
+    "4511/QD-DHBK#nd1#Điều 7",
+    "1345/QD-DHBK#nd1#Điều 7",
+    "4511/QD-DHBK#nd1#Điều 8",
+    "17/2021/TT-BGDDT#Điều 6"
+   ]
+  }
+ },
+ {
+  "name": "S27_credit_load_limits",
+  "case": "S27",
+  "question": "Mỗi học kỳ được đăng ký tối thiểu và tối đa bao nhiêu tín chỉ?",
+  "kind": "fulltext",
+  "gold_size": 2,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 0.1,
+    "recall": 0.5,
+    "f1": 0.16666666666666669,
+    "P@10": 0.1,
+    "R@10": 0.5,
+    "nDCG@10": 0.6131471927654584,
+    "MRR": 1.0,
+    "R-Prec": 0.5,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 0.2,
+    "recall": 0.5,
+    "f1": 0.28571428571428575,
+    "P@10": 0.1,
+    "R@10": 0.5,
+    "nDCG@10": 0.3065735963827292,
+    "MRR": 0.3333333333333333,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.2,
+    "R@10": 1.0,
+    "nDCG@10": 0.5249810332008933,
+    "MRR": 0.3333333333333333,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.2,
+    "R@10": 1.0,
+    "nDCG@10": 0.5249810332008933,
+    "MRR": 0.3333333333333333,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "P@10": 0.2,
+    "R@10": 1.0,
+    "nDCG@10": 0.8772153153380493,
+    "MRR": 1.0,
+    "R-Prec": 0.5,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "P@10": 0.2,
+    "R@10": 1.0,
+    "nDCG@10": 0.6934264036172708,
+    "MRR": 0.5,
+    "R-Prec": 0.5,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "P@10": 0.2,
+    "R@10": 1.0,
+    "nDCG@10": 0.6934264036172708,
+    "MRR": 0.5,
+    "R-Prec": 0.5,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.1,
+    "R@10": 0.5,
+    "nDCG@10": 0.20438239758848611,
+    "MRR": 0.14285714285714285,
+    "R-Prec": 0.0,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "56/2026/TT-BGDDT#nd1#Điều 9",
+    "53/2026/TT-BGDDT#nd1#Điều 4",
+    "1214/QD-DHBK#nd1#Điều 42",
+    "56/2026/TT-BGDDT#nd1#Điều 21",
+    "3875/QD-DHBK#nd1#Điều 6",
+    "2244/QD-DHBK#nd1#Điều 2",
+    "2244/QD-DHBK#nd1#Điều 10",
+    "53/2026/TT-BGDDT#nd1#Điều 3",
+    "2244/QD-DHBK#nd1#Điều 9",
+    "1214/QD-DHBK#nd1#Điều 12"
+   ],
+   "chatbot": [
+    "8/2021/TT-BGDDT#nd1#Điều 7",
+    "2244/QD-DHBK#nd1#Điều 2",
+    "56/2026/TT-BGDDT#nd1#Điều 9",
+    "17/2021/TT-BGDDT#Điều 7",
+    "3875/QD-DHBK#nd1#Điều 6"
+   ],
+   "bm25": [
+    "8/2021/TT-BGDDT#nd1#Điều 7",
+    "1779/QD-DHBK#nd1#Điều 3",
+    "56/2026/TT-BGDDT#nd1#Điều 9",
+    "45/2019/QH14#Điều 91",
+    "3240/QD-DHBK#nd1#Điều 2",
+    "2244/QD-DHBK#nd1#Điều 7",
+    "3875/QD-DHBK#nd1#Điều 8",
+    "53/2026/TT-BGDDT#nd1#Điều 4",
+    "5005/QD-DHDN#nd1#Điều 5",
+    "1214/QD-DHBK#nd1#Điều 42"
+   ],
+   "bm25_full": [
+    "8/2021/TT-BGDDT#nd1#Điều 7",
+    "1779/QD-DHBK#nd1#Điều 3",
+    "56/2026/TT-BGDDT#nd1#Điều 9",
+    "45/2019/QH14#Điều 91",
+    "3240/QD-DHBK#nd1#Điều 2",
+    "2244/QD-DHBK#nd1#Điều 7",
+    "3875/QD-DHBK#nd1#Điều 8",
+    "53/2026/TT-BGDDT#nd1#Điều 4",
+    "5005/QD-DHDN#nd1#Điều 5",
+    "1214/QD-DHBK#nd1#Điều 42"
+   ],
+   "vector": [
+    "2244/QD-DHBK#nd1#Điều 7",
+    "8/2021/TT-BGDDT#nd1#Điều 7",
+    "2244/QD-DHBK#nd1#Điều 2",
+    "56/2026/TT-BGDDT#nd1#Điều 9",
+    "17/2021/TT-BGDDT#Điều 7",
+    "3875/QD-DHBK#nd1#Điều 6",
+    "2244/QD-DHBK#nd1#Điều 21",
+    "245/HD-DHDN#nd1#17",
+    "2244/QD-DHBK#nd1#Điều 6",
+    "2244/QD-DHBK#nd1#Điều 11"
+   ],
+   "hybrid": [
+    "8/2021/TT-BGDDT#nd1#Điều 7",
+    "2244/QD-DHBK#nd1#Điều 7",
+    "56/2026/TT-BGDDT#nd1#Điều 9",
+    "1779/QD-DHBK#nd1#Điều 3",
+    "2244/QD-DHBK#nd1#Điều 2",
+    "3875/QD-DHBK#nd1#Điều 6",
+    "3240/QD-DHBK#nd1#Điều 2",
+    "3875/QD-DHBK#nd1#Điều 8",
+    "1214/QD-DHBK#nd1#Điều 42",
+    "2244/QD-DHBK#nd1#Điều 21"
+   ],
+   "hybrid_kg": [
+    "8/2021/TT-BGDDT#nd1#Điều 7",
+    "2244/QD-DHBK#nd1#Điều 7",
+    "56/2026/TT-BGDDT#nd1#Điều 9",
+    "1779/QD-DHBK#nd1#Điều 3",
+    "2244/QD-DHBK#nd1#Điều 2",
+    "3875/QD-DHBK#nd1#Điều 6",
+    "3240/QD-DHBK#nd1#Điều 2",
+    "3875/QD-DHBK#nd1#Điều 8",
+    "1214/QD-DHBK#nd1#Điều 42",
+    "2244/QD-DHBK#nd1#Điều 21"
+   ],
+   "hybrid_rerank": [
+    "3875/QD-DHBK#nd1#Điều 6",
+    "3875/QD-DHBK#nd1#Điều 8",
+    "8/2021/TT-BGDDT#nd1#Điều 7",
+    "2244/QD-DHBK#nd1#Điều 12",
+    "17/2021/TT-BGDDT#Điều 7",
+    "2244/QD-DHBK#nd1#Điều 6",
+    "56/2026/TT-BGDDT#nd1#Điều 9",
+    "56/2026/TT-BGDDT#nd1#Điều 14",
+    "1779/QD-DHBK#nd1#Điều 3",
+    "2244/QD-DHBK#nd1#Điều 11"
+   ]
+  }
+ },
+ {
+  "name": "S28_double_degree",
+  "case": "S28",
+  "question": "Điều kiện để học cùng lúc hai chương trình là gì?",
+  "kind": "fulltext",
+  "gold_size": 3,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6666666666666666,
+    "P@10": 0.3,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 0.3,
+    "recall": 1.0,
+    "f1": 0.4615384615384615,
+    "P@10": 0.3,
+    "R@10": 1.0,
+    "nDCG@10": 0.7328286204777911,
+    "MRR": 0.5,
+    "R-Prec": 0.6666666666666666,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.6666666666666666,
+    "recall": 0.6666666666666666,
+    "f1": 0.6666666666666666,
+    "P@10": 0.3,
+    "R@10": 1.0,
+    "nDCG@10": 0.7328286204777911,
+    "MRR": 0.5,
+    "R-Prec": 0.6666666666666666,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.6666666666666666,
+    "recall": 0.6666666666666666,
+    "f1": 0.6666666666666666,
+    "P@10": 0.3,
+    "R@10": 1.0,
+    "nDCG@10": 0.7328286204777911,
+    "MRR": 0.5,
+    "R-Prec": 0.6666666666666666,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "P@10": 0.3,
+    "R@10": 1.0,
+    "nDCG@10": 1.0,
+    "MRR": 1.0,
+    "R-Prec": 1.0,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 0.6666666666666666,
+    "recall": 0.6666666666666666,
+    "f1": 0.6666666666666666,
+    "P@10": 0.3,
+    "R@10": 1.0,
+    "nDCG@10": 0.9060254355346823,
+    "MRR": 1.0,
+    "R-Prec": 0.6666666666666666,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 0.6666666666666666,
+    "recall": 0.6666666666666666,
+    "f1": 0.6666666666666666,
+    "P@10": 0.3,
+    "R@10": 1.0,
+    "nDCG@10": 0.9060254355346823,
+    "MRR": 1.0,
+    "R-Prec": 0.6666666666666666,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.6666666666666666,
+    "recall": 0.6666666666666666,
+    "f1": 0.6666666666666666,
+    "P@10": 0.3,
+    "R@10": 1.0,
+    "nDCG@10": 0.7328286204777911,
+    "MRR": 0.5,
+    "R-Prec": 0.6666666666666666,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "2244/QD-DHBK#nd1#Điều 21",
+    "56/2026/TT-BGDDT#nd1#Điều 21",
+    "1214/QD-DHBK#nd1#Điều 42",
+    "4511/QD-DHBK#nd1#Điều 5",
+    "10/2016/TT-BGDDT#nd1#Điều 5",
+    "1001/QD-DHBK#nd1#Điều 4"
+   ],
+   "chatbot": [
+    "8/2021/TT-BGDDT#nd1#Điều 18",
+    "2244/QD-DHBK#nd1#Điều 21",
+    "56/2026/TT-BGDDT#nd1#Điều 21",
+    "1214/QD-DHBK#nd1#Điều 42",
+    "10/2016/TT-BGDDT#nd1#Điều 5",
+    "1001/QD-DHBK#nd1#Điều 4",
+    "730/QD-DHBK#nd1#Điều 6",
+    "4303/QD-DHBK#nd1#6",
+    "4303/QD-DHBK#nd1#Điều 6",
+    "84/2020/ND-CP#Điều 9"
+   ],
+   "bm25": [
+    "8/2021/TT-BGDDT#nd1#Điều 18",
+    "2244/QD-DHBK#nd1#Điều 21",
+    "56/2026/TT-BGDDT#nd1#Điều 21",
+    "1214/QD-DHBK#nd1#Điều 42",
+    "56/2026/TT-BGDDT#nd1#Điều 22",
+    "1248/QD-DHDN#nd1#Điều 20",
+    "1478/QD-DHDN#nd1#Điều 20",
+    "2367/QD-DHDN#nd1#Điều 2",
+    "2058/QD-DHDN#nd1#Điều 3",
+    "39/2019/QH14#Điều 53"
+   ],
+   "bm25_full": [
+    "8/2021/TT-BGDDT#nd1#Điều 18",
+    "2244/QD-DHBK#nd1#Điều 21",
+    "56/2026/TT-BGDDT#nd1#Điều 21",
+    "1214/QD-DHBK#nd1#Điều 42",
+    "56/2026/TT-BGDDT#nd1#Điều 22",
+    "1248/QD-DHDN#nd1#Điều 20",
+    "1478/QD-DHDN#nd1#Điều 20",
+    "2367/QD-DHDN#nd1#Điều 2",
+    "2058/QD-DHDN#nd1#Điều 3",
+    "39/2019/QH14#Điều 53"
+   ],
+   "vector": [
+    "2244/QD-DHBK#nd1#Điều 21",
+    "1214/QD-DHBK#nd1#Điều 42",
+    "56/2026/TT-BGDDT#nd1#Điều 21",
+    "8/2021/TT-BGDDT#nd1#Điều 18",
+    "1478/QD-DHDN#nd1#Điều 20",
+    "1248/QD-DHDN#nd1#Điều 20",
+    "56/2026/TT-BGDDT#nd1#Điều 22",
+    "2244/QD-DHBK#nd1#Điều 2",
+    "8/2021/TT-BGDDT#nd1#Điều 2",
+    "18/2017/QD-TTG#Điều 7"
+   ],
+   "hybrid": [
+    "2244/QD-DHBK#nd1#Điều 21",
+    "8/2021/TT-BGDDT#nd1#Điều 18",
+    "1214/QD-DHBK#nd1#Điều 42",
+    "56/2026/TT-BGDDT#nd1#Điều 21",
+    "56/2026/TT-BGDDT#nd1#Điều 22",
+    "1478/QD-DHDN#nd1#Điều 20",
+    "1248/QD-DHDN#nd1#Điều 20",
+    "38/2020/TT-BGDDT#Điều 4",
+    "8/2021/TT-BGDDT#nd1#Điều 2",
+    "56/2026/TT-BGDDT#nd1#Điều 3"
+   ],
+   "hybrid_kg": [
+    "2244/QD-DHBK#nd1#Điều 21",
+    "8/2021/TT-BGDDT#nd1#Điều 18",
+    "1214/QD-DHBK#nd1#Điều 42",
+    "56/2026/TT-BGDDT#nd1#Điều 21",
+    "56/2026/TT-BGDDT#nd1#Điều 22",
+    "1478/QD-DHDN#nd1#Điều 20",
+    "1248/QD-DHDN#nd1#Điều 20",
+    "38/2020/TT-BGDDT#Điều 4",
+    "8/2021/TT-BGDDT#nd1#Điều 2",
+    "56/2026/TT-BGDDT#nd1#Điều 3"
+   ],
+   "hybrid_rerank": [
+    "8/2021/TT-BGDDT#nd1#Điều 18",
+    "56/2026/TT-BGDDT#nd1#Điều 21",
+    "1214/QD-DHBK#nd1#Điều 42",
+    "2244/QD-DHBK#nd1#Điều 21",
+    "1248/QD-DHDN#nd1#Điều 20",
+    "1478/QD-DHDN#nd1#Điều 20",
+    "56/2026/TT-BGDDT#nd1#Điều 22",
+    "3875/QD-DHBK#nd1#Điều 8",
+    "1841/QD-DHDN#nd1#Điều 3",
+    "38/2020/TT-BGDDT#Điều 4"
+   ]
+  }
+ },
+ {
+  "name": "S29_merit_scholarship",
+  "case": "S29",
+  "question": "Sinh viên được xét học bổng khuyến khích học tập như thế nào?",
+  "kind": "fulltext",
+  "gold_size": 5,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 0.2,
+    "recall": 0.4,
+    "f1": 0.26666666666666666,
+    "P@10": 0.2,
+    "R@10": 0.4,
+    "nDCG@10": 0.36005461457723403,
+    "MRR": 0.5,
+    "R-Prec": 0.4,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 0.1,
+    "recall": 0.4,
+    "f1": 0.16000000000000003,
+    "P@10": 0.2,
+    "R@10": 0.4,
+    "nDCG@10": 0.36005461457723403,
+    "MRR": 0.5,
+    "R-Prec": 0.4,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.4,
+    "recall": 0.4,
+    "f1": 0.4000000000000001,
+    "P@10": 0.4,
+    "R@10": 0.8,
+    "nDCG@10": 0.7088769888646929,
+    "MRR": 1.0,
+    "R-Prec": 0.4,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.4,
+    "recall": 0.4,
+    "f1": 0.4000000000000001,
+    "P@10": 0.4,
+    "R@10": 0.8,
+    "nDCG@10": 0.7088769888646929,
+    "MRR": 1.0,
+    "R-Prec": 0.4,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 0.6,
+    "recall": 0.6,
+    "f1": 0.6,
+    "P@10": 0.5,
+    "R@10": 1.0,
+    "nDCG@10": 0.9143656167316337,
+    "MRR": 1.0,
+    "R-Prec": 0.6,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 0.4,
+    "recall": 0.4,
+    "f1": 0.4000000000000001,
+    "P@10": 0.5,
+    "R@10": 1.0,
+    "nDCG@10": 0.8495981447350542,
+    "MRR": 1.0,
+    "R-Prec": 0.4,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 0.4,
+    "recall": 0.4,
+    "f1": 0.4000000000000001,
+    "P@10": 0.5,
+    "R@10": 1.0,
+    "nDCG@10": 0.8495981447350542,
+    "MRR": 1.0,
+    "R-Prec": 0.4,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.4,
+    "recall": 0.4,
+    "f1": 0.4000000000000001,
+    "P@10": 0.3,
+    "R@10": 0.6,
+    "nDCG@10": 0.6552438651310554,
+    "MRR": 1.0,
+    "R-Prec": 0.4,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "3536/QD-DHBK#nd1#Điều 11",
+    "84/2020/ND-CP#Điều 8",
+    "28/VBHN-BGDDT#Điều 1",
+    "28/VBHN-BGDDT#Điều 2",
+    "2971/QD-DHBK#nd2#76",
+    "1414/QD-DHBK#Điều 2",
+    "84/2020/ND-CP#Điều 1",
+    "43/2019/QH14#Điều 85",
+    "1414/QD-DHBK#nd1#Điều 3",
+    "36/QD-DHDN#nd1#Điều 6"
+   ],
+   "chatbot": [
+    "3536/QD-DHBK#nd1#Điều 11",
+    "84/2020/ND-CP#Điều 8",
+    "28/VBHN-BGDDT#Điều 1",
+    "28/VBHN-BGDDT#Điều 2",
+    "43/2019/QH14#Điều 85",
+    "1414/QD-DHBK#nd1#Điều 3",
+    "1414/QD-DHBK#Điều 2",
+    "84/2020/ND-CP#Điều 1",
+    "2244/QD-DHBK#nd1#Điều 21",
+    "2244/QD-DHBK#nd1#Điều 11"
+   ],
+   "bm25": [
+    "84/2020/ND-CP#Điều 8",
+    "28/VBHN-BGDDT#Điều 1",
+    "28/VBHN-BGDDT#Điều 2",
+    "3536/QD-DHBK#nd1#Điều 11",
+    "1414/QD-DHBK#nd1#Điều 3",
+    "1414/QD-DHBK#nd1#Điều 10",
+    "43/2019/QH14#Điều 85",
+    "1414/QD-DHBK#nd1#Điều 9",
+    "1414/QD-DHBK#nd1#Điều 5",
+    "1414/QD-DHBK#nd1#Điều 7"
+   ],
+   "bm25_full": [
+    "84/2020/ND-CP#Điều 8",
+    "28/VBHN-BGDDT#Điều 1",
+    "28/VBHN-BGDDT#Điều 2",
+    "3536/QD-DHBK#nd1#Điều 11",
+    "1414/QD-DHBK#nd1#Điều 3",
+    "1414/QD-DHBK#nd1#Điều 10",
+    "43/2019/QH14#Điều 85",
+    "1414/QD-DHBK#nd1#Điều 9",
+    "1414/QD-DHBK#nd1#Điều 5",
+    "1414/QD-DHBK#nd1#Điều 7"
+   ],
+   "vector": [
+    "84/2020/ND-CP#Điều 8",
+    "28/VBHN-BGDDT#Điều 2",
+    "28/VBHN-BGDDT#Điều 1",
+    "1414/QD-DHBK#nd1#Điều 7",
+    "1414/QD-DHBK#nd1#Điều 3",
+    "3536/QD-DHBK#nd1#Điều 11",
+    "1414/QD-DHBK#nd1#Điều 5",
+    "2971/QD-DHBK#nd2#76",
+    "1414/QD-DHBK#nd1#Điều 6",
+    "1414/QD-DHBK#Điều 2"
+   ],
+   "hybrid": [
+    "84/2020/ND-CP#Điều 8",
+    "28/VBHN-BGDDT#Điều 1",
+    "28/VBHN-BGDDT#Điều 2",
+    "3536/QD-DHBK#nd1#Điều 11",
+    "1414/QD-DHBK#nd1#Điều 3",
+    "1414/QD-DHBK#nd1#Điều 7",
+    "1414/QD-DHBK#nd1#Điều 5",
+    "1414/QD-DHBK#nd1#Điều 6",
+    "1414/QD-DHBK#Điều 2",
+    "43/2019/QH14#Điều 85"
+   ],
+   "hybrid_kg": [
+    "84/2020/ND-CP#Điều 8",
+    "28/VBHN-BGDDT#Điều 1",
+    "28/VBHN-BGDDT#Điều 2",
+    "3536/QD-DHBK#nd1#Điều 11",
+    "1414/QD-DHBK#nd1#Điều 3",
+    "1414/QD-DHBK#nd1#Điều 7",
+    "1414/QD-DHBK#nd1#Điều 5",
+    "1414/QD-DHBK#nd1#Điều 6",
+    "1414/QD-DHBK#Điều 2",
+    "43/2019/QH14#Điều 85"
+   ],
+   "hybrid_rerank": [
+    "28/VBHN-BGDDT#Điều 2",
+    "84/2020/ND-CP#Điều 8",
+    "1414/QD-DHBK#nd1#Điều 3",
+    "28/VBHN-BGDDT#Điều 1",
+    "2971/QD-DHBK#nd2#76",
+    "43/2019/QH14#Điều 85",
+    "1414/QD-DHBK#Điều 2",
+    "1414/QD-DHBK#nd1#Điều 10",
+    "1414/QD-DHBK#nd1#Điều 5",
+    "3536/QD-DHBK#nd1#Điều 11"
+   ]
+  }
+ },
+ {
+  "name": "S30_exam_impersonation",
+  "case": "S30",
+  "question": "Thi hộ hoặc nhờ người thi hộ bị xử lý kỷ luật thế nào?",
+  "kind": "fulltext",
+  "gold_size": 4,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 0.6,
+    "recall": 0.75,
+    "f1": 0.6666666666666665,
+    "P@10": 0.3,
+    "R@10": 0.75,
+    "nDCG@10": 0.7365896932159578,
+    "MRR": 1.0,
+    "R-Prec": 0.5,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 0.2727272727272727,
+    "recall": 0.75,
+    "f1": 0.39999999999999997,
+    "P@10": 0.2,
+    "R@10": 0.5,
+    "nDCG@10": 0.3764290720714305,
+    "MRR": 0.5,
+    "R-Prec": 0.25,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.25,
+    "recall": 0.25,
+    "f1": 0.25,
+    "P@10": 0.2,
+    "R@10": 0.5,
+    "nDCG@10": 0.5413996682199069,
+    "MRR": 1.0,
+    "R-Prec": 0.25,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.25,
+    "recall": 0.25,
+    "f1": 0.25,
+    "P@10": 0.2,
+    "R@10": 0.5,
+    "nDCG@10": 0.5413996682199069,
+    "MRR": 1.0,
+    "R-Prec": 0.25,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 0.25,
+    "recall": 0.25,
+    "f1": 0.25,
+    "P@10": 0.3,
+    "R@10": 0.75,
+    "nDCG@10": 0.6380228380792293,
+    "MRR": 1.0,
+    "R-Prec": 0.25,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "P@10": 0.2,
+    "R@10": 0.5,
+    "nDCG@10": 0.5585075862632192,
+    "MRR": 1.0,
+    "R-Prec": 0.5,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "P@10": 0.2,
+    "R@10": 0.5,
+    "nDCG@10": 0.5585075862632192,
+    "MRR": 1.0,
+    "R-Prec": 0.5,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.25,
+    "recall": 0.25,
+    "f1": 0.25,
+    "P@10": 0.2,
+    "R@10": 0.5,
+    "nDCG@10": 0.3973220069685352,
+    "MRR": 0.5,
+    "R-Prec": 0.25,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "2367/QD-DHDN#nd1#Điều 8",
+    "3875/QD-DHBK#nd1#Điều 33",
+    "29/QD-DHBK#nd1#Điều 4",
+    "56/2026/TT-BGDDT#nd1#Điều 24",
+    "3707/QD-DHBK#Điều 1"
+   ],
+   "chatbot": [
+    "8/2021/TT-BGDDT#nd1#Điều 20",
+    "2367/QD-DHDN#nd1#Điều 8",
+    "23/2021/TT-BGDDT#nd1#Điều 16",
+    "3875/QD-DHBK#nd1#Điều 33",
+    "56/2026/TT-BGDDT#nd1#Điều 24",
+    "1274/QD-DHBK#Điều 1",
+    "29/QD-DHBK#nd1#Điều 4",
+    "10/2016/TT-BGDDT#nd1#Điều 6",
+    "23/2016/TT-BGDDT#Điều 8",
+    "29/QD-DHBK#nd1#Điều 2"
+   ],
+   "bm25": [
+    "1001/QD-DHBK#nd2#3",
+    "973/QD-DHDN#nd1#5",
+    "1001/QD-DHBK#nd2#2",
+    "973/QD-DHDN#nd1#4",
+    "2367/QD-DHDN#nd1#Điều 8",
+    "58/2014/QH13#Điều 35",
+    "3875/QD-DHBK#nd1#Điều 33",
+    "23/2021/TT-BGDDT#nd1#Điều 16",
+    "1/VBHN-VPQH#Điều 336",
+    "100/2015/QH13#Điều 336"
+   ],
+   "bm25_full": [
+    "1001/QD-DHBK#nd2#3",
+    "973/QD-DHDN#nd1#5",
+    "1001/QD-DHBK#nd2#2",
+    "973/QD-DHDN#nd1#4",
+    "2367/QD-DHDN#nd1#Điều 8",
+    "58/2014/QH13#Điều 35",
+    "23/2021/TT-BGDDT#nd1#Điều 16",
+    "3875/QD-DHBK#nd1#Điều 33",
+    "100/2015/QH13#Điều 336",
+    "1/VBHN-VPQH#Điều 336"
+   ],
+   "vector": [
+    "1001/QD-DHBK#nd2#3",
+    "1001/QD-DHBK#nd2#4",
+    "1001/QD-DHBK#nd2#2",
+    "1274/QD-DHBK#Điều 1",
+    "8/2021/TT-BGDDT#nd1#Điều 20",
+    "973/QD-DHDN#nd1#5",
+    "3707/QD-DHBK#Điều 1",
+    "1980/QD-DHBK#nd1#Điều 29",
+    "2367/QD-DHDN#nd1#Điều 8",
+    "973/QD-DHDN#nd1#6"
+   ],
+   "hybrid": [
+    "1001/QD-DHBK#nd2#3",
+    "1001/QD-DHBK#nd2#2",
+    "973/QD-DHDN#nd1#5",
+    "2367/QD-DHDN#nd1#Điều 8",
+    "8/2021/TT-BGDDT#nd1#Điều 20",
+    "1001/QD-DHBK#nd2#4",
+    "23/2021/TT-BGDDT#nd1#Điều 16",
+    "3875/QD-DHBK#nd1#Điều 33",
+    "973/QD-DHDN#nd1#6",
+    "1274/QD-DHBK#Điều 1"
+   ],
+   "hybrid_kg": [
+    "1001/QD-DHBK#nd2#3",
+    "1001/QD-DHBK#nd2#2",
+    "973/QD-DHDN#nd1#5",
+    "2367/QD-DHDN#nd1#Điều 8",
+    "8/2021/TT-BGDDT#nd1#Điều 20",
+    "1001/QD-DHBK#nd2#4",
+    "23/2021/TT-BGDDT#nd1#Điều 16",
+    "3875/QD-DHBK#nd1#Điều 33",
+    "973/QD-DHDN#nd1#6",
+    "1274/QD-DHBK#Điều 1"
+   ],
+   "hybrid_rerank": [
+    "3875/QD-DHBK#nd1#Điều 33",
+    "2367/QD-DHDN#nd1#Điều 8",
+    "23/2021/TT-BGDDT#nd1#Điều 16",
+    "8/2021/TT-BGDDT#nd1#Điều 20",
+    "1001/QD-DHBK#nd2#3",
+    "56/2026/TT-BGDDT#nd1#Điều 24",
+    "1001/QD-DHBK#nd2#2",
+    "1001/QD-DHBK#nd2#4",
+    "1001/QD-DHBK#nd2#5",
+    "973/QD-DHDN#nd1#7"
+   ]
+  }
+ },
+ {
+  "name": "S31_tuition_exemption",
+  "case": "S31",
+  "question": "Đối tượng nào được miễn, giảm học phí?",
+  "kind": "fulltext",
+  "gold_size": 3,
+  "count_question": false,
+  "systems": {
+   "cypher": {
+    "precision": 0.2,
+    "recall": 0.6666666666666666,
+    "f1": 0.30769230769230765,
+    "P@10": 0.2,
+    "R@10": 0.6666666666666666,
+    "nDCG@10": 0.7653606369886217,
+    "MRR": 1.0,
+    "R-Prec": 0.6666666666666666,
+    "applicable": true
+   },
+   "chatbot": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "P@10": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0,
+    "MRR": 0.0,
+    "R-Prec": 0.0,
+    "applicable": true
+   },
+   "bm25": {
+    "precision": 0.6666666666666666,
+    "recall": 0.6666666666666666,
+    "f1": 0.6666666666666666,
+    "P@10": 0.2,
+    "R@10": 0.6666666666666666,
+    "nDCG@10": 0.5307212739772434,
+    "MRR": 0.5,
+    "R-Prec": 0.6666666666666666,
+    "applicable": true
+   },
+   "bm25_full": {
+    "precision": 0.6666666666666666,
+    "recall": 0.6666666666666666,
+    "f1": 0.6666666666666666,
+    "P@10": 0.2,
+    "R@10": 0.6666666666666666,
+    "nDCG@10": 0.5307212739772434,
+    "MRR": 0.5,
+    "R-Prec": 0.6666666666666666,
+    "applicable": true
+   },
+   "vector": {
+    "precision": 0.6666666666666666,
+    "recall": 0.6666666666666666,
+    "f1": 0.6666666666666666,
+    "P@10": 0.3,
+    "R@10": 1.0,
+    "nDCG@10": 0.9674679834891693,
+    "MRR": 1.0,
+    "R-Prec": 0.6666666666666666,
+    "applicable": true
+   },
+   "hybrid": {
+    "precision": 0.6666666666666666,
+    "recall": 0.6666666666666666,
+    "f1": 0.6666666666666666,
+    "P@10": 0.2,
+    "R@10": 0.6666666666666666,
+    "nDCG@10": 0.7039180890341347,
+    "MRR": 1.0,
+    "R-Prec": 0.6666666666666666,
+    "applicable": true
+   },
+   "hybrid_kg": {
+    "precision": 0.6666666666666666,
+    "recall": 0.6666666666666666,
+    "f1": 0.6666666666666666,
+    "P@10": 0.2,
+    "R@10": 0.6666666666666666,
+    "nDCG@10": 0.7039180890341347,
+    "MRR": 1.0,
+    "R-Prec": 0.6666666666666666,
+    "applicable": true
+   },
+   "hybrid_rerank": {
+    "precision": 0.6666666666666666,
+    "recall": 0.6666666666666666,
+    "f1": 0.6666666666666666,
+    "P@10": 0.2,
+    "R@10": 0.6666666666666666,
+    "nDCG@10": 0.7653606369886217,
+    "MRR": 1.0,
+    "R-Prec": 0.6666666666666666,
+    "applicable": true
+   }
+  },
+  "top": {
+   "cypher": [
+    "81/2021/ND-CP#Điều 15",
+    "81/2021/ND-CP#Điều 16",
+    "81/2021/ND-CP#Điều 20",
+    "81/2021/ND-CP#Điều 19",
+    "81/2021/ND-CP#Điều 21",
+    "9/2016/TTLT-BGDDT-BTC-BLDTBXH#Điều 6",
+    "43/2019/QH14#Điều 85",
+    "9/2016/TTLT-BGDDT-BTC-BLDTBXH#Điều 5",
+    "9/2016/TTLT-BGDDT-BTC-BLDTBXH#Điều 9",
+    "81/2021/ND-CP#Điều 22"
+   ],
+   "chatbot": [
+    "81/2021/ND-CP#Điều 20",
+    "9/2016/TTLT-BGDDT-BTC-BLDTBXH#Điều 6",
+    "81/2021/ND-CP#Điều 21",
+    "43/2019/QH14#Điều 85",
+    "81/2021/ND-CP#Điều 19",
+    "81/2021/ND-CP#Điều 22",
+    "81/2021/ND-CP#Điều 13",
+    "9/2016/TTLT-BGDDT-BTC-BLDTBXH#Điều 5",
+    "9/2016/TTLT-BGDDT-BTC-BLDTBXH#Điều 7",
+    "81/2021/ND-CP#Điều 25"
+   ],
+   "bm25": [
+    "81/2021/ND-CP#Điều 20",
+    "81/2021/ND-CP#Điều 15",
+    "81/2021/ND-CP#Điều 16",
+    "81/2021/ND-CP#Điều 21",
+    "9/2016/TTLT-BGDDT-BTC-BLDTBXH#Điều 6",
+    "81/2021/ND-CP#Điều 19",
+    "43/2019/QH14#Điều 85",
+    "50/2024/QH15#Điều 30",
+    "81/2021/ND-CP#Điều 22",
+    "84/2020/ND-CP#Điều 10"
+   ],
+   "bm25_full": [
+    "81/2021/ND-CP#Điều 20",
+    "81/2021/ND-CP#Điều 15",
+    "81/2021/ND-CP#Điều 16",
+    "81/2021/ND-CP#Điều 21",
+    "9/2016/TTLT-BGDDT-BTC-BLDTBXH#Điều 6",
+    "81/2021/ND-CP#Điều 19",
+    "43/2019/QH14#Điều 85",
+    "50/2024/QH15#Điều 30",
+    "81/2021/ND-CP#Điều 22",
+    "84/2020/ND-CP#Điều 10"
+   ],
+   "vector": [
+    "81/2021/ND-CP#Điều 15",
+    "9/2016/TTLT-BGDDT-BTC-BLDTBXH#Điều 4",
+    "81/2021/ND-CP#Điều 20",
+    "81/2021/ND-CP#Điều 16",
+    "81/2021/ND-CP#Điều 19",
+    "9/2016/TTLT-BGDDT-BTC-BLDTBXH#Điều 5",
+    "81/2021/ND-CP#Điều 14",
+    "43/2019/QH14#Điều 85",
+    "9/2016/TTLT-BGDDT-BTC-BLDTBXH#Điều 9",
+    "5543/QD-DHBK#nd1#4"
+   ],
+   "hybrid": [
+    "81/2021/ND-CP#Điều 15",
+    "81/2021/ND-CP#Điều 20",
+    "81/2021/ND-CP#Điều 16",
+    "81/2021/ND-CP#Điều 19",
+    "43/2019/QH14#Điều 85",
+    "9/2016/TTLT-BGDDT-BTC-BLDTBXH#Điều 6",
+    "81/2021/ND-CP#Điều 22",
+    "9/2016/TTLT-BGDDT-BTC-BLDTBXH#Điều 5",
+    "81/2021/ND-CP#Điều 21",
+    "81/2021/ND-CP#Điều 14"
+   ],
+   "hybrid_kg": [
+    "81/2021/ND-CP#Điều 15",
+    "81/2021/ND-CP#Điều 20",
+    "81/2021/ND-CP#Điều 16",
+    "81/2021/ND-CP#Điều 19",
+    "43/2019/QH14#Điều 85",
+    "9/2016/TTLT-BGDDT-BTC-BLDTBXH#Điều 6",
+    "81/2021/ND-CP#Điều 22",
+    "9/2016/TTLT-BGDDT-BTC-BLDTBXH#Điều 5",
+    "81/2021/ND-CP#Điều 21",
+    "81/2021/ND-CP#Điều 14"
+   ],
+   "hybrid_rerank": [
+    "81/2021/ND-CP#Điều 15",
+    "81/2021/ND-CP#Điều 16",
+    "9/2016/TTLT-BGDDT-BTC-BLDTBXH#Điều 5",
+    "81/2021/ND-CP#Điều 20",
+    "43/2019/QH14#Điều 85",
+    "81/2021/ND-CP#Điều 14",
+    "81/2021/ND-CP#Điều 23",
+    "9/2016/TTLT-BGDDT-BTC-BLDTBXH#Điều 6",
+    "81/2021/ND-CP#Điều 19",
+    "81/2021/ND-CP#Điều 22"
+   ]
+  }
+ }
+]

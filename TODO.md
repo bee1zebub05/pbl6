@@ -3,7 +3,7 @@
 Cập nhật 16/11/2026. Làm xong việc nào thì đổi `[ ]` thành `[x]`, ghi ngày, commit kèm việc đó.
 Việc nào bị kẹt thì ghi một dòng lý do ngay dưới nó.
 
-Báo cáo: `bao_cao/Bao_cao_PBL6.docx` (đọc `bao_cao/README.md` trước khi sửa: chỉ Kiên ráp bản
+Báo cáo: `bao_cao/BaoCaoPBL6.docx` (đọc `bao_cao/README.md` trước khi sửa: chỉ Kiên ráp bản
 chính, mọi người gửi Comment/Track Changes).
 
 ## Đã xong (để biết, không cần làm)
@@ -18,8 +18,8 @@ chính, mọi người gửi Comment/Track Changes).
 ## Mỗi người đọc lại và kiểm tra phần báo cáo của mình
 
 Bản nháp báo cáo được viết từ Google Doc của nhóm và từ repo, **chưa ai trong nhóm đọc duyệt**.
-Mỗi người đọc kỹ phần ứng với việc mình đã làm trong `bao_cao/Bao_cao_PBL6.docx` (cùng nội dung với
-`F:\DUT4\PBL6\Bao_cao_PBL6.docx` trên máy Kiên; `git pull` để lấy bản mới nhất).
+Mỗi người đọc kỹ phần ứng với việc mình đã làm trong `bao_cao/BaoCaoPBL6.docx` (cùng nội dung với
+bản PDF `bao_cao/BaoCaoPBL6.pdf`; `git pull` để lấy bản mới nhất).
 
 | Người | Phần trong báo cáo |
 |---|---|

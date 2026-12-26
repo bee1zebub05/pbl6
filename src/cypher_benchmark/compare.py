@@ -22,7 +22,7 @@ Số đo:
   P = R = F1.
 - P@10, nDCG@10, MRR: chất lượng xếp hạng.
 - S12, S18 là câu đếm: cypher đúng khi số dòng khớp `expected_rows`, chatbot
-  đúng khi câu trả lời chứa đủ các con số đã kiểm; các hệ tìm kiếm không có
+  đúng khi câu trả lời chứa đủ các con số Cypher đếm được; các hệ tìm kiếm không có
   cơ chế đếm.
 
 Chạy: `python run.py bench --compare-bm25 [--out FILE.md] [--rerun-chatbot] [--no-chatbot]`.
@@ -64,9 +64,12 @@ def _level(case: str) -> int:
 
 
 def detect_corpus(session) -> str:
-    """Graph dựng từ v4 có 103 văn bản thật, từ v2 có 403 — chọn gold theo đó."""
+    """Số văn bản thật cho biết kho: mẫu v4 103, v2 403, v4 đủ 437 (454 file
+    JSON, 16 số hiệu trùng được gộp) — chọn gold theo đó."""
     real = session.run("MATCH (d:Document) WHERE d.isStub = false RETURN count(d) AS n").single()["n"]
-    return "v4" if real <= 150 else "v2"
+    if real <= 150:
+        return "v4"
+    return "v2" if real <= 420 else "v4_454"
 
 
 def evaluate_case(session, query: Query, chat_response: dict | None, universe) -> dict:
@@ -79,7 +82,10 @@ def evaluate_case(session, query: Query, chat_response: dict | None, universe) -
     if gold is None:  # câu đếm/thống kê
         result["systems"]["cypher"] = {"correct": query.expected_rows is not None and len(rows) == query.expected_rows}
         if chat_response is not None:
-            result["systems"]["chatbot"] = {"correct": chatbot.count_answer_correct(query.name, chat_response)}
+            # S12 hỏi chuỗi thay thế "sâu tới mức nào": đáp án là độ sâu lớn nhất,
+            # không phải số chuỗi ở từng độ sâu.
+            numbers = [max(r["depth"] for r in rows)] if rows and "depth" in rows[0].keys() else [r["total"] for r in rows]
+            result["systems"]["chatbot"] = {"correct": chatbot.count_answer_correct(numbers, chat_response)}
         for name in SYSTEMS:
             result["systems"][name] = {"correct": False, "applicable": False}
         return result
@@ -122,7 +128,7 @@ def render_markdown(results: list[dict], systems: list[str], chat_meta: dict[str
         f"# Benchmark các hệ truy hồi — {len(results)} kịch bản",
         "",
         f"Chạy ngày {date.today():%d/%m/%Y} trên graph `legal_knowledge_graph` (Neo4j `LKG_NEO4J_*`), kho {corpus}"
-        + (" — gold theo `catalogs/gold_v4.json`" if corpus == "v4" else "") + ". "
+        + (f" — gold theo `catalogs/gold_{corpus}.json`" if corpus != "v2" else "") + ". "
         "Sinh bởi `python run.py bench --compare-bm25`.",
         "",
         "| Hệ | Cách trả lời |",
@@ -257,7 +263,7 @@ def main(out: Path | None = None, with_chatbot: bool = True, rerun_chatbot: bool
     out = out or (DEFAULT_OUT if corpus == "v2" else REPORTS / corpus / DEFAULT_OUT.name)
     queries = scenarios.for_corpus(corpus)
     print(f"Kho {corpus}: {len(queries)} kịch bản")
-    responses = chatbot.ask_all(queries, rerun=rerun_chatbot) if with_chatbot else {}
+    responses = chatbot.ask_all(queries, corpus, rerun=rerun_chatbot) if with_chatbot else {}
     systems = ["cypher"] + (["chatbot"] if with_chatbot else []) + list(SYSTEMS)
 
     with db.session() as session:

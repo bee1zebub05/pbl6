@@ -14,6 +14,7 @@ from .. import config
 from ..db import Neo4jConnection
 from ..llm import rerank
 from ..observability import setup_logging
+from .adapters.claude_cli_llm import ClaudeCliLLM
 from .adapters.gemini_llm import GeminiPooledLLM
 from .adapters.graph_retriever import Neo4jGraphRetriever
 from .adapters.neo4j_adapters import Neo4jEntityResolver, Neo4jQueryExecutor
@@ -63,6 +64,8 @@ def build_llm() -> LLMProvider:
         raise ValueError(f"LKG_LLM_PROVIDER='{provider}' không hợp lệ — chọn một trong {config.LLM_PROVIDERS}")
     if not config.LLM_MODEL:
         raise ValueError(f"Chưa đặt LKG_LLM_MODEL cho provider '{provider}'")
+    if provider == "claude_cli":
+        return ClaudeCliLLM(config.LLM_MODEL, config.CLAUDE_EFFORT)
     if provider == "gemini":
         return GeminiPooledLLM(config.LLM_MODEL, config.LLM_TIMEOUT_SECONDS, config.LLM_FALLBACK_MODEL)
     if config.LLM_STRUCTURED_METHOD not in _STRUCTURED_METHODS:

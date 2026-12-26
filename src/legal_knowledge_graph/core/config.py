@@ -50,16 +50,23 @@ BATCH_SIZE = 500
 # ============================================================
 # LLM của chatbot — đổi nhà cung cấp chỉ bằng biến môi trường:
 #   gemini             Gemini Developer API, bể nhiều key xoay vòng (gemini_keys())
+#   claude_cli         CLI `claude` đã đăng nhập trên máy, tự tìm (core/llm/claude_cli.py)
 #   openai_compatible  mọi server theo chuẩn OpenAI Chat Completions: tự host
 #                      (vLLM, Ollama, TGI, LM Studio...) hoặc dịch vụ (OpenAI,
 #                      OpenRouter, Together, Groq, DeepSeek...)
 # Adapter: core/chat/adapters/; chọn adapter: core/chat/container.py::build_llm.
 # Tên biến LKG_NLQ_* bên dưới là tên cũ, giữ để .env hiện có không phải sửa.
 # ============================================================
-LLM_PROVIDERS = ("gemini", "openai_compatible")
-LLM_PROVIDER = os.getenv("LKG_LLM_PROVIDER", "gemini").strip().lower()
+LLM_PROVIDERS = ("claude_cli", "gemini", "openai_compatible")
+LLM_PROVIDER = (os.getenv("LKG_LLM_PROVIDER") or "claude_cli").strip().lower()
+# Chỉ dùng cho claude_cli. Biến riêng, không dùng LKG_LLM_MODEL, vì .env có sẵn
+# thường ghi tên model Gemini ở đó. CLAUDE_CLI trống = tự tìm.
+CLAUDE_CLI = os.getenv("LKG_CLAUDE_CLI", "").strip()
+CLAUDE_MODEL = os.getenv("LKG_CLAUDE_MODEL", "").strip() or "claude-sonnet-5-6"
+CLAUDE_EFFORT = os.getenv("LKG_CLAUDE_EFFORT", "").strip() or "medium"
+CLAUDE_TIMEOUT_SECONDS = float(os.getenv("LKG_CLAUDE_TIMEOUT_SECONDS", "90"))
 # LKG_GEMINI_MODEL là tên cũ, vẫn được đọc khi chưa đặt LKG_LLM_MODEL.
-LLM_MODEL = os.getenv("LKG_LLM_MODEL") or os.getenv("LKG_GEMINI_MODEL") or (
+LLM_MODEL = CLAUDE_MODEL if LLM_PROVIDER == "claude_cli" else os.getenv("LKG_LLM_MODEL") or os.getenv("LKG_GEMINI_MODEL") or (
     "gemini-3.5-flash" if LLM_PROVIDER == "gemini" else "")
 # Chỉ dùng cho openai_compatible. Server tự host không cần key thì để trống.
 LLM_BASE_URL = os.getenv("LKG_LLM_BASE_URL", "")
@@ -134,7 +141,7 @@ MAX_CLARIFY_ROUNDS = int(os.getenv("LKG_NLQ_MAX_CLARIFY_ROUNDS", "2"))
 
 # Số tin nhắn gần nhất đưa vào node intent để viết lại câu hỏi nối tiếp.
 CHAT_HISTORY_WINDOW = int(os.getenv("LKG_CHAT_HISTORY_WINDOW", "6"))
-# Trần thời gian cho CẢ một lượt hỏi (giây): mọi lời gọi Gemini trong lượt
+# Trần thời gian cho CẢ một lượt hỏi (giây): mọi lời gọi LLM trong lượt
 # dùng chung hạn chót này, quá hạn thì trả câu báo lỗi thay vì để người dùng
 # chờ bể key xoay vòng nhiều phút. 0 = không giới hạn.
 TURN_DEADLINE_SECONDS = float(os.getenv("LKG_TURN_DEADLINE_SECONDS", "60"))
@@ -163,7 +170,7 @@ SESSION_LOG_DIR = Path(os.getenv("LKG_SESSION_LOG_DIR") or LOG_DIR / "sessions")
 # ============================================================
 
 # Provider embedding chọn độc lập với LLM (core/llm/embeddings.py), cùng hai
-# giá trị gemini | openai_compatible. ĐỔI MODEL HOẶC SỐ CHIỀU embedding thì
+# giá trị gemini | openai_compatible (Claude không có model embedding). ĐỔI MODEL HOẶC SỐ CHIỀU embedding thì
 # vector cũ vô nghĩa với model mới: chạy `lkg embed-articles --reset` để xoá
 # embedding cũ, dựng lại vector index theo EMBED_DIMENSIONS rồi embed lại.
 EMBED_PROVIDER = os.getenv("LKG_EMBED_PROVIDER", "gemini").strip().lower()
