@@ -1,9 +1,31 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { askChat } from './api'
 import { deleteConversation, loadHistory, newId, saveConversation, subscribeHistory } from './history'
 import { Steps } from './Steps'
 import { useTypewriter } from './useTypewriter'
 import './App.css'
+
+// Chỉ tải mã vẽ đồ thị khi người dùng mở nó.
+const GraphView = lazy(() => import('./GraphView'))
+
+// Đồ thị mở bằng địa chỉ #do-thi (3D: #do-thi-3d): gửi link được, và nút Quay lại của điện thoại đóng nó.
+const GRAPH_HASH = '#do-thi'
+const GRAPH_3D_HASH = '#do-thi-3d'
+const subscribeHash = (onChange) => {
+  window.addEventListener('hashchange', onChange)
+  return () => window.removeEventListener('hashchange', onChange)
+}
+const getHash = () => window.location.hash
+
+// Đổi 2D/3D không thêm mục lịch sử, để bấm Quay lại một lần là về chatbot.
+function setGraphMode(is3d) {
+  window.history.replaceState(null, '', is3d ? GRAPH_3D_HASH : GRAPH_HASH)
+  window.dispatchEvent(new HashChangeEvent('hashchange'))
+}
+
+function closeGraph() {
+  window.location.hash = ''
+}
 
 const STORAGE_KEY = 'lkg-chat'
 const BOT_NAME = 'Trợ lý ĐHBK'
@@ -65,6 +87,14 @@ function groupSources(sources = []) {
 }
 
 const Icon = {
+  graph: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="6" cy="6" r="2.5" />
+      <circle cx="18" cy="8" r="2.5" />
+      <circle cx="10" cy="18" r="2.5" />
+      <path d="m8.5 6.4 7 1.2M6.800 8.400l2.400 7.200M16.500 10l-5 6" />
+    </svg>
+  ),
   plus: (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M12 5v14M5 12h14" />
@@ -213,6 +243,7 @@ export default function App() {
   const stickRef = useRef(true)
   const lastScrollRef = useRef(0)
   const [steps, setSteps] = useState([])
+  const hash = useSyncExternalStore(subscribeHash, getHash)
   const { text: draft, append, reset, finish } = useTypewriter()
 
   useEffect(() => {
@@ -311,6 +342,11 @@ export default function App() {
     inputRef.current?.focus()
   }
 
+  function openGraph() {
+    setMenuOpen(false)
+    window.location.hash = GRAPH_HASH
+  }
+
   function newConversation() {
     showConversation(newId(), null, [])
   }
@@ -337,12 +373,21 @@ export default function App() {
 
   return (
     <div className="app">
+      {(hash === GRAPH_HASH || hash === GRAPH_3D_HASH) && (
+        <Suspense fallback={null}>
+          <GraphView is3d={hash === GRAPH_3D_HASH} onMode={setGraphMode} onClose={closeGraph} />
+        </Suspense>
+      )}
       <div className="shell">
         <aside className={menuOpen ? 'sidebar open' : 'sidebar'}>
           <div className="brand">TRỢ LÝ ĐHBK</div>
           <button type="button" className="new-chat" onClick={newConversation} disabled={loading}>
             {Icon.plus}
             Cuộc trò chuyện mới
+          </button>
+          <button type="button" className="open-graph" onClick={openGraph}>
+            {Icon.graph}
+            Xem đồ thị tri thức
           </button>
 
           {history.length > 0 && (
@@ -389,10 +434,15 @@ export default function App() {
               {Icon.menu}
             </button>
             <span className="brand">TRỢ LÝ ĐHBK</span>
-            <button type="button" className="icon-btn" onClick={newConversation} disabled={loading}
-              title="Cuộc trò chuyện mới">
-              {Icon.plus}
-            </button>
+            <div className="mobile-actions">
+              <button type="button" className="icon-btn" onClick={openGraph} title="Xem đồ thị tri thức">
+                {Icon.graph}
+              </button>
+              <button type="button" className="icon-btn" onClick={newConversation} disabled={loading}
+                title="Cuộc trò chuyện mới">
+                {Icon.plus}
+              </button>
+            </div>
           </header>
 
           <div className="thread" ref={threadRef} onScroll={(e) => updateStick(e.currentTarget)}>

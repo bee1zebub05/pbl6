@@ -52,6 +52,17 @@ export async function askChat(question, threadId, { onStep, onDelta, onReset }) 
   return result
 }
 
+export async function fetchGraph() {
+  let res
+  try {
+    res = await fetch(`${BASE_URL}/api/graph`, { signal: AbortSignal.timeout(TIMEOUT_MS) })
+  } catch (err) {
+    throw connectionError(err)
+  }
+  if (!res.ok) throw new Error('Chưa tải được đồ thị. Bạn thử lại sau ít phút nhé.')
+  return res.json()
+}
+
 function connectionError(err) {
   return new Error(
     err.name === 'TimeoutError'

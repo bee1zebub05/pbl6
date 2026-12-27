@@ -423,6 +423,10 @@ trả:
 hiện tiến độ ngay khi chạy: `step` (bước tra cứu vừa bắt đầu),
 `delta` (đoạn chữ mới), `reset` (bỏ phần chữ đã nhận), `done` (kết quả đầy đủ như `/api/chat`), `error`.
 
+`GET /api/graph` trả `{nodes, edges}` gồm mọi văn bản và quan hệ giữa các văn bản, cho trang
+"Xem đồ thị tri thức" (địa chỉ `#do-thi`). Kết quả được giữ lại trong bộ nhớ: nạp lại graph thì
+khởi động lại API.
+
 `kind`: `answer`, `agent_answer`, `no_data`, `clarification`, `direct`, `error`.
 
 Giao diện hiển thị câu trả lời, nút ứng viên khi bot hỏi lại và mục "Nguồn"
