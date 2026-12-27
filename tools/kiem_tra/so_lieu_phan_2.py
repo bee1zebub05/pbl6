@@ -89,8 +89,28 @@ def nguoi_ky() -> None:
     don = lambda t: re.sub(r"(?m)^#{1,6}\s*", "", re.sub(r"\*{1,3}", "", t))
     a = sum(bool(trich_do_thi.tim_nguoi_ky(cu[k])) for k in moi)
     b = sum(bool(trich_do_thi.tim_nguoi_ky(don(t))) for t in moi.values())
-    print("\n[Slide 22] Tìm thấy tên người ở khối ký, cùng một bộ tệp")
+    print("\n[Slide 21] Tìm thấy tên người ở khối ký, cùng một bộ tệp")
     print(f"  trước {phan(a, len(moi))} | Gemma đọc lại {phan(b, len(moi))}")
+
+
+def chon_ban() -> None:
+    """Các văn bản lấy bản Gemma đọc lại: nhận ra bằng cách so từ với bản cũ và bản mới."""
+    cu = tu_git(DOC_LAI, "data/clean/text_clean_gemma")
+    moi = tu_git(DOC_LAI, "data/clean/text_gemma_moi")
+    cuoi = tu_git("e08bc3f", "data/clean/text_final")
+    don = lambda t: re.sub(r"-+ \[Trang[^\n]*", "", re.sub(r"(?m)^#{1,6}\s*", "", re.sub(r"\*{1,3}", "", t)))
+    tu = lambda t: Counter(re.findall(r"\w+", don(t).lower()))
+    giong = lambda a, b: 2 * sum((a & b).values()) / max(1, sum(a.values()) + sum(b.values()))
+    dai = lambda t: sum(c.isalpha() for c in don(t))
+    lay = [k for k in moi if k in cuoi and k in cu
+           and giong(tu(cuoi[k]), tu(moi[k])) > giong(tu(cuoi[k]), tu(cu[k]))]
+    ky = lambda kho: sum(bool(trich_do_thi.tim_nguoi_ky(don(kho[k]))) for k in lay)
+    tv = statistics.median
+    print("\n[Slide 22] Văn bản lấy bản đọc lại, xác định bằng so nội dung")
+    print(f"  {len(lay)} văn bản | có tên người ký: bản cũ {ky(cu)}, bản mới {ky(moi)}"
+          f" | độ dài mới/cũ, trung vị {tv(dai(moi[k]) / max(1, dai(cu[k])) for k in lay):.4f}"
+          f" | từ trùng nhau, trung vị {tv(giong(tu(cu[k]), tu(moi[k])) for k in lay):.3f}"
+          f" | âm tiết sai, trung vị {tv(_ty_le(don(cu[k])) for k in lay):.4f} -> {tv(_ty_le(don(moi[k])) for k in lay):.4f}")
 
 
 def so_hieu_ngay() -> None:
@@ -107,7 +127,7 @@ def so_hieu_ngay() -> None:
         dich = tuple(int(x) for x in re.findall(r"\d+", ngay or ""))
         return any(tuple(map(int, x)) == dich for x in mau)
 
-    print("\n[Slide 22] Phần đầu trang 1 có đúng số hiệu, ngày của metadata")
+    print("\n[Slide 20] Phần đầu trang 1 có đúng số hiệu, ngày của metadata")
     sau = [nz.fix_header(x["t"], x["so"], x["ngay"]).text for x in ds]
     for ten, dung in (("số hiệu", lambda t, x: bool(re.search(r"(?<!\d)" + re.escape(gon(x["so"])), gon(dau(t))))),
                       ("hậu tố in sẵn", lambda t, x: "/" in x["so"] and gon(x["so"].rsplit("/", 1)[1]) in gon(dau(t))),
@@ -206,6 +226,7 @@ def main() -> None:
         quy_mo(kho)
         lop_chu(ex)
         nguoi_ky()
+        chon_ban()
         so_hieu_ngay()
         loi_ky_tu(ex)
         hieu_luc(kho)
