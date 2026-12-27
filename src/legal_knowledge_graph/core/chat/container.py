@@ -11,6 +11,7 @@ from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.checkpoint.memory import MemorySaver
 
 from .. import config
+from ..api import graph_view
 from ..db import Neo4jConnection
 from ..llm import rerank
 from ..observability import setup_logging
@@ -33,6 +34,7 @@ from .workflow.builder import ChatGraphBuilder
 from .workflow.nodes import ChatNodes
 
 _connection: Neo4jConnection | None = None
+_graph_view: dict | None = None
 _lock = threading.RLock()
 
 
@@ -42,6 +44,16 @@ def _neo4j_connection() -> Neo4jConnection:
         if _connection is None:
             _connection = Neo4jConnection()
         return _connection
+
+
+def load_graph_view() -> dict:
+    """Đồ thị văn bản cho trang trực quan, đọc một lần rồi giữ lại tới khi server khởi động lại."""
+
+    global _graph_view
+    with _lock:
+        if _graph_view is None:
+            _graph_view = graph_view.load(_neo4j_connection(), timeout_seconds=config.CYPHER_TIMEOUT_SECONDS)
+        return _graph_view
 
 
 def close_connection() -> None:

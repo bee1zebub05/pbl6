@@ -72,6 +72,16 @@ def health() -> dict:
     return {"status": "ok"}
 
 
+@app.get("/api/graph", response_model=None)
+def graph() -> dict | JSONResponse:
+    """Văn bản và quan hệ giữa các văn bản, cho trang trực quan đồ thị."""
+
+    try:
+        return container.load_graph_view()
+    except Exception:
+        return _error_response("Lỗi khi đọc đồ thị")
+
+
 @app.post("/api/chat", response_model=ChatResponse)
 def chat(req: ChatRequest):
     # def thường (không async): Starlette chạy trong threadpool, không block

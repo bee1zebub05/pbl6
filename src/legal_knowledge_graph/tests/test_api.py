@@ -1,6 +1,7 @@
 """Chat API: dựng chatbot lúc khởi động (cấu hình sai thì không lên) và CORS theo cấu hình.
 Không gọi LLM: chỉ dựng đối tượng, Neo4j và Gemini đều kết nối lười."""
 
+import contextlib
 import json
 from types import SimpleNamespace
 
@@ -84,3 +85,24 @@ def test_stream_hides_error_details(monkeypatch):
 
 def test_stream_rejects_blank_question():
     assert TestClient(app).post("/api/chat/stream", json={"question": "  "}).status_code == 422
+
+
+def test_graph_edges_point_into_the_node_list(monkeypatch):
+    from core.api import graph_view
+
+    nodes = [{"id": "x", "number": "1/QĐ"}, {"id": "y", "number": "2/QĐ"}]
+    edges = [{"source": "y", "target": "x", "type": "REPLACES"}, {"source": "y", "target": "?", "type": "AMENDS"}]
+    results = iter([nodes, edges])
+    monkeypatch.setattr(graph_view, "run_in_session", lambda *a, **k: SimpleNamespace(rows=next(results)))
+    connection = SimpleNamespace(session=lambda read_only: contextlib.nullcontext())
+    data = graph_view.load(connection, timeout_seconds=1)
+    assert data == {"nodes": [{"number": "1/QĐ"}, {"number": "2/QĐ"}], "edges": [[1, 0, "REPLACES"]]}
+
+
+def test_graph_endpoint_hides_error_details(monkeypatch):
+    def boom():
+        raise RuntimeError("bolt://bi-mat")
+
+    monkeypatch.setattr(container, "load_graph_view", boom)
+    response = TestClient(app).get("/api/graph")
+    assert response.status_code == 500 and "bi-mat" not in response.text
