@@ -113,6 +113,19 @@ def chon_ban() -> None:
           f" | âm tiết sai, trung vị {tv(_ty_le(don(cu[k])) for k in lay):.4f} -> {tv(_ty_le(don(moi[k])) for k in lay):.4f}")
 
 
+def kho_cuoi() -> None:
+    """text_final so với bản hiệu đính trước khi dựng kho, trên cùng 454 văn bản."""
+    cu = tu_git(DOC_LAI, "data/clean/text_clean_gemma")
+    moi = {p.name[:4]: p.read_text(encoding="utf-8") for p in (GOC / "data/clean/text_final").rglob("*.txt")}
+    don = lambda t: re.sub(r"(?m)^#{1,6}\s*", "", re.sub(r"\*{1,3}", "", t))
+    quang_cao = re.compile(r"thuvienphapluat|luatvietnam|thư viện pháp luật", re.I)
+    print("\n[Slide 23] Kho cuối so với bản hiệu đính trước đó")
+    for ten, dat in (("có tên người ký", lambda t: bool(trich_do_thi.tim_nguoi_ky(don(t)))),
+                     ("không còn chữ chìm quảng cáo", lambda t: not quang_cao.search(t))):
+        print(f"  {ten}: trước {phan(sum(dat(cu[k]) for k in moi), len(moi))}"
+              f" | text_final {phan(sum(dat(t) for t in moi.values()), len(moi))}")
+
+
 def so_hieu_ngay() -> None:
     from vanban.clean import normalize as nz
     ds = [json.loads(d) for d in open(OCR_TRANG_1, encoding="utf-8")]
@@ -193,7 +206,7 @@ def hieu_luc(kho: list[dict]) -> None:
     khoa = lambda d: ct.resolve(d["document"]["documentNumber"], None)[0]
     het = {khoa(d) for d in kho if d["document"]["status"] == "HET_HIEU_LUC"}
     suy = {khoa(d) for d in kho if "Hết hiệu lực: bị" in (d.get("note") or "")}
-    print(f"\n[Slide 27] Văn bản hết hiệu lực {len(het)}, trong đó suy từ quan hệ {len(suy)} (tính theo số hiệu)")
+    print(f"\n[Slide 25] Văn bản hết hiệu lực {len(het)}, trong đó suy từ quan hệ {len(suy)} (tính theo số hiệu)")
 
 
 def chay_ocr() -> None:
@@ -227,6 +240,7 @@ def main() -> None:
         lop_chu(ex)
         nguoi_ky()
         chon_ban()
+        kho_cuoi()
         so_hieu_ngay()
         loi_ky_tu(ex)
         hieu_luc(kho)

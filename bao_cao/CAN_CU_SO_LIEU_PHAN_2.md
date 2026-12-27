@@ -1,9 +1,9 @@
-# Căn cứ số liệu phần Dữ liệu (slide 16 đến 27)
+# Căn cứ số liệu phần Dữ liệu (slide 16 đến 25)
 
 Mỗi con số trên slide được ghi kèm cách tính, nguồn và cách kiểm lại. Đo lại ngày 27/12/2026.
 
 ```
-python tools/kiem_tra/so_lieu_phan_2.py            # quy mô, slide 18, 20, 21, 23, 27; khoảng 1 phút
+python tools/kiem_tra/so_lieu_phan_2.py            # quy mô, slide 18, 20, 21, 22, 23, 25; khoảng 1 phút
 python tools/kiem_tra/ocr_gold.py cham             # CER
 python data/eval/kiem_pdf_v4/tinh_sai_lech.py      # độ đúng so với ảnh PDF
 python tools/kiem_tra/vet_quan_he.py --do          # độ phủ quan hệ bãi bỏ, thay thế
@@ -14,11 +14,11 @@ python tools/kiem_tra/khop_dieu.py                 # tỷ lệ Điều khớp ng
 
 | Chỉ số | Công thức | Dùng ở |
 |---|---|---|
-| CER, tỷ lệ lỗi ký tự | (S + D + I) / N. S, D, I là số ký tự bị thay, xoá, chèn; N là số ký tự bản chuẩn | Slide 23 |
+| CER, tỷ lệ lỗi ký tự | (S + D + I) / N. S, D, I là số ký tự bị thay, xoá, chèn; N là số ký tự bản chuẩn | Chỉ trong báo cáo |
 | Tỷ lệ chữ có dấu | số chữ cái có dấu tiếng Việt / tổng số chữ cái | Slide 18, 19, 22 |
-| Tỷ lệ khớp, tỷ lệ đúng | số tệp đạt / tổng số tệp đo | Slide 20, 21, 25 |
-| Tỷ lệ âm tiết sai | số âm tiết không thể có trong tiếng Việt / tổng số âm tiết, tính từng tệp rồi lấy trung vị | Slide 23 |
-| Độ phủ | số quan hệ bắt đúng / số quan hệ trong đáp án | Slide 26 |
+| Tỷ lệ khớp, tỷ lệ đúng | số tệp đạt / tổng số tệp đo | Slide 20, 21, 30 |
+| Tỷ lệ âm tiết sai | số âm tiết không thể có trong tiếng Việt / tổng số âm tiết, tính từng tệp rồi lấy trung vị | Chỉ trong báo cáo |
+| Độ phủ | số quan hệ bắt đúng / số quan hệ trong đáp án | Chỉ trong báo cáo |
 | Tỷ lệ khớp nguyên văn | số ký tự nằm trong các dòng tìm thấy y hệt trong text_final / tổng số ký tự | Slide 24 |
 
 ## Slide 16. Quy mô
@@ -65,7 +65,7 @@ Văn bản cấp trên, số hiệu in sẵn, khớp 155/255 (60,8%).
 | Số hiệu 186 → 420 trên 446 (41,7% → 94,2%) | EasyOCR đọc lại trang 1 của mọi PDF còn trên máy, so phần đầu trang với metadata, trước và sau khi chuẩn hoá |
 | Ngày 203 → 374 trên 446 (45,5% → 83,9%) | Như trên |
 
-Tỷ lệ khớp metadata sau chuẩn hoá cao vì giá trị được điền từ chính metadata. Muốn nói độ đúng thì dùng 98,0% và 95,7% ở slide 25.
+Tỷ lệ khớp metadata sau chuẩn hoá cao vì giá trị được điền từ chính metadata. Muốn nói độ đúng thì dùng 98,0% và 95,7% ở slide 30.
 
 ## Slide 21. Khối 5: hiệu đính
 
@@ -93,8 +93,10 @@ Số để trả lời khi được hỏi, không ghi trên slide: từ trùng n
 | Con số | Cách có |
 |---|---|
 | 5.930, 1.856, 770 chỗ; 159 tệp | So kho trước và sau commit `ad3e512` (294 tệp đổi), đếm từng từ được sửa |
-| 0,18% → 0,06% | Bộ kiểm âm tiết `am_tiet.py` chạy trên kho trước commit `ad3e512` (0,175%) và kho hiện tại (0,059%) |
-| CER 2,35% | 881 phép sửa / 37.473 ký tự, 20 trang ngẫu nhiên. Chạy lại ra đúng 2,35% |
+| Tìm được tên người ký 252 → 451/454 (55,5% → 99,3%) (không trên slide) | Hàm `kho_cuoi` trong `so_lieu_phan_2.py`: kho hiệu đính ở commit `e08bc3f~1` so với text_final. Đo việc tìm được tên, chưa đo tên đúng |
+| Sạch chữ chìm quảng cáo 422 → 454/454 (93,0% → 100%) (không trên slide) | Cùng hàm, tìm ThuVienPhapLuat, LuatVietnam trong từng tệp |
+| 0,18% → 0,06% (không còn trên slide) | Bộ kiểm âm tiết `am_tiet.py` chạy trên kho trước commit `ad3e512` (0,175%) và kho hiện tại (0,059%) |
+| CER 2,35% (không còn trên slide) | 881 phép sửa / 37.473 ký tự, 20 trang ngẫu nhiên. Chạy lại ra đúng 2,35% |
 
 20 trang là mẫu nhỏ: đủ để thấy kiểu lỗi, chưa đủ để coi là CER chính xác của toàn kho.
 
@@ -102,12 +104,12 @@ Số để trả lời khi được hỏi, không ghi trên slide: từ trùng n
 
 | Con số | Cách có |
 |---|---|
-| 10.523 Điều, 99,5%; 2.240 mục, 70,5% | `tools/kiem_tra/khop_dieu.py`, đo trên 454 tệp JSON hiện tại |
+| 10.523 Điều, 99,5%; 2.240 mục, 70,5% (chỉ trong báo cáo) | `tools/kiem_tra/khop_dieu.py`, đo trên 454 tệp JSON hiện tại |
 | 18 lĩnh vực, 8 nhóm đối tượng | Đếm trong `topics_seed.json`, `target_groups_seed.json` |
 
 Báo cáo mục 3.4.7 dùng cùng số này. Con số 99,87% trước đây là của lần trích xuất đầu tiên.
 
-## Slide 25. Khối 9: kiểm chứng trích dẫn
+## Kiểm chứng trích dẫn (không còn trên slide phần 2, chỉ trong báo cáo)
 
 | Con số | Cách có |
 |---|---|
@@ -115,7 +117,7 @@ Báo cáo mục 3.4.7 dùng cùng số này. Con số 99,87% trước đây là 
 | 19/2015/QH13 | Có trong bản mô hình trả về ở `data/eval/kiem_pdf_v4/goc` (0132, 0195, 0255, 0293, 0375), đã loại khỏi JSON cuối |
 | Số hiệu 344/351 = 98,0%; ngày 336/351 = 95,7% | So JSON mô hình trích ra, trước khi sửa, với đáp án đọc từ ảnh PDF. Chạy lại ra đúng kết quả |
 
-## Slide 26. Khối 9: mô hình và luật
+## Mô hình và luật (không còn trên slide, chỉ trong báo cáo)
 
 | Con số | Cách có |
 |---|---|
@@ -125,9 +127,9 @@ Báo cáo mục 3.4.7 dùng cùng số này. Con số 99,87% trước đây là 
 
 Quan hệ sửa đổi: mô hình bắt 55/92 (60%), luật không bù loại này. Đây là điểm yếu còn lại.
 
-## Slide 27. Khối 10, 11: hiệu lực, Neo4j
+## Slide 25. Khối 9, 10: hiệu lực, Neo4j
 
-45 trên 50 văn bản hết hiệu lực được suy từ quan hệ thay thế, bãi bỏ. Đếm theo số hiệu, nên một văn bản
+(Không còn trên slide) 45 trên 50 văn bản hết hiệu lực được suy từ quan hệ thay thế, bãi bỏ. Đếm theo số hiệu, nên một văn bản
 đăng ở hai lĩnh vực chỉ tính một lần. Kết quả chỉ đúng trong phạm vi kho: văn bản bị thay bởi văn bản chưa có
 trong kho sẽ không được phát hiện.
 
@@ -139,4 +141,4 @@ trong kho sẽ không được phát hiện.
 | 20 | 25,5% → 94,6%; 40,7% → 82,0% | 41,7% → 94,2%; 45,5% → 83,9% | Dữ liệu OCR lần đầu không còn, nên đo lại bằng EasyOCR trên 446 tệp |
 | 23 | 4.211; 1.612; 714; 163 | 5.930; 1.856; 770; 159 | Số cũ chỉ có trong ghi chép, đếm lại từ lịch sử git ra số mới |
 | 23 | 0,21% → 0,13% | 0,18% → 0,06% | Bộ kiểm âm tiết cũ đã mất, đo cả hai mốc bằng bộ hiện tại |
-| 25 | 19/2015/QH13 → 76/2015/QH13 | loại trích dẫn | Hệ thống loại trích dẫn sai, không tự điền số đúng |
+| Báo cáo | 19/2015/QH13 → 76/2015/QH13 | loại trích dẫn | Hệ thống loại trích dẫn sai, không tự điền số đúng |
