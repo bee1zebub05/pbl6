@@ -419,6 +419,10 @@ trả:
  action, template, cypher, params, rows, retrieval, retrieval_reason, sources, elapsed_ms, llm_calls}
 ```
 
+`POST /api/chat/stream` nhận cùng đầu vào nhưng trả Server-Sent Events để giao diện
+hiện tiến độ ngay khi chạy: `step` (bước tra cứu vừa bắt đầu),
+`delta` (đoạn chữ mới), `reset` (bỏ phần chữ đã nhận), `done` (kết quả đầy đủ như `/api/chat`), `error`.
+
 `kind`: `answer`, `agent_answer`, `no_data`, `clarification`, `direct`, `error`.
 
 Giao diện hiển thị câu trả lời, nút ứng viên khi bot hỏi lại và mục "Nguồn"

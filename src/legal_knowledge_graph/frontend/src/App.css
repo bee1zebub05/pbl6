@@ -39,6 +39,8 @@
   border-radius: 22px;
   background: var(--panel);
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #c3cce0 transparent;
 }
 
 .brand {
@@ -116,6 +118,70 @@
 .suggestion-list svg {
   flex-shrink: 0;
   margin-top: 1px;
+}
+
+.history-list {
+  list-style: none;
+  flex-shrink: 0;
+  max-height: 34vh;
+  margin: 8px 0 24px;
+  padding: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #c3cce0 transparent;
+}
+
+.history-list li {
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+}
+
+.history-list li:hover,
+.history-list li.active {
+  background: var(--accent-soft);
+}
+
+.history-list button {
+  border: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.history-list button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.history-list .active .history-open {
+  color: var(--accent);
+}
+
+.history-open {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 4px 10px 8px;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-delete {
+  display: grid;
+  place-items: center;
+  padding: 8px;
+}
+
+.history-list .history-delete {
+  color: var(--muted);
+}
+
+.history-list .history-delete:hover:not(:disabled) {
+  color: var(--danger);
 }
 
 .sidebar-note {
@@ -389,7 +455,99 @@ svg {
   }
 }
 
+/* Các bước tra cứu, phía trên câu trả lời. */
+.steps {
+  margin: 8px 0;
+  font-size: 0.85rem;
+}
+
+.steps-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 2px 0;
+  border: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.steps-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.steps-title.searching {
+  animation: searching 1.6s ease-in-out infinite;
+}
+
+@keyframes searching {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.steps-time {
+  flex-shrink: 0;
+}
+
+.steps-summary svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+
+.steps-summary svg.flipped {
+  transform: rotate(90deg);
+}
+
+.steps ol {
+  margin: 8px 0 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  list-style: none;
+}
+
+.steps li {
+  padding: 9px 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.steps li + li {
+  border-top: 1px solid var(--line);
+}
+
+/* Con trỏ ở cuối câu trả lời đang viết. */
+.writing::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  background: var(--accent);
+  vertical-align: text-bottom;
+  animation: caret 1s steps(2, jump-none) infinite;
+}
+
+@keyframes caret {
+  to {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .writing::after,
+  .steps-title.searching,
   .typing span {
     animation: none;
   }
@@ -477,8 +635,30 @@ svg {
     border-radius: 0;
   }
 
+  .shell {
+    position: relative;
+  }
+
   .sidebar {
     display: none;
+  }
+
+  /* Phủ vùng hội thoại, chừa thanh đầu trang để bấm đóng. */
+  .sidebar.open {
+    position: absolute;
+    inset: 64px 0 0;
+    z-index: 2;
+    display: flex;
+    width: auto;
+    border-radius: 0;
+  }
+
+  .sidebar.open .brand {
+    display: none;
+  }
+
+  .sidebar.open .new-chat {
+    margin-top: 0;
   }
 
   .mobile-header {

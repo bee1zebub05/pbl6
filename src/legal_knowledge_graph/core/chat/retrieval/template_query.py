@@ -9,12 +9,14 @@ Dùng chung bởi node run_template, tool run_template của agent và CLI
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from ...graph_query import entity_resolver
 from ...graph_query.templates import PARAM_TO_SLOT, TEMPLATES, ParamSpec, Template
 from ..models import QueryResult, ResolutionFailed, TemplateParamError
 from ..ports import EntityResolver, QueryExecutor
+from ..streaming import step
 
 
 class TemplateQueryService:
@@ -30,6 +32,9 @@ class TemplateQueryService:
 
     def run(self, template_name: str, raw_params: dict[str, Any]) -> QueryResult:
         tpl = self.get_template(template_name)
+        # Giá trị người dùng nêu (số hiệu, cơ quan, chủ đề); bỏ số và mã nội bộ như HET_HIEU_LUC.
+        named = [v for v in raw_params.values() if isinstance(v, str) and v and not re.fullmatch(r"[A-Z_]+|\d+", v)]
+        step("tra đồ thị tri thức", ", ".join(named))
         params = self._fill(tpl, raw_params)
         result = self._executor.run(tpl.cypher, params, label=tpl.name)
         return QueryResult(template=tpl.name, cypher=tpl.cypher.strip(), params=params,

@@ -24,11 +24,12 @@ from ...observability import log_event
 from .. import session_log
 from ..models import ChatState, GraphContext, QueryResult, ResolutionFailed, TemplateParamError
 from ..ports import ContextRetriever
+from ..streaming import step
 from ..prompts import ERROR_ANSWER, FALLBACK_REPLIES
 from ..agent import AgentService
 from ..answering.answer import AnswerService
 from ..answering.clarification import ClarificationService
-from ..answering.evidence import collect_sources, row_document_number, to_plain_text
+from ..answering.evidence import collect_sources, document_names, row_document_number, to_plain_text
 from ..understanding.intent import IntentService
 from ..understanding.router import RouterService
 from ..retrieval.template_query import TemplateQueryService
@@ -116,6 +117,7 @@ class ChatNodes:
     def intent(self, state: ChatState) -> dict:
         messages = state["messages"]
         rounds = state.get("clarify_rounds") or 0
+        step("phân tích câu hỏi")
         result = self._intent.classify(messages[:-1], _message_text(messages[-1]), awaiting_clarification=rounds > 0)
         return {
             "intent": result.intent,
@@ -132,6 +134,7 @@ class ChatNodes:
 
     @safe_node(ROUTE)
     def route(self, state: ChatState) -> dict:
+        step("chọn cách tra cứu cho câu hỏi", state["question"])
         frame, decision = self._router.route(state["question"])
         return {
             "action": frame.action,
@@ -172,6 +175,7 @@ class ChatNodes:
 
     @safe_node(RETRIEVE)
     def retrieve(self, state: ChatState) -> dict:
+        step("tìm các Điều liên quan")
         # GraphRAG là bằng chứng phụ — lỗi ở đây không được làm hỏng kết quả Cypher đã có.
         try:
             context = self._retriever.retrieve(
@@ -188,6 +192,8 @@ class ChatNodes:
         query = QueryResult(template=state.get("template"), cypher=state.get("cypher") or "",
                             params=state.get("params") or {}, rows=state.get("rows") or [], elapsed_ms=0.0)
         context = GraphContext.model_validate(state.get("graph_context") or {})
+        names = document_names(query.rows, context)
+        step("đọc văn bản" if names else "tổng hợp kết quả", names)
         text, sources, has_evidence = self._answer.compose(state["question"], query, context)
         update = self._finish(text, kind="answer" if has_evidence else "no_data")
         update["sources"] = sources

@@ -15,6 +15,7 @@ from core.chat import container
 from core.chat.adapters import claude_cli_llm
 from core.chat.adapters.claude_cli_llm import ClaudeCliLLM
 from core.chat.models import RouterOutput
+from core.chat.streaming import AnswerDraft, progress_sink
 from core.llm import claude_cli
 
 _FAKE = """
@@ -95,6 +96,65 @@ def test_tool_call_then_final_answer(cli):
     assert "[KẾT QUẢ CÔNG CỤ search_articles]\nĐiều 5" in prompt and "Gọi công cụ" in prompt
 
 
+def _stream(cli, monkeypatch, chunks, *, kind="text_delta", field="text", **result):
+    cli(**result)
+    events = [{"type": "message_start"}] + [
+        {"type": "content_block_delta", "delta": {"type": kind, field: c}} for c in chunks]
+    lines = [json.dumps({"type": "stream_event", "event": e}, ensure_ascii=False) for e in events]
+    monkeypatch.setenv("FAKE_REPLY", "\n".join([*lines, os.environ["FAKE_REPLY"], ""]))
+
+
+def _collect(got):
+    """Nơi nhận chỉ giữ chữ; None = bỏ phần đã phát."""
+    return lambda event, data: got.append(data.get("text"))
+
+
+def test_text_is_streamed_only_when_someone_listens(cli, monkeypatch):
+    got = []
+    _stream(cli, monkeypatch, ["Xin ", "chào"], result="Xin chào")
+    with progress_sink(_collect(got)):
+        assert _llm().text([HumanMessage("a")], node="answer") == "Xin chào"
+        assert got == ["Xin ", "chào"]
+        cli(result="nháp")
+        _llm().text([HumanMessage("a")], node="intent")  # node khác không phát gì cho người dùng
+    assert got == ["Xin ", "chào"]
+
+
+def test_agent_streams_only_the_answer_field(cli, monkeypatch):
+    got = []
+    answer = 'Theo "Điều 5"\nđạt 😀'
+    raw = json.dumps({"tool_calls": [], "answer": answer})  # ký tự có dấu thành \\uXXXX, dễ bị cắt đôi
+    _stream(cli, monkeypatch, list(raw), kind="input_json_delta", field="partial_json",
+            structured_output={"tool_calls": [], "answer": answer})
+    with progress_sink(_collect(got)):
+        out = _llm().invoke_with_tools([HumanMessage("a")], [search_articles], node="agent")
+    assert out.content == "".join(got) == answer and len(got) > 5
+
+    got.clear()
+    reply = {"tool_calls": [{"name": "search_articles", "args": {"query": "x"}}], "answer": "để mình tra"}
+    _stream(cli, monkeypatch, [json.dumps(reply)], kind="input_json_delta", field="partial_json",
+            structured_output=reply)
+    with progress_sink(_collect(got)):
+        assert _llm().invoke_with_tools([HumanMessage("a")], [search_articles], node="agent").tool_calls
+    assert got == []
+
+
+def test_streaming_reports_errors_and_timeout(cli, monkeypatch):
+    with progress_sink(_collect([])):
+        _stream(cli, monkeypatch, ["dở"], is_error=True, result="Not logged in")
+        with pytest.raises(claude_cli.ClaudeCliError, match="Not logged in"):
+            _llm().text([HumanMessage("a")], node="answer")
+        monkeypatch.setenv("FAKE_REPLY", "hỏng")
+        with pytest.raises(claude_cli.ClaudeCliError, match="thoát mã"):
+            _llm().text([HumanMessage("a")], node="answer")
+        monkeypatch.setenv("FAKE_SLEEP", "20")
+        monkeypatch.setattr(claude_cli, "turn_deadline", lambda: time.time() + 1)
+        started = time.time()
+        with pytest.raises(claude_cli.ClaudeCliError, match="không trả lời"):
+            _llm().text([HumanMessage("a")], node="answer")
+        assert time.time() - started < 10
+
+
 def test_errors_are_reported(cli, monkeypatch):
     cli(is_error=True, result="Not logged in")
     with pytest.raises(claude_cli.ClaudeCliError, match="Not logged in"):
@@ -112,6 +172,16 @@ def test_timeout_follows_turn_deadline(cli, monkeypatch):
     with pytest.raises(claude_cli.ClaudeCliError, match="không trả lời"):
         _llm().text([HumanMessage("a")], node="answer")
     assert time.time() - started < 10
+
+
+def test_draft_restart_discards_what_was_sent():
+    got = []
+    draft = AnswerDraft(_collect(got))
+    draft.restart()
+    draft.feed("sai")
+    draft.restart()
+    draft.feed("đúng")
+    assert got == ["sai", None, "đúng"]
 
 
 @pytest.fixture

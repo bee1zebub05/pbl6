@@ -1,5 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { askChat } from './api'
+import { deleteConversation, loadHistory, newId, saveConversation, subscribeHistory } from './history'
+import { Steps } from './Steps'
+import { useTypewriter } from './useTypewriter'
 import './App.css'
 
 const STORAGE_KEY = 'lkg-chat'
@@ -11,6 +14,7 @@ const SUGGESTIONS = [
   'Quy định mới nhất về học phí là văn bản nào?',
   'Văn bản 4511/QĐ-ĐHBK quy định gì?',
   'Sinh viên bị kỷ luật thế nào?',
+  'Văn bản nào của ĐHBK về yêu cầu ngoại ngữ còn hiệu lực?',
 ]
 
 const STATUS_LABEL = {
@@ -19,6 +23,7 @@ const STATUS_LABEL = {
   CHUA_HIEU_LUC: 'chưa có hiệu lực',
 }
 
+// Hội thoại đang mở của tab; danh sách các hội thoại cũ nằm ở history.js.
 // Tải lại trang vẫn giữ hội thoại trong tab. Không có sessionStorage (chế độ
 // riêng tư, bị chặn...) thì coi như hội thoại mới, không làm hỏng trang.
 function loadSaved() {
@@ -30,9 +35,9 @@ function loadSaved() {
   }
 }
 
-function save(threadId, messages) {
+function save(id, threadId, messages) {
   try {
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ threadId, messages }))
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ id, threadId, messages }))
   } catch {
     // Chỉ là tiện ích, lưu không được thì thôi.
   }
@@ -73,6 +78,16 @@ const Icon = {
   chat: (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
+    </svg>
+  ),
+  trash: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
+    </svg>
+  ),
+  menu: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h16" />
     </svg>
   ),
   copy: (
@@ -162,6 +177,7 @@ function Answer({ result, onPickCandidate, disabled }) {
   return (
     <div className="answer">
       <BotLabel />
+      <Steps steps={result.steps || []} seconds={result.seconds} />
       <p className="answer-text">{result.answer}</p>
       {candidates.length > 0 && (
         <div className="chip-list">
@@ -187,17 +203,50 @@ export default function App() {
   const [loading, setLoading] = useState(false)
   // Mã hội thoại do backend cấp ở lượt đầu; null = lượt kế tiếp mở hội thoại mới.
   const [threadId, setThreadId] = useState(saved?.threadId || null)
+  const [conversationId, setConversationId] = useState(() => saved?.id || newId())
+  const history = useSyncExternalStore(subscribeHistory, loadHistory)
+  // Chỉ dùng trên màn hình hẹp, nơi thanh bên bị ẩn.
+  const [menuOpen, setMenuOpen] = useState(false)
   const inputRef = useRef(null)
   const threadRef = useRef(null)
+  // Đang bám đáy hội thoại; người dùng cuộn lên đọc lại thì thôi kéo xuống.
+  const stickRef = useRef(true)
+  const lastScrollRef = useRef(0)
+  const [steps, setSteps] = useState([])
+  const { text: draft, append, reset, finish } = useTypewriter()
 
-  useEffect(() => save(threadId, messages), [threadId, messages])
+  useEffect(() => {
+    save(conversationId, threadId, messages)
+    if (messages.length > 0) saveConversation({ id: conversationId, threadId, messages })
+  }, [conversationId, threadId, messages])
+
+  // So vị trí cuộn với lần trước: đi lên là người dùng đang đọc lại, về sát đáy là bám tiếp.
+  // Gọi cả trước khi tự cuộn, vì chữ mới có thể tới trước sự kiện scroll của người dùng.
+  function updateStick(thread) {
+    const { scrollTop, scrollHeight, clientHeight } = thread
+    const distance = scrollHeight - scrollTop - clientHeight
+    const moved = scrollTop - lastScrollRef.current
+    if (distance < 5 || (moved > 0 && distance < 60)) stickRef.current = true
+    else if (moved < -1) stickRef.current = false
+    lastScrollRef.current = scrollTop
+  }
 
   // Cuộn tới tận đáy, gồm cả khoảng đệm dành cho ô nhập nổi; cuộn tới phần tử
   // cuối thì đoạn cuối câu trả lời bị ô nhập che mất.
   useEffect(() => {
     const thread = threadRef.current
-    thread?.scrollTo({ top: thread.scrollHeight, behavior: 'smooth' })
-  }, [messages, loading])
+    if (stickRef.current) thread?.scrollTo({ top: thread.scrollHeight, behavior: 'smooth' })
+  }, [messages, loading, steps])
+
+  // Chữ đang chạy: nhảy thẳng xuống đáy, cuộn mượt sẽ không theo kịp.
+  useEffect(() => {
+    const thread = threadRef.current
+    if (!draft || !thread) return
+    updateStick(thread)
+    if (!stickRef.current) return
+    thread.scrollTo({ top: thread.scrollHeight })
+    lastScrollRef.current = thread.scrollTop
+  }, [draft])
 
   useEffect(() => {
     if (!loading) inputRef.current?.focus()
@@ -214,15 +263,24 @@ export default function App() {
 
   async function ask(q) {
     setLoading(true)
+    const done = []
+    function onStep(step) {
+      done.push(step)
+      setSteps([...done])
+    }
     try {
-      const result = await askChat(q, threadId)
+      const result = await askChat(q, threadId, { onStep, onDelta: append, onReset: reset })
+      const seconds = Math.round(result.elapsed_ms / 1000)
+      await finish(result.answer)
       setThreadId(result.thread_id)
       const { kind, answer, clarification, sources } = result
-      setMessages((prev) => [...prev, { role: 'bot', result: { kind, answer, clarification, sources } }])
+      setMessages((prev) => [...prev, { role: 'bot', result: { kind, answer, clarification, sources, steps: done, seconds } }])
     } catch (err) {
       // Lỗi gọi API -> một message riêng có nút thử lại, vẫn giữ hội thoại.
       setMessages((prev) => [...prev, { role: 'error', text: err.message, retry: q }])
     } finally {
+      reset()
+      setSteps([])
       setLoading(false)
     }
   }
@@ -230,8 +288,10 @@ export default function App() {
   function send(text) {
     const q = text.trim()
     if (!q || loading) return
+    stickRef.current = true
     setMessages((prev) => [...prev, { role: 'user', text: q }])
     setQuestion('')
+    setMenuOpen(false)
     ask(q)
   }
 
@@ -241,11 +301,30 @@ export default function App() {
     ask(q)
   }
 
-  function newConversation() {
-    setThreadId(null)
-    setMessages([])
+  function showConversation(id, thread, list) {
+    stickRef.current = true
+    setConversationId(id)
+    setThreadId(thread)
+    setMessages(list)
     setQuestion('')
+    setMenuOpen(false)
     inputRef.current?.focus()
+  }
+
+  function newConversation() {
+    showConversation(newId(), null, [])
+  }
+
+  function openConversation(id) {
+    // Đọc lại kho: tab khác có thể vừa hỏi tiếp hoặc xoá hội thoại này.
+    const found = loadHistory().find((c) => c.id === id)
+    if (found) showConversation(found.id, found.threadId, found.messages)
+  }
+
+  function removeConversation(conversation) {
+    if (!window.confirm(`Xoá cuộc trò chuyện "${conversation.title}"?`)) return
+    deleteConversation(conversation.id)
+    if (conversation.id === conversationId) newConversation()
   }
 
   function onInputKeyDown(e) {
@@ -259,12 +338,32 @@ export default function App() {
   return (
     <div className="app">
       <div className="shell">
-        <aside className="sidebar">
+        <aside className={menuOpen ? 'sidebar open' : 'sidebar'}>
           <div className="brand">TRỢ LÝ ĐHBK</div>
           <button type="button" className="new-chat" onClick={newConversation} disabled={loading}>
             {Icon.plus}
             Cuộc trò chuyện mới
           </button>
+
+          {history.length > 0 && (
+            <>
+              <div className="sidebar-section">Lịch sử trò chuyện</div>
+              <ul className="history-list">
+                {history.map((c) => (
+                  <li key={c.id} className={c.id === conversationId ? 'active' : undefined}>
+                    <button type="button" className="history-open" onClick={() => openConversation(c.id)}
+                      disabled={loading} title={c.title} aria-current={c.id === conversationId || undefined}>
+                      {c.title}
+                    </button>
+                    <button type="button" className="history-delete" onClick={() => removeConversation(c)}
+                      disabled={loading} title="Xoá cuộc trò chuyện" aria-label={`Xoá cuộc trò chuyện ${c.title}`}>
+                      {Icon.trash}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
 
           <div className="sidebar-section">Câu hỏi gợi ý</div>
           <ul className="suggestion-list">
@@ -285,6 +384,10 @@ export default function App() {
 
         <main className="main">
           <header className="mobile-header">
+            <button type="button" className="icon-btn" onClick={() => setMenuOpen((open) => !open)}
+              title="Lịch sử trò chuyện" aria-expanded={menuOpen}>
+              {Icon.menu}
+            </button>
             <span className="brand">TRỢ LÝ ĐHBK</span>
             <button type="button" className="icon-btn" onClick={newConversation} disabled={loading}
               title="Cuộc trò chuyện mới">
@@ -292,7 +395,7 @@ export default function App() {
             </button>
           </header>
 
-          <div className="thread" ref={threadRef}>
+          <div className="thread" ref={threadRef} onScroll={(e) => updateStick(e.currentTarget)}>
             {messages.length === 0 && (
               <div className="welcome">
                 <h1>Chào bạn!</h1>
@@ -324,11 +427,16 @@ export default function App() {
             {loading && (
               <div className="answer">
                 <BotLabel />
-                <div className="typing" role="status" aria-label="Đang trả lời">
-                  <span />
-                  <span />
-                  <span />
-                </div>
+                <Steps steps={steps} running writing={Boolean(draft)} />
+                {draft ? (
+                  <p className="answer-text writing">{draft}</p>
+                ) : steps.length === 0 && (
+                  <div className="typing" role="status" aria-label="Đang trả lời">
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+                )}
               </div>
             )}
           </div>

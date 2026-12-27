@@ -294,3 +294,28 @@ def test_sources_keep_rows_from_every_tool_call():
 
 def test_failed_turn_does_not_break_trace_summary():
     assert _trace_summary(None) == {}
+
+
+def _steps(llm, question, **kwargs):
+    got = []
+    _service(llm, **kwargs).ask(question, on_event=lambda event, data: got.append((data["label"], data["detail"])))
+    return got
+
+
+def test_template_turn_reports_what_it_reads():
+    llm = FakeLLM({"intent": [_intent(question="1001/QĐ-ĐHBK còn hiệu lực không?")],
+                   "route": [_frame("document_status", doc_number="1001/QĐ-ĐHBK")], "answer": ["Đã hết hiệu lực."]})
+    steps = _steps(llm, "còn hiệu lực không?", retriever=FakeRetriever(_context()))
+    assert steps[:3] == [("phân tích câu hỏi", ""),
+                         ("chọn cách tra cứu cho câu hỏi", "1001/QĐ-ĐHBK còn hiệu lực không?"),
+                         ("tra đồ thị tri thức", "1001/QĐ-ĐHBK")]
+    assert steps[-1] == ("đọc văn bản", "1001/QĐ-ĐHBK (Quy chế)")
+
+
+def test_agent_turn_reports_each_search():
+    call = {"id": "1", "type": "tool_call", "name": "search_articles", "args": {"query": "học bổng"}}
+    llm = FakeLLM({"intent": [_intent()], "route": [_frame("other")],
+                   "agent": [AIMessage("", tool_calls=[call]), AIMessage("Theo Điều 3.")]})
+    steps = _steps(llm, "q", retriever=FakeRetriever(_context()))
+    assert steps[-3:] == [("lên kế hoạch tra cứu", ""), ("tìm các Điều về", "học bổng"),
+                          ("đọc văn bản", "1001/QĐ-ĐHBK")]

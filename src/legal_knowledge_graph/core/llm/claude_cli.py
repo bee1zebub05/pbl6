@@ -17,10 +17,11 @@ import re
 import shutil
 import subprocess
 import tempfile
+import threading
 import time
 from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from .. import config
 from ..observability import turn_deadline
@@ -30,6 +31,9 @@ from ..observability import turn_deadline
 _SESSION_ENV = re.compile(
     r"^(CLAUDECODE|CLAUDE_PID|CLAUDE_EFFORT|CLAUDE_AGENT_SDK_VERSION"
     r"|CLAUDE_CODE_(SESSION|CHILD|ENTRYPOINT|EXECPATH|MESSAGING|HOST|STARTER|ENABLE|EMIT|STARTUP|QUESTION).*)$")
+
+
+_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
 class ClaudeCliError(Exception):
@@ -108,12 +112,21 @@ def _timeout() -> float:
     return timeout
 
 
-def run(system: str, prompt: str, *, model: str, effort: str, schema: dict | None = None) -> dict[str, Any]:
-    """Một lượt hỏi. Trả nguyên JSON kết quả của CLI: `result` là chữ,
-    `structured_output` là object khi có `schema`."""
+# Nhận từng đoạn model vừa viết; None = model bắt đầu một tin nhắn mới.
+OnText = Callable[[str | None], None]
 
-    command = [*find_cli(), "-p", "--model", model, "--effort", effort, "--output-format", "json", "--tools", "",
+
+def run(system: str, prompt: str, *, model: str, effort: str, schema: dict | None = None,
+        on_text: OnText | None = None) -> dict[str, Any]:
+    """Một lượt hỏi. Trả nguyên JSON kết quả của CLI: `result` là chữ,
+    `structured_output` là object khi có `schema`. Có `on_text` thì chữ được đưa ra
+    ngay khi model viết (có `schema`: từng đoạn của chuỗi JSON)."""
+
+    command = [*find_cli(), "-p", "--model", model, "--effort", effort, "--tools", "",
                "--safe-mode", "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence"]
+    command += (
+        ["--output-format", "stream-json", "--verbose", "--include-partial-messages"] if on_text
+        else ["--output-format", "json"])
     if schema is not None:
         command += ["--json-schema", json.dumps(schema, ensure_ascii=False)]
     env = {k: v for k, v in os.environ.items() if not _SESSION_ENV.match(k)}
@@ -124,15 +137,75 @@ def run(system: str, prompt: str, *, model: str, effort: str, schema: dict | Non
         system_file.write_text(system or "Bạn là trợ lý trả lời ngắn gọn bằng tiếng Việt.", encoding="utf-8")
         command += ["--system-prompt-file", str(system_file)]
         try:
-            proc = subprocess.run(command, input=prompt.encode("utf-8", "replace"), cwd=cwd, env=env,
-                                  capture_output=True, timeout=timeout,
-                                  creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            if on_text:
+                proc = _run_streaming(command, prompt.encode("utf-8", "replace"), cwd, env, timeout, on_text)
+            else:
+                proc = subprocess.run(command, input=prompt.encode("utf-8", "replace"), cwd=cwd, env=env,
+                                      capture_output=True, timeout=timeout, creationflags=_NO_WINDOW)
         except subprocess.TimeoutExpired as exc:
             raise ClaudeCliError(f"Claude CLI không trả lời trong {timeout:.0f} giây") from exc
         except OSError as exc:
             raise ClaudeCliError(f"Không chạy được Claude CLI ({command[0]}): {exc}") from exc
     stdout, stderr = (raw.decode("utf-8", "replace") for raw in (proc.stdout, proc.stderr))
     return _parse(stdout, stderr, proc.returncode, wants_schema=schema is not None)
+
+
+def _run_streaming(command: list[str], prompt: bytes, cwd: str, env: dict[str, str], timeout: float,
+                   on_text: OnText) -> subprocess.CompletedProcess:
+    """Như subprocess.run nhưng đọc từng dòng sự kiện ngay khi CLI in ra. `stdout` trả về
+    chỉ còn dòng kết quả cuối."""
+
+    result, timed_out = b"", threading.Event()
+    with open(Path(cwd) / "stderr.txt", "w+b") as stderr:  # ra file để không nghẽn ống
+        proc = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=stderr, cwd=cwd,
+                                env=env, creationflags=_NO_WINDOW)
+
+        def stop() -> None:
+            timed_out.set()
+            proc.kill()
+
+        timer = threading.Timer(timeout, stop)
+        timer.start()
+        try:
+            with proc:
+                try:
+                    proc.stdin.write(prompt)
+                    proc.stdin.close()
+                except OSError:
+                    pass  # CLI thoát sớm: nguyên nhân nằm ở stdout/stderr, đọc ở dưới
+                try:
+                    for line in proc.stdout:
+                        result = _handle_event(line, on_text) or result
+                except BaseException:
+                    proc.kill()  # `with proc` chờ tiến trình thoát, không dừng nó thì kẹt ở đây
+                    raise
+        finally:
+            timer.cancel()
+        if timed_out.is_set() and not result:
+            raise subprocess.TimeoutExpired(command, timeout)
+        stderr.seek(0)
+        return subprocess.CompletedProcess(command, proc.returncode, result, stderr.read())
+
+
+def _handle_event(line: bytes, on_text: OnText) -> bytes | None:
+    """Đưa chữ trong một dòng sự kiện ra `on_text`; trả lại chính dòng đó nếu là kết quả cuối."""
+
+    try:
+        message = json.loads(line)
+    except ValueError:
+        return None
+    if not isinstance(message, dict):
+        return None
+    if message.get("type") == "result":
+        return line
+    event = message.get("event") or {}
+    if event.get("type") == "message_start":
+        on_text(None)
+    elif event.get("type") == "content_block_delta":
+        delta = event.get("delta") or {}
+        if delta.get("type") in ("text_delta", "input_json_delta"):
+            on_text(delta.get("text") or delta.get("partial_json") or "")
+    return None
 
 
 def _parse(stdout: str, stderr: str, returncode: int, *, wants_schema: bool) -> dict[str, Any]:

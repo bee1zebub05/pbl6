@@ -31,8 +31,9 @@ from . import session_log
 from .models import AgentOutcome, DocumentContext, GraphContext, ResolutionFailed, TemplateParamError
 from .ports import ContextRetriever, LLMProvider, QueryExecutor
 from .prompts import AGENT_GAVE_UP_ANSWER, agent_system
-from .answering.evidence import context_to_text, rows_to_text
+from .answering.evidence import context_to_text, document_names, rows_to_text
 from .retrieval.template_query import TemplateQueryService
+from .streaming import step
 from .understanding.history import format_history, recent_turns
 
 _TOOL_FAILED_NOTE = ("CÔNG CỤ TẠM THỜI LỖI, bước này không lấy được dữ liệu. Trả lời bằng kết quả đã có; "
@@ -111,6 +112,7 @@ class AgentService:
         def run_cypher(cypher: str) -> tuple[str, dict]:
             """Chạy Cypher CHỈ ĐỌC do bạn viết (MATCH/WHERE/RETURN...). Hệ thống tự kiểm duyệt và ép LIMIT."""
 
+            step("truy vấn đồ thị tri thức")
             try:
                 capped, result = self._executor.run_guarded(cypher)
             except GuardRejected as exc:
@@ -125,6 +127,7 @@ class AgentService:
             """Tìm các Điều liên quan tới câu hỏi (ngữ nghĩa + từ khoá), kèm hiệu lực thực tế của văn bản
             chứa Điều, văn bản thay thế / sửa đổi và căn cứ."""
 
+            step("tìm các Điều về", query)
             context = self._retriever.retrieve(query)
             content = "Không có Điều nào phù hợp." if context.is_empty() else context_to_text(context)
             return self._tool_result("search_articles", content, context=context)
@@ -147,11 +150,31 @@ class AgentService:
         steps_done = sum(1 for m in messages if isinstance(m, AIMessage))
         if steps_done >= self._max_steps - 1:
             messages = [*messages, HumanMessage(_LAST_STEP_NOTE)]
+        self._report_step(state["messages"])
         response = self._llm.invoke_with_tools(messages, self._tools, node="agent")
         if steps_done >= self._max_steps - 1 and response.tool_calls:
             # Hết lượt mà model vẫn đòi gọi tool -> dừng, không vòng tiếp.
             response = AIMessage(content=AGENT_GAVE_UP_ANSWER)
         return {"messages": [response]}
+
+    @staticmethod
+    def _report_step(messages: list[AnyMessage]) -> None:
+        """Báo model sắp đọc gì: kết quả của các công cụ vừa chạy ngay trước lượt gọi này."""
+
+        rows: list[dict] = []
+        documents: list[DocumentContext] = []
+        for m in reversed(messages):
+            if not isinstance(m, ToolMessage):
+                break
+            if isinstance(m.artifact, dict):
+                rows += m.artifact.get("rows") or []
+                if m.artifact.get("context"):
+                    documents += m.artifact["context"].documents
+        names = document_names(rows, GraphContext(documents=documents))
+        if names:
+            step("đọc văn bản", names)
+        else:
+            step("xem kết quả tra cứu" if isinstance(messages[-1], ToolMessage) else "lên kế hoạch tra cứu")
 
     def _build_graph(self):
         graph = StateGraph(_AgentState)

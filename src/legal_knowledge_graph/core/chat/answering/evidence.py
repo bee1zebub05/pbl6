@@ -127,6 +127,23 @@ def row_document_number(row: dict) -> str | None:
     return next((row[c] for c in _DOCUMENT_COLUMNS if isinstance(row.get(c), str) and row[c]), None)
 
 
+def document_names(rows: list[dict] | None, context: GraphContext | None, limit: int = 3) -> str:
+    """Tên các văn bản trong bằng chứng, để báo cho người dùng đang đọc gì. Ít văn bản thì kèm tiêu đề."""
+
+    titles: dict[str, str | None] = {}
+    for d in context.documents if context else []:
+        titles[d.documentNumber] = d.title
+    for r in rows or []:
+        number = row_document_number(r)
+        # Dòng theo Điều mang tiêu đề của Điều, không phải của văn bản.
+        if number and not titles.get(number):
+            titles[number] = None if r.get("articleId") else r.get("title")
+    shown = [f"{number} ({_short(title, 80)})" if title and len(titles) <= 2 else number
+             for number, title in list(titles.items())[:limit]]
+    rest = len(titles) - len(shown)
+    return ", ".join(shown) + (f" và {rest} văn bản khác" if rest else "")
+
+
 def collect_sources(rows: list[dict] | None, hits: list[dict] | None, limit: int = 20) -> list[dict]:
     """Danh sách văn bản / Điều làm nguồn, bỏ trùng, giữ thứ tự xuất hiện."""
 

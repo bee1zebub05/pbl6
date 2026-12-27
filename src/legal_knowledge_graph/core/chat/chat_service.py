@@ -18,6 +18,7 @@ from ..observability import (annotate_current_trace, current_trace_id, llm_calls
 from . import session_log
 from .models import TURN_RESET, ChatResponse, ClarificationOut, GraphContext
 from .prompts import ERROR_ANSWER
+from .streaming import Sink, progress_sink
 
 
 def _trace_summary(output: Any) -> dict:
@@ -34,14 +35,16 @@ class ChatService:
         self._max_chars = max_question_chars
         self._deadline_seconds = turn_deadline_seconds
 
-    def ask(self, question: str, thread_id: str | None = None) -> ChatResponse:
+    def ask(self, question: str, thread_id: str | None = None, *, on_event: Sink | None = None) -> ChatResponse:
+        """`on_event`: nhận tiến độ của lượt hỏi trong lúc chạy (streaming.py)."""
+
         question = (question or "").strip()[: self._max_chars]
         if not question:
             raise ValueError("Câu hỏi rỗng")
         thread_id = thread_id or uuid.uuid4().hex
 
         with turn_context(thread_id, self._deadline_seconds) as turn_id, \
-                session_log.turn(thread_id, turn_id, question):
+                session_log.turn(thread_id, turn_id, question), progress_sink(on_event):
             log_event("turn.start", question=question)
             started = time.perf_counter()
             try:

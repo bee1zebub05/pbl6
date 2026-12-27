@@ -19,6 +19,7 @@ from langchain_core.utils.function_calling import convert_to_openai_tool
 from ...llm import claude_cli
 from ...observability import count_llm_call
 from ..ports import M
+from ..streaming import AnswerDraft, draft_for
 from .langchain_llm import LangChainLLM
 
 Ask = Callable[..., dict[str, Any]]
@@ -56,6 +57,10 @@ def _render(messages: Sequence[BaseMessage]) -> tuple[str, str]:
     return system, "\n\n".join(parts)
 
 
+def _forward_to(draft: AnswerDraft) -> Callable[[str | None], None]:
+    return lambda text: draft.restart() if text is None else draft.feed(text)
+
+
 class ClaudeCliLLM(LangChainLLM):
     provider = "claude_cli"
 
@@ -67,11 +72,12 @@ class ClaudeCliLLM(LangChainLLM):
     def _call(self, build: Callable[[Ask], Any], messages: list[BaseMessage], info: dict[str, Any]) -> Any:
         info["effort"] = self._effort
 
-        def ask(*, schema: dict | None = None, system_suffix: str = "") -> dict[str, Any]:
+        def ask(*, schema: dict | None = None, system_suffix: str = "",
+                draft: AnswerDraft | None = None) -> dict[str, Any]:
             system, prompt = _render(messages)
             count_llm_call()
             return claude_cli.run(system + system_suffix, prompt, model=self.model_name, effort=self._effort,
-                                  schema=schema)
+                                  schema=schema, on_text=_forward_to(draft) if draft else None)
 
         return build(ask)
 
@@ -82,7 +88,9 @@ class ClaudeCliLLM(LangChainLLM):
         return self._invoke(node, build, messages)
 
     def text(self, messages: Sequence[BaseMessage], *, node: str) -> str:
-        return self._invoke(node, lambda ask: AIMessage(str(ask().get("result") or "")), messages).text.strip()
+        draft = draft_for(node)
+        return self._invoke(node, lambda ask: AIMessage(str(ask(draft=draft).get("result") or "")),
+                            messages).text.strip()
 
     def invoke_with_tools(self, messages: Sequence[BaseMessage], tools: Sequence[BaseTool], *,
                           node: str) -> AIMessage:
@@ -104,9 +112,12 @@ class ClaudeCliLLM(LangChainLLM):
         }
 
         def build(ask: Ask) -> AIMessage:
-            out = ask(schema=schema, system_suffix=guide)["structured_output"]
+            draft = draft_for(node, as_json=True)
+            out = ask(schema=schema, system_suffix=guide, draft=draft)["structured_output"]
             calls = [{"id": f"call_{uuid.uuid4().hex[:12]}", "type": "tool_call", "name": c["name"], "args": c["args"]}
                      for c in out.get("tool_calls") or []]
+            if calls and draft:
+                draft.restart()  # chữ viết kèm lời gọi công cụ không phải câu trả lời
             return AIMessage(content="" if calls else out.get("answer", ""), tool_calls=calls)
 
         return self._invoke(node, build, messages)

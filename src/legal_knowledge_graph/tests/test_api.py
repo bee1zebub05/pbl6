@@ -1,12 +1,16 @@
 """Chat API: dựng chatbot lúc khởi động (cấu hình sai thì không lên) và CORS theo cấu hình.
 Không gọi LLM: chỉ dựng đối tượng, Neo4j và Gemini đều kết nối lười."""
 
+import json
+from types import SimpleNamespace
+
 import pytest
 from fastapi.testclient import TestClient
 
 from core import config
 from core.api.app import app
 from core.chat import container
+from core.chat.models import ChatResponse
 
 
 @pytest.fixture
@@ -46,3 +50,37 @@ def test_shutdown_closes_the_neo4j_connection(fresh_service, monkeypatch):
     with TestClient(app):
         pass
     assert closed == [True]
+
+
+def _read_stream(monkeypatch, ask, question="hỏi"):
+    monkeypatch.setattr(container, "get_chat_service", lambda: SimpleNamespace(ask=ask))
+    response = TestClient(app).post("/api/chat/stream", json={"question": question, "thread_id": "t1"})
+    events = [block.split("\n", 1) for block in response.text.split("\n\n") if block]
+    return response, [(name.removeprefix("event: "), json.loads(data.removeprefix("data: "))) for name, data in events]
+
+
+def test_stream_sends_text_then_full_response(monkeypatch):
+    def ask(question, thread_id=None, *, on_event=None):
+        on_event("step", {"label": "đọc văn bản", "detail": "905/QĐ-ĐHBK"})
+        on_event("delta", {"text": "Dòng 1\n\n"})
+        on_event("reset", {})
+        return ChatResponse(thread_id=thread_id, turn_id="x", kind="answer", answer="Dòng 1\n\nđậm", elapsed_ms=1,
+                            llm_calls=1)
+
+    response, events = _read_stream(monkeypatch, ask)
+    assert response.headers["content-type"].startswith("text/event-stream")
+    assert events[:3] == [("step", {"label": "đọc văn bản", "detail": "905/QĐ-ĐHBK"}),
+                          ("delta", {"text": "Dòng 1\n\n"}), ("reset", {})]
+    assert events[3][0] == "done" and events[3][1]["answer"] == "Dòng 1\n\nđậm" and events[3][1]["thread_id"] == "t1"
+
+
+def test_stream_hides_error_details(monkeypatch):
+    def ask(*args, **kwargs):
+        raise RuntimeError("bí mật")
+
+    response, events = _read_stream(monkeypatch, ask)
+    assert [name for name, _ in events] == ["error"] and "bí mật" not in response.text
+
+
+def test_stream_rejects_blank_question():
+    assert TestClient(app).post("/api/chat/stream", json={"question": "  "}).status_code == 422
