@@ -74,6 +74,25 @@ def test_unsupported_combination_goes_to_agent():
     assert d.kind == "agent"
 
 
+@pytest.mark.parametrize("extra", [{"doc_type": "Quyết định"}, {"content_type": "Quy chế"},
+                                   {"doc_type": "Quyết định", "content_type": "Quy định"}])
+def test_doc_type_beside_doc_number_is_not_an_extra_condition(extra):
+    """«Quyết định 4511/QĐ-ĐHBK còn hiệu lực không?» vẫn chạy template, không rơi sang agent."""
+
+    d = _decide("document_status", doc_number="4511/QĐ-ĐHBK", **extra)
+    assert (d.kind, d.template) == ("template", "TPL_DOC_STATUS")
+    assert d.raw_params == {"normalizedNumber": "4511/QĐ-ĐHBK"}
+
+
+def test_doc_type_without_doc_number_is_still_a_filter():
+    assert _decide("list_documents", doc_type="Luật").template == "TPL_DOCS_BY_TYPE"
+
+
+def test_other_extra_slots_beside_doc_number_still_go_to_agent():
+    d = _decide("document_status", doc_number="4511/QĐ-ĐHBK", doc_type="Quyết định", person="Đoàn Quang Vinh")
+    assert d.kind == "agent" and d.extra == ("person",)
+
+
 @pytest.mark.parametrize("action", ["other", "khong_ton_tai"])
 def test_unknown_action_goes_to_agent(action):
     assert _decide(action).kind == "agent"

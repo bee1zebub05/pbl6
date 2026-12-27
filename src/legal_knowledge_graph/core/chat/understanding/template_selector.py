@@ -13,6 +13,9 @@ suy từ tham số của nó. Không có bảng ánh xạ riêng phải giữ đ
 - thừa     : có slot không template nào của action nhận -> agent, KHÔNG âm
              thầm bỏ bớt điều kiện người dùng nêu.
 - không rõ : action "other" / lạ -> agent.
+
+Ngoại lệ duy nhất của "thừa": đã có số hiệu văn bản thì doc_type / content_type
+chỉ là cách gọi tên văn bản ("Quyết định 4511..."), không phải điều kiện -> bỏ.
 """
 
 from __future__ import annotations
@@ -48,6 +51,23 @@ def _build_rules() -> dict[str, list[ActionRule]]:
 
 RULES: dict[str, list[ActionRule]] = _build_rules()
 
+# Slot chỉ MÔ TẢ lại văn bản. Khi đã có số hiệu thì văn bản đã xác định duy nhất,
+# nên "Quyết định 4511/QĐ-ĐHBK" hay "Quy chế 4511" không phải điều kiện lọc thêm.
+REDUNDANT_WITH_DOC_NUMBER = frozenset({"doc_type", "content_type"})
+
+
+def _drop_redundant_slots(filled: dict, rules: list[ActionRule]) -> dict:
+    """Bỏ doc_type / content_type khi đã có doc_number và không template nào của action nhận chúng.
+
+    Không có số hiệu thì giữ nguyên: lúc đó loại văn bản là điều kiện lọc thật.
+    """
+
+    if "doc_number" not in filled:
+        return filled
+    accepted_any = frozenset().union(*(r.accepted for r in rules))
+    drop = (REDUNDANT_WITH_DOC_NUMBER & filled.keys()) - accepted_any
+    return {k: v for k, v in filled.items() if k not in drop}
+
 
 class TemplateSelector:
     @traceable(name="select_template")
@@ -62,7 +82,7 @@ class TemplateSelector:
         if not rules:
             return RouteDecision("agent", reason=f"action '{frame.action}' không có template")
 
-        filled = frame.slots.filled()
+        filled = _drop_redundant_slots(frame.slots.filled(), rules)
         names = frozenset(filled)
 
         matching = [r for r in rules if r.matches(names)]
