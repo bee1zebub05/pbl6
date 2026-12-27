@@ -89,7 +89,7 @@ def nguoi_ky() -> None:
     don = lambda t: re.sub(r"(?m)^#{1,6}\s*", "", re.sub(r"\*{1,3}", "", t))
     a = sum(bool(trich_do_thi.tim_nguoi_ky(cu[k])) for k in moi)
     b = sum(bool(trich_do_thi.tim_nguoi_ky(don(t))) for t in moi.values())
-    print("\n[Slide 19] Tìm thấy tên người ở khối ký, cùng một bộ tệp")
+    print("\n[Slide 22] Tìm thấy tên người ở khối ký, cùng một bộ tệp")
     print(f"  trước {phan(a, len(moi))} | Gemma đọc lại {phan(b, len(moi))}")
 
 
@@ -107,7 +107,7 @@ def so_hieu_ngay() -> None:
         dich = tuple(int(x) for x in re.findall(r"\d+", ngay or ""))
         return any(tuple(map(int, x)) == dich for x in mau)
 
-    print("\n[Slide 19] Phần đầu trang 1 có đúng số hiệu, ngày của metadata")
+    print("\n[Slide 22] Phần đầu trang 1 có đúng số hiệu, ngày của metadata")
     sau = [nz.fix_header(x["t"], x["so"], x["ngay"]).text for x in ds]
     for ten, dung in (("số hiệu", lambda t, x: bool(re.search(r"(?<!\d)" + re.escape(gon(x["so"])), gon(dau(t))))),
                       ("hậu tố in sẵn", lambda t, x: "/" in x["so"] and gon(x["so"].rsplit("/", 1)[1]) in gon(dau(t))),
@@ -159,7 +159,7 @@ def loi_ky_tu(ex) -> None:
     ke, latex = re.compile(r"(?m)^\s*\|?\s*:?-{3,}.*\|"), re.compile(r"\$|\\[a-z]+\{")
     giam = sum(any(len(m.findall(a[k])) > len(m.findall(b[k])) for m in (ke, latex)) for k in a)
     dem = lambda kho: sum(len(re.findall("(?i)BÁOI", t)) for t in kho.values())
-    print(f"\n[Slide 20] Đợt sửa lỗi ký tự, {len(doi)} tệp đổi")
+    print(f"\n[Slide 23] Đợt sửa lỗi ký tự, {len(doi)} tệp đổi")
     print(f"  vần ươ {r['ươ']} chỗ | I thay l {r['I']} chỗ | BÁOISố {dem(a) - dem(b)} chỗ | kẻ bảng, LaTeX {giam} tệp")
     print("  Tỷ lệ âm tiết sai = số âm tiết không có trong tiếng Việt / tổng âm tiết, mỗi tệp một tỷ lệ")
     for ten, kho in (("trước đợt sửa", a), ("sau đợt sửa", b), ("hiện tại", nay)):
@@ -173,7 +173,7 @@ def hieu_luc(kho: list[dict]) -> None:
     khoa = lambda d: ct.resolve(d["document"]["documentNumber"], None)[0]
     het = {khoa(d) for d in kho if d["document"]["status"] == "HET_HIEU_LUC"}
     suy = {khoa(d) for d in kho if "Hết hiệu lực: bị" in (d.get("note") or "")}
-    print(f"\n[Slide 22] Văn bản hết hiệu lực {len(het)}, trong đó suy từ quan hệ {len(suy)} (tính theo số hiệu)")
+    print(f"\n[Slide 27] Văn bản hết hiệu lực {len(het)}, trong đó suy từ quan hệ {len(suy)} (tính theo số hiệu)")
 
 
 def chay_ocr() -> None:
